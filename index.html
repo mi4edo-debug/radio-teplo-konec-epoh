@@ -3,188 +3,672 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#17191b">
-<meta name="description" content="Какую эпоху ты готов закончить? RADIO TEPLO — КОНЕЦ ЭПОХ, 18.12.2026">
+<meta name="theme-color" content="#10110f">
+
 <title>КОНЕЦ ЭПОХ — RADIO TEPLO</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
 <style>
-:root{--ink:#17191b;--milk:#e9e5dc;--stone:#a7a39b;--blue:#8ca4b4;--amber:#d89b53;--wine:#653b43}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--ink);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
-button{font:inherit;cursor:pointer}
-.page{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:32px 22px;isolation:isolate;overflow:hidden}
-.page:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 25%,#8ca4b421,transparent 40%),radial-gradient(ellipse at 20% 80%,#d89b5315,transparent 38%);z-index:-2}
-.grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
-.top{position:absolute;top:25px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b7b3aa}
-.logo{font-weight:700;color:var(--milk)}
-.date{color:var(--amber)}
-.hero{max-width:900px;margin:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.kicker{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
-h1{font-size:clamp(48px,10vw,116px);line-height:.84;letter-spacing:-.07em;margin:0 0 26px;font-weight:800}
-h1 span{display:block;color:var(--amber);font-weight:500;font-style:italic}
-.lead{font-size:clamp(16px,2.5vw,22px);line-height:1.45;max-width:430px;color:#d0ccc4}
-.btn{border:1px solid #d89b5370;background:var(--amber);color:#1b1a18;border-radius:100px;padding:16px 24px;font-weight:700;margin-top:24px;transition:.25s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #d89b5330}
-.btn.secondary{background:transparent;color:var(--milk);border-color:#ffffff35}
-.btn:disabled{opacity:.35;cursor:not-allowed}
-.tree-wrap{height:min(66vh,570px);min-height:340px;display:flex;align-items:center;justify-content:center;position:relative}
-.tree{width:100%;height:100%;max-width:420px;filter:drop-shadow(0 0 30px #d89b5310)}
-.tree-glow{position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:#d89b5315;filter:blur(60px);top:25%;left:25%}
-.small-note{font-size:11px;letter-spacing:.1em;color:#918d86;margin-top:18px}
-.screen{display:none;max-width:760px;width:100%;margin:auto}
-.screen.active{display:block;animation:rise .55s ease both}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-h2{font-size:clamp(34px,7vw,68px);line-height:.95;letter-spacing:-.05em;margin:10px 0 22px}
-.sub{color:#aaa69e;line-height:1.5;max-width:580px}
-.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
-.choice{background:#ffffff08;border:1px solid #ffffff20;color:var(--milk);text-align:left;padding:18px 17px;border-radius:12px;min-height:82px;transition:.2s}
-.choice:hover,.choice.selected{border-color:var(--amber);background:#d89b5315}
-.choice b{display:block;font-size:16px;font-weight:600}
-.choice small{display:block;color:#99958d;margin-top:7px;font-size:12px}
-.result-card{margin:28px 0;padding:28px;border:1px solid #d89b5360;background:linear-gradient(135deg,#d89b5316,#8ca4b410);border-radius:18px;position:relative;overflow:hidden}
-.result-card:after{content:"✦";position:absolute;right:20px;top:15px;font-size:55px;color:#d89b5330}
-.result-label{font-size:10px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
-.result-text{font-size:clamp(23px,4vw,38px);line-height:1.18;letter-spacing:-.03em;margin:15px 0 22px;max-width:560px}
-.result-foot{font-size:11px;letter-spacing:.14em;color:#aaa69e;text-transform:uppercase}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
-.footer{padding:25px 22px;text-align:center;font-size:10px;letter-spacing:.14em;color:#77736c;text-transform:uppercase}
-.ornament{transform-origin:center;animation:swing 4s ease-in-out infinite}
-.ornament:nth-child(2n){animation-delay:-1.5s}
-@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-@media(max-width:650px){
-.hero{grid-template-columns:1fr;gap:0}
-.tree-wrap{height:36vh;min-height:240px;order:-1}
-.hero-copy{padding-bottom:35px}
-h1{font-size:clamp(55px,17vw,90px)}
-.page{padding:70px 22px 35px}
-.choices{grid-template-columns:1fr}
-.choice{min-height:auto}
-.top{top:18px}
+:root {
+  --bg: #10110f;
+  --cream: #eee9df;
+  --gold: #c9a36c;
+  --muted: #aaa69b;
+  --line: rgba(238,233,223,.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--cream);
+  font-family: Manrope, sans-serif;
+  font-weight: 400;
+  overflow-x: hidden;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
+
+header {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 30px 5.5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.09);
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: .22em;
+  font-weight: 800;
+}
+
+.header-right {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: .16em;
+}
+
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: grid;
+  grid-template-columns: 48% 52%;
+  align-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%, #5c51401c, transparent 50%),
+    linear-gradient(110deg, #10110f 0%, #171813 48%, #090a08 100%);
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0 0 0 36%;
+  background-image:
+    linear-gradient(90deg, #10110f 0%, rgba(16,17,15,.45) 25%, transparent 60%),
+    linear-gradient(0deg, #10110f 0%, transparent 25%, rgba(10,11,9,.12) 75%, #10110f99 100%),
+    url("https://images.unsplash.com/photo-1766068968992-4824def923bd?auto=format&fit=crop&fm=jpg&q=90&w=3000");
+  background-position: center, center, 55% center;
+  background-size: cover;
+  filter: saturate(.78);
+  transform: scale(1.04);
+  animation: imageReveal 2.4s ease both;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 72% 40%, transparent 25%, #0b0c0a50 80%),
+    linear-gradient(90deg, #10110f 0%, transparent 40%);
+}
+
+@keyframes imageReveal {
+  from { opacity: 0; transform: scale(1.1); }
+  to { opacity: 1; transform: scale(1.04); }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 140px 0 100px 11.5%;
+  max-width: 760px;
+  animation: textReveal 1.3s .2s both;
+}
+
+@keyframes textReveal {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: none; }
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: .25em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 35px;
+}
+
+h1 {
+  font-size: clamp(55px, 8.5vw, 118px);
+  font-weight: 800;
+  line-height: .87;
+  letter-spacing: -.085em;
+  margin: 0;
+}
+
+h1 span {
+  display: block;
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: -.055em;
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+.hero-description {
+  font-size: 15px;
+  line-height: 1.8;
+  color: #c5c0b6;
+  max-width: 390px;
+  margin: 35px 0;
+  font-weight: 300;
+}
+
+.primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: var(--cream);
+  color: #171712;
+  border: 0;
+  border-radius: 2px;
+  padding: 19px 25px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.primary-btn:hover {
+  background: var(--gold);
+  transform: translateY(-2px);
+}
+
+.btn-arrow {
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.hero-meta {
+  margin-top: 45px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: #918d83;
+}
+
+.hero-meta span {
+  width: 30px;
+  height: 1px;
+  background: var(--gold);
+}
+
+.hero-bottom {
+  position: absolute;
+  bottom: 32px;
+  left: 5.5%;
+  right: 5.5%;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: .16em;
+  color: #88867d;
+}
+
+.hero-bottom strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* интерактив */
+
+.interaction {
+  min-height: 100vh;
+  position: relative;
+  padding: 130px 6% 100px;
+  background:
+    radial-gradient(ellipse at 15% 20%, #66533a22, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #8a75521a, transparent 45%),
+    linear-gradient(135deg, #151612, #0e0f0d 60%, #191813);
+}
+
+.interaction::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 82% 15%, #c9a36c25 0 1px, transparent 3px),
+    radial-gradient(circle at 70% 42%, #e5c28a22 0 2px, transparent 5px),
+    radial-gradient(circle at 92% 60%, #c9a36c30 0 1px, transparent 4px),
+    radial-gradient(circle at 12% 75%, #e5c28a18 0 2px, transparent 6px);
+}
+
+.content {
+  max-width: 850px;
+  margin: auto;
+  position: relative;
+  z-index: 2;
+}
+
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: clamp(40px, 6.5vw, 82px);
+  line-height: .98;
+  letter-spacing: -.07em;
+  font-weight: 600;
+  margin: 0 0 25px;
+}
+
+h2 em {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+  color: var(--gold);
+}
+
+.section-description {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--muted);
+  max-width: 550px;
+}
+
+.choices {
+  margin: 55px 0 35px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 30px;
+}
+
+.choice {
+  padding: 23px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--cream);
+  text-align: left;
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: 35px 1fr 25px;
+  align-items: center;
+  gap: 12px;
+  transition: .3s;
+}
+
+.choice:hover,
+.choice.selected {
+  color: var(--gold);
+}
+
+.choice-number {
+  color: #77756b;
+  font-size: 10px;
+}
+
+.choice-title {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.choice-symbol {
+  font-size: 18px;
+  text-align: right;
+  color: #77756b;
+}
+
+.choice.selected .choice-symbol {
+  color: var(--gold);
+}
+
+.continue-btn {
+  opacity: .35;
+  pointer-events: none;
+}
+
+.continue-btn.ready {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.result {
+  display: none;
+  margin-top: 50px;
+  padding: 40px;
+  border: 1px solid #c9a36c50;
+  background:
+    radial-gradient(ellipse at 80% 10%, #c9a36c17, transparent 60%),
+    #ffffff04;
+}
+
+.result.show {
+  display: block;
+  animation: textReveal .7s ease both;
+}
+
+.result-title {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+
+.result-message {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(25px, 4vw, 45px);
+  line-height: 1.25;
+  margin: 25px 0;
+}
+
+.result-foot {
+  color: #8f8b81;
+  font-size: 9px;
+  letter-spacing: .16em;
+}
+
+.result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.secondary-btn {
+  background: transparent;
+  color: var(--cream);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 18px 22px;
+  font-size: 10px;
+  letter-spacing: .08em;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.secondary-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.music-section {
+  min-height: 60vh;
+  padding: 110px 6%;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, #c9a36c1c, transparent 50%),
+    #10110f;
+  border-top: 1px solid #ffffff0d;
+}
+
+.music-section h2 {
+  font-size: clamp(40px, 7vw, 85px);
+}
+
+.music-section p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+  margin: 30px auto;
+}
+
+.music-date {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: .2em;
+  margin-bottom: 35px;
+}
+
+footer {
+  padding: 25px 5%;
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #ffffff12;
+  color: #77756d;
+  font-size: 9px;
+  letter-spacing: .13em;
+}
+
+footer strong {
+  color: var(--cream);
+}
+
+@media(max-width:700px) {
+  header {
+    padding: 22px 6%;
+  }
+
+  .hero {
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .hero-image {
+    inset: 0;
+    background-position: center, center, 58% center;
+  }
+
+  .hero-image::after {
+    background:
+      linear-gradient(0deg, #10110f 0%, #10110fdd 20%, #10110f30 70%, #10110f70 100%),
+      linear-gradient(90deg, #10110f33, transparent);
+  }
+
+  .hero-content {
+    padding: 0 7% 115px;
+  }
+
+  h1 {
+    font-size: clamp(58px, 17vw, 92px);
+  }
+
+  .hero-description {
+    font-size: 13px;
+    max-width: 300px;
+  }
+
+  .hero-meta {
+    margin-top: 30px;
+  }
+
+  .hero-bottom {
+    bottom: 22px;
+    font-size: 8px;
+  }
+
+  .interaction {
+    padding: 100px 7% 70px;
+  }
+
+  .choices {
+    grid-template-columns: 1fr;
+    margin-top: 35px;
+  }
+
+  .choice {
+    padding: 21px 0;
+  }
+
+  .result {
+    padding: 25px;
+  }
+
+  .music-section {
+    padding: 80px 7%;
+  }
+
+  footer {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
-<body>
-<div class="grain"></div>
 
-<section class="page" id="home">
-  <div class="top">
-    <div class="logo">RADIO TEPLO</div>
-    <div class="date">18 · 12 · 2026</div>
+<body>
+
+<div class="noise"></div>
+
+<header>
+  <a class="brand" href="#home">RADIO TEPLO</a>
+  <div class="header-right">НОВЫЙ ТРЕК · 18.12.2026</div>
+</header>
+
+<section class="hero" id="home">
+  <div class="hero-image"></div>
+
+  <div class="hero-content">
+    <div class="eyebrow">Новогодняя история RADIO TEPLO</div>
+
+    <h1>
+      КОНЕЦ
+      <span>эпох</span>
+    </h1>
+
+    <p class="hero-description">
+      У каждой эпохи должен быть красивый финал.
+      Или хотя бы смешной.
+      В этот Новый год оставим всё лишнее в прошлом.
+    </p>
+
+    <button class="primary-btn" onclick="scrollToChoice()">
+      ЗАКОНЧИТЬ СВОЮ ЭПОХУ
+      <span class="btn-arrow">↗</span>
+    </button>
+
+    <div class="hero-meta">
+      <span></span>
+      НОВЫЙ ТРЕК · 18 ДЕКАБРЯ 2026
+    </div>
   </div>
 
-  <div class="hero">
-    <div class="hero-copy">
-      <div class="kicker">Новогодний интерактив</div>
-      <h1>КОНЕЦ <span>ЭПОХ</span></h1>
-      <p class="lead">У каждой эпохи должен быть красивый финал. Или хотя бы смешной.</p>
-      <button class="btn" onclick="go('choose')">Зажечь свою гирлянду ↗</button>
-      <div class="small-note">Новый трек RADIO TEPLO · 18 декабря</div>
-    </div>
-
-    <div class="tree-wrap">
-      <div class="tree-glow"></div>
-      <svg class="tree" viewBox="0 0 400 520" role="img" aria-label="Ёлка эпох с янтарными огнями">
-        <defs>
-          <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
-            <stop stop-color="#8ca4b4" stop-opacity=".65"/>
-            <stop offset="1" stop-color="#28373b" stop-opacity=".25"/>
-          </linearGradient>
-          <radialGradient id="light">
-            <stop stop-color="#ffe2a5"/>
-            <stop offset=".45" stop-color="#d89b53"/>
-            <stop offset="1" stop-color="#d89b53" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-
-        <path d="M200 34 L126 151 166 145 91 260 151 244 68 360 171 340 141 414 259 414 229 340 332 360 249 244 309 260 234 145 274 151Z" fill="url(#pine)" stroke="#a8b6b7" stroke-opacity=".25"/>
-        <path d="M200 85 C155 125 270 155 165 204 S280 255 155 310 S260 355 180 395" fill="none" stroke="#d89b53" stroke-opacity=".6" stroke-width="2"/>
-        <path d="M200 85 C245 125 130 155 235 204 S120 255 245 310 S140 355 220 395" fill="none" stroke="#8ca4b4" stroke-opacity=".5" stroke-width="1.5"/>
-
-        <g class="ornament">
-          <circle cx="155" cy="170" r="18" fill="#d89b53" fill-opacity=".82"/>
-          <circle cx="155" cy="170" r="29" fill="url(#light)"/>
-          <circle cx="248" cy="220" r="14" fill="#8ca4b4" fill-opacity=".85"/>
-          <circle cx="248" cy="220" r="25" fill="url(#light)"/>
-          <circle cx="143" cy="290" r="12" fill="#653b43"/>
-          <circle cx="143" cy="290" r="24" fill="url(#light)"/>
-          <circle cx="260" cy="330" r="17" fill="#d89b53" fill-opacity=".75"/>
-          <circle cx="260" cy="330" r="29" fill="url(#light)"/>
-        </g>
-
-        <rect x="181" y="404" width="38" height="66" rx="5" fill="#5b5145"/>
-        <path d="M145 470 H255" stroke="#d89b53" stroke-opacity=".55"/>
-        <circle cx="200" cy="34" r="8" fill="#d89b53"/>
-        <circle cx="200" cy="34" r="22" fill="url(#light)"/>
-      </svg>
-    </div>
+  <div class="hero-bottom">
+    <div>С ТЕПЛОМ И САМООИРОНИЕЙ</div>
+    <div><strong>КОНЕЦ ЭПОХ</strong> / RADIO TEPLO</div>
   </div>
 </section>
 
-<section class="page" id="interaction">
-  <div class="top">
-    <div class="logo">RADIO TEPLO</div>
-    <div class="date">Ёлка эпох</div>
-  </div>
+<section class="interaction" id="choice">
+  <div class="content">
+    <div class="section-label">01 — ЛИЧНАЯ ИСТОРИЯ</div>
 
-  <div class="screen active" id="choose">
-    <div class="kicker">01 / Выбери украшение</div>
-    <h2>Какую эпоху<br>ты готов закончить?</h2>
-    <p class="sub">Выбери свою. Мы не осуждаем. Мы сами там были.</p>
+    <h2>
+      Какую эпоху<br>
+      <em>ты готов закончить?</em>
+    </h2>
+
+    <p class="section-description">
+      Выбери свою. Без осуждения и громких обещаний.
+      Иногда, чтобы начать что-то новое, достаточно
+      просто красиво закончить старое.
+    </p>
 
     <div class="choices">
       <button class="choice" data-era="child" onclick="selectEra(this)">
-        <b>Эпоха вечного ребёнка</b><small>«Мам, а что на ужин?»</small>
+        <span class="choice-number">01</span>
+        <span class="choice-title">Эпоха вечного ребёнка</span>
+        <span class="choice-symbol">↗</span>
       </button>
+
       <button class="choice" data-era="later" onclick="selectEra(this)">
-        <b>Эпоха «я всё успею»</b><small>Когда-нибудь. Но не сегодня.</small>
+        <span class="choice-number">02</span>
+        <span class="choice-title">Эпоха «я всё успею»</span>
+        <span class="choice-symbol">↗</span>
       </button>
+
       <button class="choice" data-era="ex" onclick="selectEra(this)">
-        <b>Эпоха бывших</b><small>Пусть останутся в прошлом. Там им и место.</small>
+        <span class="choice-number">03</span>
+        <span class="choice-title">Эпоха бывших</span>
+        <span class="choice-symbol">↗</span>
       </button>
+
       <button class="choice" data-era="next" onclick="selectEra(this)">
-        <b>Эпоха «со следующего года»</b><small>Спорт, режим, новая жизнь — всё это.</small>
+        <span class="choice-number">04</span>
+        <span class="choice-title">Эпоха «со следующего года»</span>
+        <span class="choice-symbol">↗</span>
       </button>
+
       <button class="choice" data-era="self" onclick="selectEra(this)">
-        <b>Эпоха «ну я такой»</b><small>Можно попробовать быть ещё и другим.</small>
+        <span class="choice-number">05</span>
+        <span class="choice-title">Эпоха «ну я такой»</span>
+        <span class="choice-symbol">↗</span>
       </button>
+
       <button class="choice" data-era="own" onclick="selectEra(this)">
-        <b>Своя эпоха</b><small>Что-то личное, без названия.</small>
+        <span class="choice-number">06</span>
+        <span class="choice-title">Моя собственная эпоха</span>
+        <span class="choice-symbol">↗</span>
       </button>
     </div>
 
-    <button class="btn" id="finishBtn" disabled onclick="finish()">Закончить эту эпоху ✦</button>
-  </div>
+    <button class="primary-btn continue-btn" id="finishBtn" onclick="finish()">
+      ПОСТАВИТЬ ТОЧКУ
+      <span class="btn-arrow">↗</span>
+    </button>
 
-  <div class="screen" id="result">
-    <div class="kicker">02 / Свет прошёл сквозь тебя</div>
-    <h2>Ну всё.<br>Отпускаем.</h2>
-
-    <div class="result-card" id="card">
-      <div class="result-label">Моя завершённая эпоха</div>
-      <div class="result-text" id="message"></div>
+    <div class="result" id="result">
+      <div class="result-title">ТВОЯ ЭПОХА ЗАВЕРШЕНА</div>
+      <div class="result-message" id="message"></div>
       <div class="result-foot">RADIO TEPLO · КОНЕЦ ЭПОХ · 18.12.2026</div>
+
+      <div class="result-actions">
+        <button class="primary-btn" onclick="share()">
+          ПОДЕЛИТЬСЯ
+          <span class="btn-arrow">↗</span>
+        </button>
+
+        <button class="secondary-btn" onclick="resetChoice()">
+          ЗАКОНЧИТЬ ЕЩЁ ОДНУ
+        </button>
+      </div>
     </div>
-
-    <p class="sub">А теперь пусть начнётся что-нибудь хорошее. Или хотя бы интересное.</p>
-
-    <div class="actions">
-      <button class="btn" onclick="share()">Поделиться карточкой ↗</button>
-      <button class="btn secondary" onclick="go('music')">К треку →</button>
-      <button class="btn secondary" onclick="go('choose')">Закончить ещё одну</button>
-    </div>
-  </div>
-
-  <div class="screen" id="music">
-    <div class="kicker">03 / Новая эпоха начинается</div>
-    <h2>КОНЕЦ ЭПОХ.<br><span style="color:var(--amber);font-style:italic">ГОДА НАЧАЛО НОВОГО.</span></h2>
-    <p class="lead">Новый трек RADIO TEPLO — 18 декабря 2026.</p>
-    <p class="sub">Оставь обиды в старом году. И себя самому непутёвому тихо скажи в душе: конец и пох.</p>
-    <button class="btn" onclick="share()">Позвать друзей закончить эпоху ↗</button>
-    <button class="btn secondary" onclick="go('choose')">Вернуться к ёлке</button>
   </div>
 </section>
 
-<div class="footer">С теплом и самоиронией · RADIO TEPLO</div>
+<section class="music-section">
+  <div class="section-label">02 — НОВАЯ ЭПОХА НАЧИНАЕТСЯ</div>
+
+  <h2>
+    КОНЕЦ ЭПОХ.<br>
+    <em>ГОДА НАЧАЛО НОВОГО.</em>
+  </h2>
+
+  <p>
+    Оставь обиды в старом году.<br>
+    И себя самому непутёвому тихо скажи в душе.
+  </p>
+
+  <div class="music-date">18 ДЕКАБРЯ 2026 · RADIO TEPLO</div>
+</section>
+
+<footer>
+  <div><strong>RADIO TEPLO</strong></div>
+  <div>С ТЕПЛОМ И САМООИРОНИЕЙ</div>
+  <div>© 2026</div>
+</footer>
 
 <script>
 let selected = null;
@@ -194,70 +678,109 @@ const messages = {
     "Ты вырос. Но внутренний ребёнок всё ещё ждёт, что кто-нибудь нарежет ему яблоко. Пусть в новом году он хотя бы сам помоет посуду.",
     "Эпоха «я взрослый, но позвоню маме» официально завершена. Хотя звонить маме всё равно можно."
   ],
+
   later: [
     "Всё успеть невозможно. Зато можно успеть выдохнуть, обнять своих и не делать вид, что ты календарь с ногами.",
     "Список дел не закончится никогда. А вот вечер с близкими — вполне. Закрывай ноутбук, эпоха."
   ],
+
   ex: [
     "Пусть бывшие останутся в прошлом, как старый пароль от почты. Не вспоминаем, не восстанавливаем.",
     "Ты не обязан возвращаться туда, где однажды уже закончилась музыка. Включай новую."
   ],
+
   next: [
     "Со следующего года — это прекрасное место. Но давай хотя бы начнём с этой недели. Без героизма.",
     "Новая жизнь не обязана начинаться с понедельника. Можно начать с мандарина и хорошего сна."
   ],
+
   self: [
     "«Ну я такой» — не приговор, а черновик. Можно переписать пару строк. Можно оставить смешные.",
     "Не обязательно становиться идеальным. Достаточно иногда быть чуточку добрее к себе — и к людям рядом."
   ],
+
   own: [
     "Не всё нужно объяснять словами. Некоторые эпохи просто тихо закрываешь и идёшь дальше — к своим.",
     "Пусть закончится то, что давно просилось на выход. А хорошее пусть задержится, сколько захочет."
   ]
 };
 
-function go(id) {
-  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-  document.getElementById(id).classList.add('active');
-  document.getElementById('interaction').scrollIntoView({behavior:'smooth'});
+function scrollToChoice() {
+  document.getElementById("choice").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
-function selectEra(el) {
-  document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
-  el.classList.add('selected');
-  selected = el.dataset.era;
-  document.getElementById('finishBtn').disabled = false;
+function selectEra(button) {
+  document.querySelectorAll(".choice").forEach(choice => {
+    choice.classList.remove("selected");
+  });
+
+  button.classList.add("selected");
+  selected = button.dataset.era;
+
+  document.getElementById("finishBtn").classList.add("ready");
 }
 
 function finish() {
   if (!selected) return;
+
   const options = messages[selected];
-  document.getElementById('message').textContent = options[Math.floor(Math.random() * options.length)];
-  go('result');
+  const message = options[Math.floor(Math.random() * options.length)];
+
+  document.getElementById("message").textContent = message;
+
+  const result = document.getElementById("result");
+  result.classList.add("show");
+
+  result.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
+}
+
+function resetChoice() {
+  selected = null;
+
+  document.querySelectorAll(".choice").forEach(choice => {
+    choice.classList.remove("selected");
+  });
+
+  document.getElementById("finishBtn").classList.remove("ready");
+  document.getElementById("result").classList.remove("show");
+
+  document.getElementById("choice").scrollIntoView({
+    behavior: "smooth"
+  });
 }
 
 async function share() {
-  const txt = document.getElementById('message').textContent || 'Какую эпоху ты готов закончить?';
-  const shareText = 'Я заканчиваю свою эпоху вместе с RADIO TEPLO. «КОНЕЦ ЭПОХ» — 18.12.2026\n' + txt + '\nА какую эпоху закончишь ты?';
+  const message = document.getElementById("message").textContent;
+
+  const text =
+    "Я заканчиваю свою эпоху вместе с RADIO TEPLO.\n\n" +
+    message +
+    "\n\nКОНЕЦ ЭПОХ — 18.12.2026\n" +
+    location.href;
 
   if (navigator.share) {
     try {
       await navigator.share({
-        title: 'КОНЕЦ ЭПОХ — RADIO TEPLO',
-        text: shareText,
-        url: location.href
+        title: "КОНЕЦ ЭПОХ — RADIO TEPLO",
+        text: text
       });
       return;
-    } catch(e) {}
+    } catch (e) {}
   }
 
   try {
-    await navigator.clipboard.writeText(shareText + '\n' + location.href);
-    alert('Текст карточки скопирован. Отправь его друзьям!');
-  } catch(e) {
-    alert(shareText);
+    await navigator.clipboard.writeText(text);
+    alert("Текст скопирован. Отправь его друзьям!");
+  } catch (e) {
+    alert(text);
   }
 }
 </script>
+
 </body>
 </html>
