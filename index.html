@@ -12,35 +12,73 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #060504;
-  --bg-soft: #0d0b09;
-  --text: #F2F1EF;
-  --text-dim: #8C8C8C;
+  --bg: #0a0604;
+  --text: #F2EBDC;
+  --text-dim: #8a7a68;
   --accent: #F9A602;
 }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-  background: var(--bg);
+  background: #060403;
   color: var(--text);
   font-family: 'Inter', sans-serif;
   font-weight: 300;
   overflow-x: hidden;
   line-height: 1.6;
+  min-height: 100vh;
 }
 
-/* grain overlay */
+/* ==== COZY ROOM BACKGROUND ==== */
+.bg-room {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 55% at 18% 22%, rgba(190, 92, 24, 0.18) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(140, 60, 14, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(60, 30, 12, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse at center, #1a0f08 0%, #0e0704 65%, #050302 100%);
+}
+.bg-bokeh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bokeh-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffc860 0%, #ff8a00 45%, transparent 100%);
+  filter: blur(5px);
+  opacity: 0.5;
+  animation: bokehFloat ease-in-out infinite alternate;
+}
+@keyframes bokehFloat {
+  0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+  50% { opacity: 0.6; }
+  100% { transform: translate(25px, -35px) scale(1.15); opacity: 0.35; }
+}
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 85%, rgba(0,0,0,0.8) 100%);
+}
 body::before {
   content: '';
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 1;
-  opacity: 0.04;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 2;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* audio toggle */
+/* ==== AUDIO ==== */
 .audio-toggle {
   position: fixed;
   bottom: 24px;
@@ -49,8 +87,8 @@ body::before {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  border: 1px solid rgba(249,166,2,0.4);
-  background: rgba(6,5,4,0.7);
+  border: 1px solid rgba(249,166,2,0.35);
+  background: rgba(10,6,4,0.7);
   backdrop-filter: blur(10px);
   color: var(--accent);
   cursor: pointer;
@@ -59,13 +97,13 @@ body::before {
   justify-content: center;
   transition: all 0.3s ease;
 }
-.audio-toggle:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(249,166,2,0.3); }
+.audio-toggle:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(249,166,2,0.35); }
 .audio-toggle svg { width: 20px; height: 20px; }
 .audio-toggle .icon-on { display: none; }
 .audio-toggle.playing .icon-off { display: none; }
 .audio-toggle.playing .icon-on { display: block; }
 
-/* hero */
+/* ==== HERO ==== */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -73,42 +111,33 @@ body::before {
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow: hidden;
+  z-index: 3;
   padding: 40px 20px;
+  text-align: center;
 }
-.hero-beam {
-  position: absolute;
-  inset: -20% -50%;
-  background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(249,166,2,0.15), transparent 60%),
-              radial-gradient(ellipse 50% 40% at 70% 60%, rgba(255,140,0,0.08), transparent 60%);
-  animation: beamMove 25s ease-in-out infinite alternate;
-  pointer-events: none;
-}
-@keyframes beamMove {
-  0% { transform: translate(-5%, -5%) rotate(-5deg); }
-  100% { transform: translate(5%, 5%) rotate(5deg); }
-}
-.hero-content { position: relative; text-align: center; z-index: 2; }
+.hero-content { position: relative; z-index: 2; }
 .hero-eyebrow {
   font-size: 12px;
   letter-spacing: 0.5em;
   color: var(--text-dim);
-  margin-bottom: 24px;
+  margin-bottom: 28px;
   text-transform: uppercase;
 }
 .hero-title {
   font-family: 'Cormorant Garamond', serif;
   font-weight: 300;
-  font-size: clamp(56px, 12vw, 160px);
-  line-height: 0.9;
+  font-size: clamp(56px, 13vw, 170px);
+  line-height: 0.88;
   letter-spacing: -0.02em;
   color: var(--text);
-  text-shadow: 0 0 60px rgba(249,166,2,0.15);
+  text-shadow:
+    0 0 30px rgba(249,166,2,0.15),
+    0 0 80px rgba(249,166,2,0.08);
 }
 .hero-date {
-  margin-top: 40px;
-  font-size: 14px;
-  letter-spacing: 0.4em;
+  margin-top: 42px;
+  font-size: 13px;
+  letter-spacing: 0.42em;
   color: var(--accent);
   text-transform: uppercase;
 }
@@ -117,116 +146,117 @@ body::before {
   bottom: 32px;
   left: 50%;
   transform: translateX(-50%);
-  font-size: 11px;
-  letter-spacing: 0.3em;
+  font-size: 10px;
+  letter-spacing: 0.4em;
   color: var(--text-dim);
   text-transform: uppercase;
   animation: bounce 3s ease-in-out infinite;
 }
 @keyframes bounce {
-  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
   50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
 }
 
-section { position: relative; padding: 100px 24px; }
+section { position: relative; z-index: 3; padding: 100px 24px; }
 .container { max-width: 720px; margin: 0 auto; }
 
-/* garland */
-.garland-section { min-height: 100vh; display: flex; align-items: center; }
-.garland-wrap { display: flex; flex-direction: column; align-items: center; gap: 40px; width: 100%; }
-.garland-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 44px);
-  font-weight: 300;
-  text-align: center;
-  color: var(--text);
-  opacity: 0.9;
+/* ==== GARLAND ==== */
+.garland-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.garland-sub {
-  font-size: 12px;
-  letter-spacing: 0.3em;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  text-align: center;
-  margin-top: -24px;
-}
-.garland {
-  position: relative;
+.garland-inner {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 32px;
-  padding: 40px 0;
+  gap: 14px;
 }
-.garland::before {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent, rgba(249,166,2,0.3), transparent);
-  transform: translateX(-50%);
+.garland-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 52px);
+  font-weight: 300;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 0 40px rgba(249,166,2,0.15);
 }
-.dot {
-  position: relative;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 35%, #ffe4a0, var(--accent) 60%, #a66a00);
-  box-shadow: 0 0 20px rgba(249,166,2,0.5), 0 0 40px rgba(249,166,2,0.2);
+.garland-sub {
+  font-size: 11px;
+  letter-spacing: 0.35em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  text-align: center;
+  margin-bottom: 20px;
+}
+.garland-wrap {
+  width: 100%;
+  padding: 10px 10px 20px;
+  overflow: visible;
+}
+.garland-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 0 40px rgba(249,166,2,0.08));
+}
+.bulb-glow {
+  animation: bulbPulse 3.5s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes bulbPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.bulb-group {
   cursor: pointer;
-  transition: all 0.4s ease;
-  border: none;
-  padding: 0;
-  z-index: 2;
+  transition: opacity 0.3s ease;
 }
-.dot::after {
-  content: '';
-  position: absolute;
-  inset: -8px;
-  border-radius: 50%;
-  border: 1px solid rgba(249,166,2,0.3);
-  animation: pulse 3s ease-in-out infinite;
+.bulb-group:hover .bulb-body {
+  filter: brightness(1.3) drop-shadow(0 0 8px #ffb030);
 }
-@keyframes pulse {
-  0%, 100% { transform: scale(1); opacity: 0.6; }
-  50% { transform: scale(1.4); opacity: 0; }
+.bulb-group.revealed .bulb-glow {
+  animation: none;
+  opacity: 0.25;
 }
-.dot:hover { transform: scale(1.3); box-shadow: 0 0 30px rgba(249,166,2,0.9), 0 0 60px rgba(249,166,2,0.4); }
-.dot.revealed {
-  background: radial-gradient(circle at 35% 35%, #fff2cc, #d1a030 70%, #6b4500);
-  box-shadow: 0 0 15px rgba(249,166,2,0.3);
+.bulb-group.revealed .bulb-body {
+  fill: url(#bulbDim);
 }
-.dot.revealed::after { animation: none; opacity: 0; }
 
 .garland-message {
   position: fixed;
   top: 50%; left: 50%;
-  transform: translate(-50%, -50%) scale(0.9);
+  transform: translate(-50%, -50%) scale(0.92);
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: clamp(24px, 4vw, 42px);
+  font-size: clamp(26px, 4.5vw, 48px);
   font-weight: 300;
   text-align: center;
   color: var(--text);
-  text-shadow: 0 0 40px rgba(249,166,2,0.4);
+  text-shadow:
+    0 0 30px rgba(249,166,2,0.5),
+    0 0 80px rgba(249,166,2,0.25);
   max-width: 90vw;
   padding: 24px;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.7s ease, transform 0.7s ease;
   z-index: 50;
 }
 .garland-message.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 
 .particle {
   position: fixed;
-  width: 4px; height: 4px;
+  width: 5px; height: 5px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #ffc860;
   pointer-events: none;
   z-index: 60;
-  box-shadow: 0 0 6px var(--accent);
+  box-shadow: 0 0 8px #ffa030, 0 0 16px rgba(255,140,0,0.6);
 }
 
 .garland-final {
@@ -236,33 +266,25 @@ section { position: relative; padding: 100px 24px; }
   font-size: clamp(20px, 3vw, 32px);
   color: var(--accent);
   opacity: 0;
-  transform: translateY(20px);
-  transition: all 1s ease;
-  margin-top: 40px;
+  transform: translateY(16px);
+  transition: all 1.2s ease;
+  margin-top: 20px;
 }
 .garland-final.show { opacity: 1; transform: translateY(0); }
 
-/* lyrics */
-.lyrics-section { background: linear-gradient(to bottom, var(--bg), var(--bg-soft), var(--bg)); }
-.lyrics { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 2.4vw, 26px); line-height: 2; font-weight: 300; }
-.lyric-line { opacity: 0.15; transition: opacity 0.8s ease, color 0.8s ease; margin-bottom: 4px; }
-.lyric-line.visible { opacity: 1; color: var(--text); }
-.lyric-line.chorus { font-style: italic; }
-.lyric-line.chorus.visible { opacity: 0.95; color: var(--accent); }
-.lyrics .gap { height: 24px; }
-
-/* form */
+/* ==== FORM ==== */
 .epoch-form-section { text-align: center; }
 .form-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(28px, 4vw, 46px);
   font-weight: 300;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
+  text-shadow: 0 0 40px rgba(249,166,2,0.1);
 }
 .form-sub {
   color: var(--text-dim);
-  font-size: 13px;
-  letter-spacing: 0.2em;
+  font-size: 11px;
+  letter-spacing: 0.35em;
   text-transform: uppercase;
   margin-bottom: 40px;
 }
@@ -270,7 +292,7 @@ section { position: relative; padding: 100px 24px; }
 .epoch-input {
   width: 100%;
   padding: 16px 20px;
-  background: transparent;
+  background: rgba(20,10,5,0.4);
   border: 1px solid rgba(249,166,2,0.3);
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
@@ -278,9 +300,10 @@ section { position: relative; padding: 100px 24px; }
   text-align: center;
   outline: none;
   transition: all 0.3s ease;
+  border-radius: 2px;
 }
 .epoch-input::placeholder { color: var(--text-dim); font-style: italic; }
-.epoch-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(249,166,2,0.15); }
+.epoch-input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(249,166,2,0.2); }
 .epoch-submit {
   padding: 16px 32px;
   background: transparent;
@@ -292,8 +315,9 @@ section { position: relative; padding: 100px 24px; }
   text-transform: uppercase;
   cursor: pointer;
   transition: all 0.3s ease;
+  border-radius: 2px;
 }
-.epoch-submit:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 30px rgba(249,166,2,0.4); }
+.epoch-submit:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 30px rgba(249,166,2,0.45); }
 .epoch-saved {
   margin-top: 40px;
   font-family: 'Cormorant Garamond', serif;
@@ -305,48 +329,49 @@ section { position: relative; padding: 100px 24px; }
 }
 .epoch-saved.show { opacity: 1; }
 .epoch-cloud {
-  margin-top: 60px;
+  margin-top: 48px;
   display: flex;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
   justify-content: center;
 }
 .epoch-cloud-item {
   font-family: 'Cormorant Garamond', serif;
   font-style: italic;
-  font-size: 18px;
+  font-size: 17px;
   color: var(--text-dim);
-  padding: 8px 16px;
+  padding: 6px 16px;
   border: 1px solid rgba(249,166,2,0.15);
   border-radius: 100px;
 }
 
-/* final */
+/* ==== FINAL ==== */
 .final-section { text-align: center; padding-bottom: 120px; }
 .final-photo {
   width: 100%;
-  max-width: 560px;
+  max-width: 520px;
   aspect-ratio: 4 / 5;
-  margin: 0 auto 40px;
+  margin: 0 auto 36px;
   border-radius: 2px;
-  background: linear-gradient(135deg, #1a1410, #0d0b09);
-  position: relative;
   overflow: hidden;
-  box-shadow: 0 0 80px rgba(249,166,2,0.08);
+  position: relative;
+  background:
+    radial-gradient(ellipse at center, #2a1a10, #0e0704);
+  box-shadow: 0 0 100px rgba(249,166,2,0.12);
 }
-.final-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.05); }
+.final-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) contrast(1.05) brightness(0.95); }
 .final-caption {
   font-size: 11px;
-  letter-spacing: 0.4em;
+  letter-spacing: 0.42em;
   color: var(--text-dim);
   text-transform: uppercase;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
 .final-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 44px);
+  font-size: clamp(28px, 4vw, 46px);
   font-weight: 300;
-  margin-bottom: 32px;
+  margin-bottom: 36px;
 }
 .remind-btn {
   display: inline-block;
@@ -361,8 +386,9 @@ section { position: relative; padding: 100px 24px; }
   cursor: pointer;
   background: transparent;
   font-family: inherit;
+  border-radius: 2px;
 }
-.remind-btn:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 40px rgba(249,166,2,0.4); }
+.remind-btn:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 40px rgba(249,166,2,0.45); }
 .socials {
   margin-top: 60px;
   display: flex;
@@ -381,10 +407,10 @@ section { position: relative; padding: 100px 24px; }
 .socials a:hover { color: var(--accent); }
 
 @media (max-width: 600px) {
-  section { padding: 80px 20px; }
-  .hero-title { font-size: clamp(48px, 16vw, 90px); }
-  .garland { gap: 28px; }
-  .dot { width: 18px; height: 18px; }
+  section { padding: 80px 18px; }
+  .hero-title { font-size: clamp(48px, 16vw, 96px); }
+  .garland-title { font-size: 28px; }
+  .garland-wrap { padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -398,6 +424,10 @@ section { position: relative; padding: 100px 24px; }
 </head>
 <body>
 
+<div class="bg-room"></div>
+<div class="bg-bokeh" id="bokeh"></div>
+<div class="vignette"></div>
+
 <button class="audio-toggle" id="audioToggle" aria-label="Включить звук">
   <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
   <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
@@ -409,53 +439,57 @@ section { position: relative; padding: 100px 24px; }
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-beam"></div>
   <div class="hero-content">
     <div class="hero-eyebrow">Radio Teplo</div>
     <h1 class="hero-title">Конец<br>эпох</h1>
     <div class="hero-date">18 декабря</div>
   </div>
-  <div class="hero-scroll">Листай</div>
+  <div class="hero-scroll">листай</div>
 </section>
 
 <!-- GARLAND -->
 <section class="garland-section">
-  <div class="container garland-wrap">
+  <div class="garland-inner">
     <h2 class="garland-title">Гирлянда эпох</h2>
-    <p class="garland-sub">Нажми на огонёк</p>
-    <div class="garland" id="garland"></div>
+    <p class="garland-sub">нажми на огонёк</p>
+    <div class="garland-wrap">
+      <svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid meet" class="garland-svg" id="garlandSvg">
+        <defs>
+          <radialGradient id="bulbGrad" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#fff8dc"/>
+            <stop offset="30%" stop-color="#ffd76a"/>
+            <stop offset="68%" stop-color="#e89617"/>
+            <stop offset="100%" stop-color="#6b3a00"/>
+          </radialGradient>
+          <radialGradient id="bulbDim" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#8a6438"/>
+            <stop offset="55%" stop-color="#4a2e10"/>
+            <stop offset="100%" stop-color="#1a0d04"/>
+          </radialGradient>
+          <radialGradient id="glowGrad">
+            <stop offset="0%" stop-color="#ffb030" stop-opacity="0.65"/>
+            <stop offset="35%" stop-color="#ff8800" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <path class="wire" d="M 0,20 Q 100,100 200,20 Q 300,100 400,20 Q 500,100 600,20 Q 700,100 800,20"
+              stroke="#1a1005" stroke-width="1.2" fill="none" opacity="0.95"/>
+        <g id="bulbs"></g>
+      </svg>
+    </div>
     <div class="garland-final" id="garlandFinal">Конец и пох. Тихо сказать в душе</div>
   </div>
 </section>
 
 <div class="garland-message" id="garlandMessage"></div>
 
-<!-- LYRICS -->
-<section class="lyrics-section">
-  <div class="container lyrics" id="lyrics">
-    <div class="lyric-line">Снег оставит след в прихожей</div>
-    <div class="lyric-line">На стекле мороз</div>
-    <div class="lyric-line">Мандариновая кожа</div>
-    <div class="lyric-line">Запахом бьёт в нос</div>
-    <div class="gap"></div>
-    <div class="lyric-line chorus">Конец эпох</div>
-    <div class="lyric-line chorus">Года начало нового</div>
-    <div class="lyric-line chorus">Конец и пох</div>
-    <div class="lyric-line chorus">Обиды оставив уже</div>
-    <div class="lyric-line chorus">Конец эпох</div>
-    <div class="lyric-line chorus">Себя самому непутёвому</div>
-    <div class="lyric-line chorus">Конец и пох</div>
-    <div class="lyric-line chorus">Тихо сказать в душе</div>
-  </div>
-</section>
-
 <!-- FORM -->
 <section class="epoch-form-section">
   <div class="container">
     <h2 class="form-title">Какую эпоху ты готов закончить?</h2>
-    <p class="form-sub">Анонимно</p>
+    <p class="form-sub">анонимно</p>
     <form class="epoch-form" id="epochForm">
-      <input type="text" class="epoch-input" id="epochInput" placeholder="Напиши здесь…" maxlength="140" required>
+      <input type="text" class="epoch-input" id="epochInput" placeholder="напиши здесь…" maxlength="140" required>
       <button type="submit" class="epoch-submit">Оставить</button>
     </form>
     <div class="epoch-saved" id="epochSaved"></div>
@@ -483,9 +517,26 @@ section { position: relative; padding: 100px 24px; }
 <script>
 (function() {
   'use strict';
+  const SVG_NS = 'http://www.w3.org/2000/svg';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ============ AUDIO ============ */
+  /* ==== BOKEH BACKGROUND ==== */
+  const bokeh = document.getElementById('bokeh');
+  const bokehCount = window.innerWidth < 600 ? 18 : 32;
+  for (let i = 0; i < bokehCount; i++) {
+    const d = document.createElement('div');
+    d.className = 'bokeh-dot';
+    const size = 2 + Math.random() * 14;
+    d.style.width = size + 'px';
+    d.style.height = size + 'px';
+    d.style.left = (Math.random() * 100) + '%';
+    d.style.top = (Math.random() * 100) + '%';
+    d.style.animationDelay = (-Math.random() * 12) + 's';
+    d.style.animationDuration = (10 + Math.random() * 12) + 's';
+    bokeh.appendChild(d);
+  }
+
+  /* ==== AUDIO ==== */
   const audio = document.getElementById('bgAudio');
   const audioToggle = document.getElementById('audioToggle');
   audioToggle.addEventListener('click', () => {
@@ -493,7 +544,7 @@ section { position: relative; padding: 100px 24px; }
       audio.play().then(() => {
         audioToggle.classList.add('playing');
         audioToggle.setAttribute('aria-label', 'Выключить звук');
-      }).catch(err => console.warn('Audio not available:', err));
+      }).catch(err => console.warn('Audio:', err));
     } else {
       audio.pause();
       audioToggle.classList.remove('playing');
@@ -501,7 +552,7 @@ section { position: relative; padding: 100px 24px; }
     }
   });
 
-  /* ============ GARLAND ============ */
+  /* ==== GARLAND ==== */
   const lines = [
     'Снег оставит след в прихожей',
     'Мандариновая кожа',
@@ -511,44 +562,122 @@ section { position: relative; padding: 100px 24px; }
     'Тихо сказать в душе',
     'Конец и пох'
   ];
-  const garland = document.getElementById('garland');
+
+  const svgEl = document.getElementById('garlandSvg');
+  const bulbsGroup = document.getElementById('bulbs');
   const msgEl = document.getElementById('garlandMessage');
   const finalEl = document.getElementById('garlandFinal');
+
+  // Wire Y formula (matches path above, 4 arcs across 800px)
+  const VIEW_W = 800;
+  function wireY(x) {
+    const arcW = VIEW_W / 4;
+    const xInArc = ((x % arcW) + arcW) % arcW;
+    const t = xInArc / arcW;
+    const topY = 20;
+    const controlY = 100;
+    return topY + 2 * (1 - t) * t * (controlY - topY);
+  }
+
+  const bulbXs = [80, 180, 280, 400, 520, 620, 720];
+  const STEM = 28;
+
   let revealedCount = 0;
   let msgTimer = null;
 
-  lines.forEach((line, i) => {
-    const dot = document.createElement('button');
-    dot.className = 'dot';
-    dot.setAttribute('aria-label', 'Открыть послание ' + (i + 1));
-    dot.dataset.line = line;
-    dot.addEventListener('click', () => onDotClick(dot));
-    garland.appendChild(dot);
-  });
+  function createBulb(bx, i) {
+    const wy = wireY(bx);
+    const bulbY = wy + STEM + 8;
 
-  function onDotClick(dot) {
-    const rect = dot.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
+    const g = document.createElementNS(SVG_NS, 'g');
+    g.classList.add('bulb-group');
+    g.dataset.index = i;
+    g.dataset.line = lines[i];
 
-    if (!reduceMotion) spawnParticles(cx, cy);
+    const hit = document.createElementNS(SVG_NS, 'circle');
+    hit.setAttribute('cx', bx);
+    hit.setAttribute('cy', bulbY);
+    hit.setAttribute('r', 22);
+    hit.setAttribute('fill', 'transparent');
 
-    if (!dot.classList.contains('revealed')) {
-      dot.classList.add('revealed');
+    const glow = document.createElementNS(SVG_NS, 'circle');
+    glow.setAttribute('cx', bx);
+    glow.setAttribute('cy', bulbY);
+    glow.setAttribute('r', 26);
+    glow.setAttribute('fill', 'url(#glowGrad)');
+    glow.classList.add('bulb-glow');
+    glow.style.animationDelay = (i * 0.35) + 's';
+
+    const stem = document.createElementNS(SVG_NS, 'path');
+    const stemMid = (wy + bulbY - 10) / 2;
+    stem.setAttribute('d', `M ${bx},${wy} Q ${bx+1.5},${stemMid} ${bx},${bulbY-10}`);
+    stem.setAttribute('stroke', '#1a1005');
+    stem.setAttribute('stroke-width', '1');
+    stem.setAttribute('fill', 'none');
+
+    const cap = document.createElementNS(SVG_NS, 'rect');
+    cap.setAttribute('x', bx - 3);
+    cap.setAttribute('y', bulbY - 10);
+    cap.setAttribute('width', 6);
+    cap.setAttribute('height', 3.5);
+    cap.setAttribute('fill', '#1a1005');
+    cap.setAttribute('rx', 1);
+
+    const body = document.createElementNS(SVG_NS, 'ellipse');
+    body.setAttribute('cx', bx);
+    body.setAttribute('cy', bulbY);
+    body.setAttribute('rx', 6);
+    body.setAttribute('ry', 7.5);
+    body.setAttribute('fill', 'url(#bulbGrad)');
+    body.classList.add('bulb-body');
+
+    const hl = document.createElementNS(SVG_NS, 'ellipse');
+    hl.setAttribute('cx', bx - 1.8);
+    hl.setAttribute('cy', bulbY - 2.5);
+    hl.setAttribute('rx', 1.5);
+    hl.setAttribute('ry', 2.2);
+    hl.setAttribute('fill', '#ffffff');
+    hl.setAttribute('opacity', '0.75');
+
+    g.appendChild(hit);
+    g.appendChild(glow);
+    g.appendChild(stem);
+    g.appendChild(cap);
+    g.appendChild(body);
+    g.appendChild(hl);
+
+    g.addEventListener('click', () => onBulbClick(g, bx, bulbY));
+
+    return g;
+  }
+
+  bulbXs.forEach((bx, i) => bulbsGroup.appendChild(createBulb(bx, i)));
+
+  function onBulbClick(g, bx, bulbY) {
+    if (!reduceMotion) {
+      const rect = svgEl.getBoundingClientRect();
+      const scale = rect.width / VIEW_W;
+      const screenX = rect.left + bx * scale;
+      const screenY = rect.top + bulbY * scale;
+      spawnParticles(screenX, screenY);
+    }
+
+    if (!g.classList.contains('revealed')) {
+      g.classList.add('revealed');
       revealedCount++;
       if (revealedCount === lines.length) {
-        setTimeout(() => finalEl.classList.add('show'), 800);
+        setTimeout(() => finalEl.classList.add('show'), 700);
       }
     }
 
-    msgEl.textContent = dot.dataset.line;
+    msgEl.textContent = g.dataset.line;
     msgEl.classList.add('show');
     clearTimeout(msgTimer);
     msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
   }
 
   function spawnParticles(x, y) {
-    const count = 14;
+    const count = 16;
     for (let i = 0; i < count; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
@@ -556,38 +685,29 @@ section { position: relative; padding: 100px 24px; }
       p.style.top = y + 'px';
       document.body.appendChild(p);
 
-      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
-      const dist = 40 + Math.random() * 60;
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+      const dist = 40 + Math.random() * 70;
       const dx = Math.cos(angle) * dist;
       const dy = Math.sin(angle) * dist;
 
       p.animate([
-        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
         { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
       ], {
-        duration: 900 + Math.random() * 400,
+        duration: 900 + Math.random() * 500,
         easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
         fill: 'forwards'
       }).onfinish = () => p.remove();
     }
   }
 
-  /* ============ LYRICS ============ */
-  const lyricLines = document.querySelectorAll('.lyric-line');
-  const lyricObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) entry.target.classList.add('visible');
-    });
-  }, { threshold: 0.6 });
-  lyricLines.forEach(line => lyricObserver.observe(line));
-
-  /* ============ EPOCH FORM ============ */
+  /* ==== FORM ==== */
   const form = document.getElementById('epochForm');
   const input = document.getElementById('epochInput');
   const savedEl = document.getElementById('epochSaved');
   const cloudEl = document.getElementById('epochCloud');
 
-  function renderSavedEpochs() {
+  function renderSaved() {
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
     cloudEl.innerHTML = '';
@@ -611,15 +731,14 @@ section { position: relative; padding: 100px 24px; }
     savedEl.textContent = '«' + value + '» — оставлено';
     savedEl.classList.add('show');
     input.value = '';
-    renderSavedEpochs();
+    renderSaved();
     setTimeout(() => savedEl.classList.remove('show'), 4000);
   });
 
-  renderSavedEpochs();
+  renderSaved();
 
-  /* ============ REMIND ============ */
-  const remindBtn = document.getElementById('remindBtn');
-  remindBtn.addEventListener('click', () => {
+  /* ==== REMIND ==== */
+  document.getElementById('remindBtn').addEventListener('click', () => {
     const now = new Date();
     const year = (now.getMonth() === 11 && now.getDate() > 18) ? now.getFullYear() + 1 : now.getFullYear();
     const start = `${year}1218T190000`;
