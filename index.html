@@ -2,784 +2,635 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#10110f">
-
-<title>КОНЕЦ ЭПОХ — RADIO TEPLO</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RADIO TEPLO — Конец эпох</title>
+<meta name="description" content="Конец эпох — новая песня RADIO TEPLO. 18 декабря.">
+<meta property="og:title" content="RADIO TEPLO — Конец эпох">
+<meta property="og:description" content="18 декабря. Тихо сказать в душе.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
-
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #10110f;
-  --cream: #eee9df;
-  --gold: #c9a36c;
-  --muted: #aaa69b;
-  --line: rgba(238,233,223,.18);
+  --bg: #060504;
+  --bg-soft: #0d0b09;
+  --text: #F2F1EF;
+  --text-dim: #8C8C8C;
+  --accent: #F9A602;
 }
-
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  margin: 0;
   background: var(--bg);
-  color: var(--cream);
-  font-family: Manrope, sans-serif;
-  font-weight: 400;
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
   overflow-x: hidden;
+  line-height: 1.6;
 }
 
-button {
-  font-family: inherit;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-.noise {
+/* grain overlay */
+body::before {
+  content: '';
   position: fixed;
   inset: 0;
-  z-index: 5;
   pointer-events: none;
-  opacity: .045;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+  z-index: 1;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-header {
-  position: absolute;
-  z-index: 10;
-  top: 0;
-  left: 0;
-  width: 100%;
-  padding: 30px 5.5%;
+/* audio toggle */
+.audio-toggle {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(249,166,2,0.4);
+  background: rgba(6,5,4,0.7);
+  backdrop-filter: blur(10px);
+  color: var(--accent);
+  cursor: pointer;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,.09);
-}
-
-.brand {
-  font-size: 12px;
-  letter-spacing: .22em;
-  font-weight: 800;
-}
-
-.header-right {
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: .16em;
-}
-
-.hero {
-  min-height: 100svh;
-  position: relative;
-  display: grid;
-  grid-template-columns: 48% 52%;
-  align-items: center;
-  overflow: hidden;
-  background:
-    radial-gradient(ellipse at 20% 20%, #5c51401c, transparent 50%),
-    linear-gradient(110deg, #10110f 0%, #171813 48%, #090a08 100%);
-}
-
-.hero-image {
-  position: absolute;
-  inset: 0 0 0 36%;
-  background-image:
-    linear-gradient(90deg, #10110f 0%, rgba(16,17,15,.45) 25%, transparent 60%),
-    linear-gradient(0deg, #10110f 0%, transparent 25%, rgba(10,11,9,.12) 75%, #10110f99 100%),
-    url("https://images.unsplash.com/photo-1766068968992-4824def923bd?auto=format&fit=crop&fm=jpg&q=90&w=3000");
-  background-position: center, center, 55% center;
-  background-size: cover;
-  filter: saturate(.78);
-  transform: scale(1.04);
-  animation: imageReveal 2.4s ease both;
-}
-
-.hero-image::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(ellipse at 72% 40%, transparent 25%, #0b0c0a50 80%),
-    linear-gradient(90deg, #10110f 0%, transparent 40%);
-}
-
-@keyframes imageReveal {
-  from { opacity: 0; transform: scale(1.1); }
-  to { opacity: 1; transform: scale(1.04); }
-}
-
-.hero-content {
-  position: relative;
-  z-index: 2;
-  padding: 140px 0 100px 11.5%;
-  max-width: 760px;
-  animation: textReveal 1.3s .2s both;
-}
-
-@keyframes textReveal {
-  from { opacity: 0; transform: translateY(25px); }
-  to { opacity: 1; transform: none; }
-}
-
-.eyebrow {
-  font-size: 10px;
-  letter-spacing: .25em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 35px;
-}
-
-h1 {
-  font-size: clamp(55px, 8.5vw, 118px);
-  font-weight: 800;
-  line-height: .87;
-  letter-spacing: -.085em;
-  margin: 0;
-}
-
-h1 span {
-  display: block;
-  font-family: "Playfair Display", serif;
-  font-weight: 500;
-  font-style: italic;
-  letter-spacing: -.055em;
-  color: var(--gold);
-  margin-top: 12px;
-}
-
-.hero-description {
-  font-size: 15px;
-  line-height: 1.8;
-  color: #c5c0b6;
-  max-width: 390px;
-  margin: 35px 0;
-  font-weight: 300;
-}
-
-.primary-btn {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  background: var(--cream);
-  color: #171712;
-  border: 0;
-  border-radius: 2px;
-  padding: 19px 25px;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .08em;
-  transition: .3s;
-  cursor: pointer;
+  transition: all 0.3s ease;
 }
+.audio-toggle:hover { border-color: var(--accent); box-shadow: 0 0 20px rgba(249,166,2,0.3); }
+.audio-toggle svg { width: 20px; height: 20px; }
+.audio-toggle .icon-on { display: none; }
+.audio-toggle.playing .icon-off { display: none; }
+.audio-toggle.playing .icon-on { display: block; }
 
-.primary-btn:hover {
-  background: var(--gold);
-  transform: translateY(-2px);
-}
-
-.btn-arrow {
-  font-size: 18px;
-  font-weight: 300;
-}
-
-.hero-meta {
-  margin-top: 45px;
+/* hero */
+.hero {
+  min-height: 100vh;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 15px;
-  font-size: 9px;
-  letter-spacing: .16em;
-  color: #918d83;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 20px;
 }
-
-.hero-meta span {
-  width: 30px;
-  height: 1px;
-  background: var(--gold);
+.hero-beam {
+  position: absolute;
+  inset: -20% -50%;
+  background: radial-gradient(ellipse 60% 50% at 30% 40%, rgba(249,166,2,0.15), transparent 60%),
+              radial-gradient(ellipse 50% 40% at 70% 60%, rgba(255,140,0,0.08), transparent 60%);
+  animation: beamMove 25s ease-in-out infinite alternate;
+  pointer-events: none;
 }
-
-.hero-bottom {
+@keyframes beamMove {
+  0% { transform: translate(-5%, -5%) rotate(-5deg); }
+  100% { transform: translate(5%, 5%) rotate(5deg); }
+}
+.hero-content { position: relative; text-align: center; z-index: 2; }
+.hero-eyebrow {
+  font-size: 12px;
+  letter-spacing: 0.5em;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+  text-transform: uppercase;
+}
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: clamp(56px, 12vw, 160px);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  text-shadow: 0 0 60px rgba(249,166,2,0.15);
+}
+.hero-date {
+  margin-top: 40px;
+  font-size: 14px;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  text-transform: uppercase;
+}
+.hero-scroll {
   position: absolute;
   bottom: 32px;
-  left: 5.5%;
-  right: 5.5%;
-  z-index: 3;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  animation: bounce 3s ease-in-out infinite;
+}
+@keyframes bounce {
+  0%, 100% { opacity: 0.4; transform: translateX(-50%) translateY(0); }
+  50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
+}
+
+section { position: relative; padding: 100px 24px; }
+.container { max-width: 720px; margin: 0 auto; }
+
+/* garland */
+.garland-section { min-height: 100vh; display: flex; align-items: center; }
+.garland-wrap { display: flex; flex-direction: column; align-items: center; gap: 40px; width: 100%; }
+.garland-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  text-align: center;
+  color: var(--text);
+  opacity: 0.9;
+}
+.garland-sub {
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: -24px;
+}
+.garland {
+  position: relative;
   display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  letter-spacing: .16em;
-  color: #88867d;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  padding: 40px 0;
 }
-
-.hero-bottom strong {
-  color: var(--gold);
-  font-weight: 500;
-}
-
-/* интерактив */
-
-.interaction {
-  min-height: 100vh;
-  position: relative;
-  padding: 130px 6% 100px;
-  background:
-    radial-gradient(ellipse at 15% 20%, #66533a22, transparent 40%),
-    radial-gradient(ellipse at 90% 80%, #8a75521a, transparent 45%),
-    linear-gradient(135deg, #151612, #0e0f0d 60%, #191813);
-}
-
-.interaction::before {
-  content: "";
+.garland::before {
+  content: '';
   position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 82% 15%, #c9a36c25 0 1px, transparent 3px),
-    radial-gradient(circle at 70% 42%, #e5c28a22 0 2px, transparent 5px),
-    radial-gradient(circle at 92% 60%, #c9a36c30 0 1px, transparent 4px),
-    radial-gradient(circle at 12% 75%, #e5c28a18 0 2px, transparent 6px);
+  top: 0; bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(249,166,2,0.3), transparent);
+  transform: translateX(-50%);
 }
-
-.content {
-  max-width: 850px;
-  margin: auto;
+.dot {
   position: relative;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #ffe4a0, var(--accent) 60%, #a66a00);
+  box-shadow: 0 0 20px rgba(249,166,2,0.5), 0 0 40px rgba(249,166,2,0.2);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  border: none;
+  padding: 0;
   z-index: 2;
 }
-
-.section-label {
-  color: var(--gold);
-  font-size: 10px;
-  letter-spacing: .22em;
-  text-transform: uppercase;
-  margin-bottom: 24px;
+.dot::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border-radius: 50%;
+  border: 1px solid rgba(249,166,2,0.3);
+  animation: pulse 3s ease-in-out infinite;
 }
-
-h2 {
-  font-size: clamp(40px, 6.5vw, 82px);
-  line-height: .98;
-  letter-spacing: -.07em;
-  font-weight: 600;
-  margin: 0 0 25px;
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.4); opacity: 0; }
 }
-
-h2 em {
-  font-family: "Playfair Display", serif;
-  font-weight: 500;
-  color: var(--gold);
+.dot:hover { transform: scale(1.3); box-shadow: 0 0 30px rgba(249,166,2,0.9), 0 0 60px rgba(249,166,2,0.4); }
+.dot.revealed {
+  background: radial-gradient(circle at 35% 35%, #fff2cc, #d1a030 70%, #6b4500);
+  box-shadow: 0 0 15px rgba(249,166,2,0.3);
 }
+.dot.revealed::after { animation: none; opacity: 0; }
 
-.section-description {
-  font-size: 14px;
-  line-height: 1.8;
-  color: var(--muted);
-  max-width: 550px;
-}
-
-.choices {
-  margin: 55px 0 35px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0 30px;
-}
-
-.choice {
-  padding: 23px 0;
-  background: none;
-  border: 0;
-  border-bottom: 1px solid var(--line);
-  color: var(--cream);
-  text-align: left;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 35px 1fr 25px;
-  align-items: center;
-  gap: 12px;
-  transition: .3s;
-}
-
-.choice:hover,
-.choice.selected {
-  color: var(--gold);
-}
-
-.choice-number {
-  color: #77756b;
-  font-size: 10px;
-}
-
-.choice-title {
-  font-size: 13px;
-  font-weight: 500;
-}
-
-.choice-symbol {
-  font-size: 18px;
-  text-align: right;
-  color: #77756b;
-}
-
-.choice.selected .choice-symbol {
-  color: var(--gold);
-}
-
-.continue-btn {
-  opacity: .35;
+.garland-message {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) scale(0.9);
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(24px, 4vw, 42px);
+  font-weight: 300;
+  text-align: center;
+  color: var(--text);
+  text-shadow: 0 0 40px rgba(249,166,2,0.4);
+  max-width: 90vw;
+  padding: 24px;
+  opacity: 0;
   pointer-events: none;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  z-index: 50;
+}
+.garland-message.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+.particle {
+  position: fixed;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+  pointer-events: none;
+  z-index: 60;
+  box-shadow: 0 0 6px var(--accent);
 }
 
-.continue-btn.ready {
-  opacity: 1;
-  pointer-events: auto;
+.garland-final {
+  text-align: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(20px, 3vw, 32px);
+  color: var(--accent);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  margin-top: 40px;
 }
+.garland-final.show { opacity: 1; transform: translateY(0); }
 
-.result {
-  display: none;
-  margin-top: 50px;
-  padding: 40px;
-  border: 1px solid #c9a36c50;
-  background:
-    radial-gradient(ellipse at 80% 10%, #c9a36c17, transparent 60%),
-    #ffffff04;
+/* lyrics */
+.lyrics-section { background: linear-gradient(to bottom, var(--bg), var(--bg-soft), var(--bg)); }
+.lyrics { font-family: 'Cormorant Garamond', serif; font-size: clamp(18px, 2.4vw, 26px); line-height: 2; font-weight: 300; }
+.lyric-line { opacity: 0.15; transition: opacity 0.8s ease, color 0.8s ease; margin-bottom: 4px; }
+.lyric-line.visible { opacity: 1; color: var(--text); }
+.lyric-line.chorus { font-style: italic; }
+.lyric-line.chorus.visible { opacity: 0.95; color: var(--accent); }
+.lyrics .gap { height: 24px; }
+
+/* form */
+.epoch-form-section { text-align: center; }
+.form-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  margin-bottom: 12px;
 }
-
-.result.show {
-  display: block;
-  animation: textReveal .7s ease both;
-}
-
-.result-title {
-  color: var(--gold);
-  font-size: 9px;
-  letter-spacing: .2em;
+.form-sub {
+  color: var(--text-dim);
+  font-size: 13px;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
+  margin-bottom: 40px;
 }
-
-.result-message {
-  font-family: "Playfair Display", serif;
-  font-size: clamp(25px, 4vw, 45px);
-  line-height: 1.25;
-  margin: 25px 0;
+.epoch-form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 0 auto; }
+.epoch-input {
+  width: 100%;
+  padding: 16px 20px;
+  background: transparent;
+  border: 1px solid rgba(249,166,2,0.3);
+  color: var(--text);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  text-align: center;
+  outline: none;
+  transition: all 0.3s ease;
 }
-
-.result-foot {
-  color: #8f8b81;
-  font-size: 9px;
-  letter-spacing: .16em;
+.epoch-input::placeholder { color: var(--text-dim); font-style: italic; }
+.epoch-input:focus { border-color: var(--accent); box-shadow: 0 0 20px rgba(249,166,2,0.15); }
+.epoch-submit {
+  padding: 16px 32px;
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
-
-.result-actions {
+.epoch-submit:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 30px rgba(249,166,2,0.4); }
+.epoch-saved {
+  margin-top: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 22px;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+.epoch-saved.show { opacity: 1; }
+.epoch-cloud {
+  margin-top: 60px;
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 30px;
+  gap: 16px;
+  justify-content: center;
+}
+.epoch-cloud-item {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 18px;
+  color: var(--text-dim);
+  padding: 8px 16px;
+  border: 1px solid rgba(249,166,2,0.15);
+  border-radius: 100px;
 }
 
-.secondary-btn {
-  background: transparent;
-  color: var(--cream);
-  border: 1px solid var(--line);
+/* final */
+.final-section { text-align: center; padding-bottom: 120px; }
+.final-photo {
+  width: 100%;
+  max-width: 560px;
+  aspect-ratio: 4 / 5;
+  margin: 0 auto 40px;
   border-radius: 2px;
-  padding: 18px 22px;
-  font-size: 10px;
-  letter-spacing: .08em;
-  cursor: pointer;
-  transition: .3s;
+  background: linear-gradient(135deg, #1a1410, #0d0b09);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 80px rgba(249,166,2,0.08);
 }
-
-.secondary-btn:hover {
-  border-color: var(--gold);
-  color: var(--gold);
-}
-
-.music-section {
-  min-height: 60vh;
-  padding: 110px 6%;
-  text-align: center;
-  background:
-    radial-gradient(ellipse at 50% 0%, #c9a36c1c, transparent 50%),
-    #10110f;
-  border-top: 1px solid #ffffff0d;
-}
-
-.music-section h2 {
-  font-size: clamp(40px, 7vw, 85px);
-}
-
-.music-section p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.8;
-  margin: 30px auto;
-}
-
-.music-date {
-  color: var(--gold);
+.final-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.2) contrast(1.05); }
+.final-caption {
   font-size: 11px;
-  letter-spacing: .2em;
-  margin-bottom: 35px;
+  letter-spacing: 0.4em;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  margin-bottom: 8px;
 }
-
-footer {
-  padding: 25px 5%;
+.final-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  margin-bottom: 32px;
+}
+.remind-btn {
+  display: inline-block;
+  padding: 18px 40px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  background: transparent;
+  font-family: inherit;
+}
+.remind-btn:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 40px rgba(249,166,2,0.4); }
+.socials {
+  margin-top: 60px;
   display: flex;
-  justify-content: space-between;
-  border-top: 1px solid #ffffff12;
-  color: #77756d;
-  font-size: 9px;
-  letter-spacing: .13em;
+  gap: 32px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.socials a {
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+.socials a:hover { color: var(--accent); }
+
+@media (max-width: 600px) {
+  section { padding: 80px 20px; }
+  .hero-title { font-size: clamp(48px, 16vw, 90px); }
+  .garland { gap: 28px; }
+  .dot { width: 18px; height: 18px; }
 }
 
-footer strong {
-  color: var(--cream);
-}
-
-@media(max-width:700px) {
-  header {
-    padding: 22px 6%;
-  }
-
-  .hero {
-    min-height: 100svh;
-    display: flex;
-    align-items: flex-end;
-  }
-
-  .hero-image {
-    inset: 0;
-    background-position: center, center, 58% center;
-  }
-
-  .hero-image::after {
-    background:
-      linear-gradient(0deg, #10110f 0%, #10110fdd 20%, #10110f30 70%, #10110f70 100%),
-      linear-gradient(90deg, #10110f33, transparent);
-  }
-
-  .hero-content {
-    padding: 0 7% 115px;
-  }
-
-  h1 {
-    font-size: clamp(58px, 17vw, 92px);
-  }
-
-  .hero-description {
-    font-size: 13px;
-    max-width: 300px;
-  }
-
-  .hero-meta {
-    margin-top: 30px;
-  }
-
-  .hero-bottom {
-    bottom: 22px;
-    font-size: 8px;
-  }
-
-  .interaction {
-    padding: 100px 7% 70px;
-  }
-
-  .choices {
-    grid-template-columns: 1fr;
-    margin-top: 35px;
-  }
-
-  .choice {
-    padding: 21px 0;
-  }
-
-  .result {
-    padding: 25px;
-  }
-
-  .music-section {
-    padding: 80px 7%;
-  }
-
-  footer {
-    gap: 15px;
-    flex-wrap: wrap;
-  }
-}
-
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
 </style>
 </head>
-
 <body>
 
-<div class="noise"></div>
+<button class="audio-toggle" id="audioToggle" aria-label="Включить звук">
+  <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
+  <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+</button>
 
-<header>
-  <a class="brand" href="#home">RADIO TEPLO</a>
-  <div class="header-right">НОВЫЙ ТРЕК · 18.12.2026</div>
-</header>
+<audio id="bgAudio" loop preload="none">
+  <source src="audio/demo.mp3" type="audio/mpeg">
+</audio>
 
-<section class="hero" id="home">
-  <div class="hero-image"></div>
-
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-beam"></div>
   <div class="hero-content">
-    <div class="eyebrow">Новогодняя история RADIO TEPLO</div>
-
-    <h1>
-      КОНЕЦ
-      <span>эпох</span>
-    </h1>
-
-    <p class="hero-description">
-      У каждой эпохи должен быть красивый финал.
-      Или хотя бы смешной.
-      В этот Новый год оставим всё лишнее в прошлом.
-    </p>
-
-    <button class="primary-btn" onclick="scrollToChoice()">
-      ЗАКОНЧИТЬ СВОЮ ЭПОХУ
-      <span class="btn-arrow">↗</span>
-    </button>
-
-    <div class="hero-meta">
-      <span></span>
-      НОВЫЙ ТРЕК · 18 ДЕКАБРЯ 2026
-    </div>
+    <div class="hero-eyebrow">Radio Teplo</div>
+    <h1 class="hero-title">Конец<br>эпох</h1>
+    <div class="hero-date">18 декабря</div>
   </div>
+  <div class="hero-scroll">Листай</div>
+</section>
 
-  <div class="hero-bottom">
-    <div>С ТЕПЛОМ И САМООИРОНИЕЙ</div>
-    <div><strong>КОНЕЦ ЭПОХ</strong> / RADIO TEPLO</div>
+<!-- GARLAND -->
+<section class="garland-section">
+  <div class="container garland-wrap">
+    <h2 class="garland-title">Гирлянда эпох</h2>
+    <p class="garland-sub">Нажми на огонёк</p>
+    <div class="garland" id="garland"></div>
+    <div class="garland-final" id="garlandFinal">Конец и пох. Тихо сказать в душе</div>
   </div>
 </section>
 
-<section class="interaction" id="choice">
-  <div class="content">
-    <div class="section-label">01 — ЛИЧНАЯ ИСТОРИЯ</div>
+<div class="garland-message" id="garlandMessage"></div>
 
-    <h2>
-      Какую эпоху<br>
-      <em>ты готов закончить?</em>
-    </h2>
-
-    <p class="section-description">
-      Выбери свою. Без осуждения и громких обещаний.
-      Иногда, чтобы начать что-то новое, достаточно
-      просто красиво закончить старое.
-    </p>
-
-    <div class="choices">
-      <button class="choice" data-era="child" onclick="selectEra(this)">
-        <span class="choice-number">01</span>
-        <span class="choice-title">Эпоха вечного ребёнка</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-
-      <button class="choice" data-era="later" onclick="selectEra(this)">
-        <span class="choice-number">02</span>
-        <span class="choice-title">Эпоха «я всё успею»</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-
-      <button class="choice" data-era="ex" onclick="selectEra(this)">
-        <span class="choice-number">03</span>
-        <span class="choice-title">Эпоха бывших</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-
-      <button class="choice" data-era="next" onclick="selectEra(this)">
-        <span class="choice-number">04</span>
-        <span class="choice-title">Эпоха «со следующего года»</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-
-      <button class="choice" data-era="self" onclick="selectEra(this)">
-        <span class="choice-number">05</span>
-        <span class="choice-title">Эпоха «ну я такой»</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-
-      <button class="choice" data-era="own" onclick="selectEra(this)">
-        <span class="choice-number">06</span>
-        <span class="choice-title">Моя собственная эпоха</span>
-        <span class="choice-symbol">↗</span>
-      </button>
-    </div>
-
-    <button class="primary-btn continue-btn" id="finishBtn" onclick="finish()">
-      ПОСТАВИТЬ ТОЧКУ
-      <span class="btn-arrow">↗</span>
-    </button>
-
-    <div class="result" id="result">
-      <div class="result-title">ТВОЯ ЭПОХА ЗАВЕРШЕНА</div>
-      <div class="result-message" id="message"></div>
-      <div class="result-foot">RADIO TEPLO · КОНЕЦ ЭПОХ · 18.12.2026</div>
-
-      <div class="result-actions">
-        <button class="primary-btn" onclick="share()">
-          ПОДЕЛИТЬСЯ
-          <span class="btn-arrow">↗</span>
-        </button>
-
-        <button class="secondary-btn" onclick="resetChoice()">
-          ЗАКОНЧИТЬ ЕЩЁ ОДНУ
-        </button>
-      </div>
-    </div>
+<!-- LYRICS -->
+<section class="lyrics-section">
+  <div class="container lyrics" id="lyrics">
+    <div class="lyric-line">Снег оставит след в прихожей</div>
+    <div class="lyric-line">На стекле мороз</div>
+    <div class="lyric-line">Мандариновая кожа</div>
+    <div class="lyric-line">Запахом бьёт в нос</div>
+    <div class="gap"></div>
+    <div class="lyric-line chorus">Конец эпох</div>
+    <div class="lyric-line chorus">Года начало нового</div>
+    <div class="lyric-line chorus">Конец и пох</div>
+    <div class="lyric-line chorus">Обиды оставив уже</div>
+    <div class="lyric-line chorus">Конец эпох</div>
+    <div class="lyric-line chorus">Себя самому непутёвому</div>
+    <div class="lyric-line chorus">Конец и пох</div>
+    <div class="lyric-line chorus">Тихо сказать в душе</div>
   </div>
 </section>
 
-<section class="music-section">
-  <div class="section-label">02 — НОВАЯ ЭПОХА НАЧИНАЕТСЯ</div>
-
-  <h2>
-    КОНЕЦ ЭПОХ.<br>
-    <em>ГОДА НАЧАЛО НОВОГО.</em>
-  </h2>
-
-  <p>
-    Оставь обиды в старом году.<br>
-    И себя самому непутёвому тихо скажи в душе.
-  </p>
-
-  <div class="music-date">18 ДЕКАБРЯ 2026 · RADIO TEPLO</div>
+<!-- FORM -->
+<section class="epoch-form-section">
+  <div class="container">
+    <h2 class="form-title">Какую эпоху ты готов закончить?</h2>
+    <p class="form-sub">Анонимно</p>
+    <form class="epoch-form" id="epochForm">
+      <input type="text" class="epoch-input" id="epochInput" placeholder="Напиши здесь…" maxlength="140" required>
+      <button type="submit" class="epoch-submit">Оставить</button>
+    </form>
+    <div class="epoch-saved" id="epochSaved"></div>
+    <div class="epoch-cloud" id="epochCloud"></div>
+  </div>
 </section>
 
-<footer>
-  <div><strong>RADIO TEPLO</strong></div>
-  <div>С ТЕПЛОМ И САМООИРОНИЕЙ</div>
-  <div>© 2026</div>
-</footer>
+<!-- FINAL -->
+<section class="final-section">
+  <div class="container">
+    <div class="final-photo">
+      <img src="img/duo-photo.jpg" alt="RADIO TEPLO" onerror="this.style.display='none'">
+    </div>
+    <div class="final-caption">Radio Teplo</div>
+    <h2 class="final-title">Конец эпох · 18.12</h2>
+    <button class="remind-btn" id="remindBtn">Напомнить о релизе</button>
+    <div class="socials">
+      <a href="#" target="_blank" rel="noopener">Telegram</a>
+      <a href="#" target="_blank" rel="noopener">VK</a>
+      <a href="#" target="_blank" rel="noopener">YouTube</a>
+    </div>
+  </div>
+</section>
 
 <script>
-let selected = null;
+(function() {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const messages = {
-  child: [
-    "Ты вырос. Но внутренний ребёнок всё ещё ждёт, что кто-нибудь нарежет ему яблоко. Пусть в новом году он хотя бы сам помоет посуду.",
-    "Эпоха «я взрослый, но позвоню маме» официально завершена. Хотя звонить маме всё равно можно."
-  ],
-
-  later: [
-    "Всё успеть невозможно. Зато можно успеть выдохнуть, обнять своих и не делать вид, что ты календарь с ногами.",
-    "Список дел не закончится никогда. А вот вечер с близкими — вполне. Закрывай ноутбук, эпоха."
-  ],
-
-  ex: [
-    "Пусть бывшие останутся в прошлом, как старый пароль от почты. Не вспоминаем, не восстанавливаем.",
-    "Ты не обязан возвращаться туда, где однажды уже закончилась музыка. Включай новую."
-  ],
-
-  next: [
-    "Со следующего года — это прекрасное место. Но давай хотя бы начнём с этой недели. Без героизма.",
-    "Новая жизнь не обязана начинаться с понедельника. Можно начать с мандарина и хорошего сна."
-  ],
-
-  self: [
-    "«Ну я такой» — не приговор, а черновик. Можно переписать пару строк. Можно оставить смешные.",
-    "Не обязательно становиться идеальным. Достаточно иногда быть чуточку добрее к себе — и к людям рядом."
-  ],
-
-  own: [
-    "Не всё нужно объяснять словами. Некоторые эпохи просто тихо закрываешь и идёшь дальше — к своим.",
-    "Пусть закончится то, что давно просилось на выход. А хорошее пусть задержится, сколько захочет."
-  ]
-};
-
-function scrollToChoice() {
-  document.getElementById("choice").scrollIntoView({
-    behavior: "smooth"
-  });
-}
-
-function selectEra(button) {
-  document.querySelectorAll(".choice").forEach(choice => {
-    choice.classList.remove("selected");
+  /* ============ AUDIO ============ */
+  const audio = document.getElementById('bgAudio');
+  const audioToggle = document.getElementById('audioToggle');
+  audioToggle.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => {
+        audioToggle.classList.add('playing');
+        audioToggle.setAttribute('aria-label', 'Выключить звук');
+      }).catch(err => console.warn('Audio not available:', err));
+    } else {
+      audio.pause();
+      audioToggle.classList.remove('playing');
+      audioToggle.setAttribute('aria-label', 'Включить звук');
+    }
   });
 
-  button.classList.add("selected");
-  selected = button.dataset.era;
+  /* ============ GARLAND ============ */
+  const lines = [
+    'Снег оставит след в прихожей',
+    'Мандариновая кожа',
+    'Конец эпох, года начало нового',
+    'Обиды оставив уже',
+    'Себя самому непутёвому',
+    'Тихо сказать в душе',
+    'Конец и пох'
+  ];
+  const garland = document.getElementById('garland');
+  const msgEl = document.getElementById('garlandMessage');
+  const finalEl = document.getElementById('garlandFinal');
+  let revealedCount = 0;
+  let msgTimer = null;
 
-  document.getElementById("finishBtn").classList.add("ready");
-}
-
-function finish() {
-  if (!selected) return;
-
-  const options = messages[selected];
-  const message = options[Math.floor(Math.random() * options.length)];
-
-  document.getElementById("message").textContent = message;
-
-  const result = document.getElementById("result");
-  result.classList.add("show");
-
-  result.scrollIntoView({
-    behavior: "smooth",
-    block: "center"
-  });
-}
-
-function resetChoice() {
-  selected = null;
-
-  document.querySelectorAll(".choice").forEach(choice => {
-    choice.classList.remove("selected");
+  lines.forEach((line, i) => {
+    const dot = document.createElement('button');
+    dot.className = 'dot';
+    dot.setAttribute('aria-label', 'Открыть послание ' + (i + 1));
+    dot.dataset.line = line;
+    dot.addEventListener('click', () => onDotClick(dot));
+    garland.appendChild(dot);
   });
 
-  document.getElementById("finishBtn").classList.remove("ready");
-  document.getElementById("result").classList.remove("show");
+  function onDotClick(dot) {
+    const rect = dot.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
 
-  document.getElementById("choice").scrollIntoView({
-    behavior: "smooth"
-  });
-}
+    if (!reduceMotion) spawnParticles(cx, cy);
 
-async function share() {
-  const message = document.getElementById("message").textContent;
+    if (!dot.classList.contains('revealed')) {
+      dot.classList.add('revealed');
+      revealedCount++;
+      if (revealedCount === lines.length) {
+        setTimeout(() => finalEl.classList.add('show'), 800);
+      }
+    }
 
-  const text =
-    "Я заканчиваю свою эпоху вместе с RADIO TEPLO.\n\n" +
-    message +
-    "\n\nКОНЕЦ ЭПОХ — 18.12.2026\n" +
-    location.href;
-
-  if (navigator.share) {
-    try {
-      await navigator.share({
-        title: "КОНЕЦ ЭПОХ — RADIO TEPLO",
-        text: text
-      });
-      return;
-    } catch (e) {}
+    msgEl.textContent = dot.dataset.line;
+    msgEl.classList.add('show');
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
   }
 
-  try {
-    await navigator.clipboard.writeText(text);
-    alert("Текст скопирован. Отправь его друзьям!");
-  } catch (e) {
-    alert(text);
+  function spawnParticles(x, y) {
+    const count = 14;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      document.body.appendChild(p);
+
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.5;
+      const dist = 40 + Math.random() * 60;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+
+      p.animate([
+        { transform: 'translate(0, 0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
+      ], {
+        duration: 900 + Math.random() * 400,
+        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+        fill: 'forwards'
+      }).onfinish = () => p.remove();
+    }
   }
-}
+
+  /* ============ LYRICS ============ */
+  const lyricLines = document.querySelectorAll('.lyric-line');
+  const lyricObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('visible');
+    });
+  }, { threshold: 0.6 });
+  lyricLines.forEach(line => lyricObserver.observe(line));
+
+  /* ============ EPOCH FORM ============ */
+  const form = document.getElementById('epochForm');
+  const input = document.getElementById('epochInput');
+  const savedEl = document.getElementById('epochSaved');
+  const cloudEl = document.getElementById('epochCloud');
+
+  function renderSavedEpochs() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
+    cloudEl.innerHTML = '';
+    saved.slice(-8).forEach(text => {
+      const item = document.createElement('span');
+      item.className = 'epoch-cloud-item';
+      item.textContent = text;
+      cloudEl.appendChild(item);
+    });
+  }
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = input.value.trim();
+    if (!value) return;
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
+    saved.push(value);
+    if (saved.length > 20) saved = saved.slice(-20);
+    localStorage.setItem('radioTeploEpochs', JSON.stringify(saved));
+    savedEl.textContent = '«' + value + '» — оставлено';
+    savedEl.classList.add('show');
+    input.value = '';
+    renderSavedEpochs();
+    setTimeout(() => savedEl.classList.remove('show'), 4000);
+  });
+
+  renderSavedEpochs();
+
+  /* ============ REMIND ============ */
+  const remindBtn = document.getElementById('remindBtn');
+  remindBtn.addEventListener('click', () => {
+    const now = new Date();
+    const year = (now.getMonth() === 11 && now.getDate() > 18) ? now.getFullYear() + 1 : now.getFullYear();
+    const start = `${year}1218T190000`;
+    const end = `${year}1218T200000`;
+    const title = encodeURIComponent('RADIO TEPLO — Конец эпох');
+    const details = encodeURIComponent('Премьера песни «Конец эпох»');
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}`;
+    window.open(url, '_blank');
+  });
+
+})();
 </script>
 
 </body>
