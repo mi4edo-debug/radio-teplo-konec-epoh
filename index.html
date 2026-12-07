@@ -5,11 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RADIO TEPLO — Конец эпох</title>
 <meta name="description" content="Конец эпох — новая песня RADIO TEPLO. 18 декабря.">
-<meta property="og:title" content="RADIO TEPLO — Конец эпох">
-<meta property="og:description" content="18 декабря. Тихо сказать в душе.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #0a0604;
@@ -29,7 +27,6 @@ body {
   min-height: 100vh;
 }
 
-/* ==== COZY ROOM BACKGROUND ==== */
 .bg-room {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
@@ -59,7 +56,6 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ==== AUDIO BUTTON ==== */
 .audio-toggle {
   position: fixed; bottom: 24px; right: 24px; z-index: 100;
   width: 48px; height: 48px; border-radius: 50%;
@@ -75,7 +71,6 @@ body::before {
 .audio-toggle.playing .icon-off { display: none; }
 .audio-toggle.playing .icon-on { display: block; }
 
-/* ==== HERO ==== */
 .hero {
   min-height: 100vh; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -110,7 +105,6 @@ body::before {
 section { position: relative; z-index: 3; padding: 100px 24px; }
 .container { max-width: 720px; margin: 0 auto; }
 
-/* ==== TREE SECTION ==== */
 .tree-section {
   min-height: 100vh; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -137,16 +131,15 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   padding: 10px 0;
 }
 .tree-svg {
-  width: 100%; max-width: 560px; max-height: 78vh; height: auto;
+  width: 100%; max-width: 560px; max-height: 80vh; height: auto;
   display: block; overflow: visible;
-  filter: drop-shadow(0 0 60px rgba(249,166,2,0.06));
+  filter: drop-shadow(0 0 60px rgba(249,166,2,0.08));
 }
-
 .bulb-group { cursor: pointer; }
-.bulb-group .bulb-hit { fill: transparent; }
-.bulb-group:hover .bulb-body { filter: brightness(1.15); }
-.bulb-group.revealed .bulb-body { filter: grayscale(0.7) brightness(0.4); }
+.bulb-group:hover .bulb-body { filter: brightness(1.18); }
+.bulb-group.revealed .bulb-body { filter: grayscale(0.75) brightness(0.4); }
 .bulb-group.revealed .bulb-glow { opacity: 0 !important; animation: none !important; }
+.bulb-group.revealed .bulb-core { opacity: 0 !important; }
 .bulb-group.revealed { cursor: default; }
 
 .bulb-glow {
@@ -158,16 +151,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 @keyframes bulbPulse {
   0%,100% { opacity: 0.55; }
   50% { opacity: 1; }
-}
-
-.tree-star {
-  animation: starTwinkle 4s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-}
-@keyframes starTwinkle {
-  0%,100% { opacity: 0.85; filter: drop-shadow(0 0 8px #ffd76a); }
-  50% { opacity: 1; filter: drop-shadow(0 0 20px #ffb030); }
 }
 
 .garland-message {
@@ -199,7 +182,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 }
 .garland-final.show { opacity: 1; transform: translateY(0); }
 
-/* ==== FORM SECTION ==== */
 .form-section { text-align: center; }
 .form-title {
   font-family: 'Cormorant Garamond', serif;
@@ -223,7 +205,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 @media (min-width: 720px) {
   .preset-grid { grid-template-columns: repeat(3, 1fr); }
 }
-
 .preset-card {
   background: rgba(20,10,5,0.45);
   border: 1px solid rgba(249,166,2,0.2);
@@ -249,12 +230,10 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   opacity: 0.85;
   margin-bottom: 2px;
 }
-.preset-icon * { vector-effect: non-scaling-stroke; }
 .preset-thing {
   font-family: 'Cormorant Garamond', serif;
   font-size: 19px; font-weight: 400;
   color: var(--text);
-  letter-spacing: 0.01em;
 }
 .preset-comment {
   font-family: 'Inter', sans-serif;
@@ -315,7 +294,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   border-radius: 100px;
 }
 
-/* ==== POSTCARD MODAL ==== */
 .postcard-modal {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(0,0,0,0.78);
@@ -324,6 +302,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   align-items: center; justify-content: center;
   padding: 20px;
   animation: fadeIn 0.4s ease;
+  overflow-y: auto;
 }
 .postcard-modal.show { display: flex; }
 @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -343,6 +322,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     inset 0 0 0 7px rgba(58,37,16,0.25);
   text-align: center;
   animation: cardIn 0.5s cubic-bezier(0.2,0.8,0.3,1.2);
+  margin: auto;
 }
 @keyframes cardIn {
   from { transform: scale(0.85) rotate(-2deg); opacity: 0; }
@@ -394,27 +374,73 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   text-transform: uppercase;
   padding-top: 16px;
   border-top: 1px dashed rgba(58,37,16,0.25);
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
-.postcard-actions {
-  display: flex; gap: 10px;
-  justify-content: center;
+
+.share-section {
+  display: flex; flex-direction: column; gap: 10px;
+  margin-bottom: 8px;
 }
-.postcard-btn {
+.share-main {
+  display: flex; gap: 8px;
+}
+.share-btn {
+  flex: 1;
   font-family: 'Inter', sans-serif;
-  font-size: 10px; letter-spacing: 0.25em;
+  font-size: 10px; letter-spacing: 0.22em;
   text-transform: uppercase;
-  padding: 10px 20px;
+  padding: 12px 10px;
+  background: #3a2510;
+  border: 1px solid #3a2510;
+  color: #f6ead1;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.share-btn:hover { background: #5a3a18; border-color: #5a3a18; }
+.share-btn.secondary {
   background: transparent;
-  border: 1px solid rgba(58,37,16,0.4);
+  color: #3a2510;
+  border-color: rgba(58,37,16,0.4);
+}
+.share-btn.secondary:hover { background: rgba(58,37,16,0.1); }
+.share-btn svg { width: 13px; height: 13px; }
+
+.share-socials {
+  display: flex; gap: 6px; justify-content: center;
+  margin-top: 4px;
+}
+.share-social-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px; letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid rgba(58,37,16,0.25);
   color: #3a2510;
   cursor: pointer;
   border-radius: 2px;
   transition: all 0.2s ease;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 5px;
 }
-.postcard-btn:hover { background: #3a2510; color: #f6ead1; }
+.share-social-btn:hover { background: rgba(58,37,16,0.1); border-color: rgba(58,37,16,0.5); }
+.share-social-btn svg { width: 11px; height: 11px; }
 
-/* ==== FINAL ==== */
+.postcard-close-wrap { margin-top: 12px; }
+.postcard-close-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px; letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  background: transparent;
+  border: none;
+  color: rgba(58,37,16,0.5);
+  cursor: pointer;
+}
+.postcard-close-btn:hover { color: #3a2510; }
+
 .final-section { text-align: center; padding-bottom: 120px; }
 .final-photo {
   width: 100%; max-width: 520px; aspect-ratio: 4/5;
@@ -454,7 +480,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 @media (max-width: 600px) {
   section { padding: 70px 18px; }
   .hero-title { font-size: clamp(48px, 16vw, 96px); }
-  .tree-svg { max-height: 70vh; }
+  .tree-svg { max-height: 68vh; }
   .preset-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .preset-card { padding: 12px 10px; }
   .preset-thing { font-size: 17px; }
@@ -462,6 +488,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   .postcard { padding: 30px 22px 24px; }
   .postcard-title { font-size: 19px; }
   .postcard-body { font-size: 15px; }
+  .share-main { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -488,7 +515,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   <source src="audio/demo.mp3" type="audio/mpeg">
 </audio>
 
-<!-- HERO -->
 <section class="hero">
   <div class="hero-content">
     <div class="hero-eyebrow">Radio Teplo</div>
@@ -498,7 +524,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   <div class="hero-scroll">листай</div>
 </section>
 
-<!-- TREE -->
 <section class="tree-section">
   <div class="tree-inner">
     <h2 class="tree-title">Гирлянда эпох</h2>
@@ -506,138 +531,109 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     <div class="tree-svg-wrap">
       <svg class="tree-svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" id="treeSvg">
         <defs>
-          <!-- Tree gradients -->
-          <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1f3a1e"/>
-            <stop offset="100%" stop-color="#0d1a0c"/>
+          <radialGradient id="bgGlow" cx="50%" cy="60%" r="60%">
+            <stop offset="0%" stop-color="#3a1f0c" stop-opacity="0.5"/>
+            <stop offset="60%" stop-color="#1a0a04" stop-opacity="0.15"/>
+            <stop offset="100%" stop-color="#060403" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="treeFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#142410"/>
+            <stop offset="100%" stop-color="#071003"/>
           </linearGradient>
-          <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#244022"/>
-            <stop offset="100%" stop-color="#0f1e0e"/>
+          <linearGradient id="treeMid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1f3a1a"/>
+            <stop offset="100%" stop-color="#0c1a08"/>
           </linearGradient>
-          <linearGradient id="treeGrad3" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2a4826"/>
-            <stop offset="100%" stop-color="#11220f"/>
+          <linearGradient id="treeNear" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2d5026"/>
+            <stop offset="100%" stop-color="#122410"/>
           </linearGradient>
-
-          <!-- Bulb gradients -->
+          <linearGradient id="treeHighlight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4a7038"/>
+            <stop offset="100%" stop-color="#1a3014"/>
+          </linearGradient>
+          <linearGradient id="trunkGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#2a1505"/>
+            <stop offset="35%" stop-color="#4a2a10"/>
+            <stop offset="65%" stop-color="#3a1f0a"/>
+            <stop offset="100%" stop-color="#1a0c02"/>
+          </linearGradient>
           <radialGradient id="bulbAmber" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#fff8dc"/>
-            <stop offset="28%" stop-color="#ffd76a"/>
-            <stop offset="68%" stop-color="#e89617"/>
+            <stop offset="25%" stop-color="#ffd76a"/>
+            <stop offset="65%" stop-color="#e89617"/>
             <stop offset="100%" stop-color="#6b3a00"/>
           </radialGradient>
           <radialGradient id="bulbRed" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#ffe0e0"/>
-            <stop offset="28%" stop-color="#ff7070"/>
-            <stop offset="68%" stop-color="#cc1a1a"/>
+            <stop offset="25%" stop-color="#ff7070"/>
+            <stop offset="65%" stop-color="#cc1a1a"/>
             <stop offset="100%" stop-color="#5a0000"/>
           </radialGradient>
           <radialGradient id="bulbWhite" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#ffffff"/>
             <stop offset="35%" stop-color="#fff0c8"/>
-            <stop offset="75%" stop-color="#d4a860"/>
+            <stop offset="72%" stop-color="#d4a860"/>
             <stop offset="100%" stop-color="#5a3a10"/>
           </radialGradient>
           <radialGradient id="bulbBlue" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#e0f0ff"/>
-            <stop offset="28%" stop-color="#7ac0ff"/>
-            <stop offset="68%" stop-color="#1a6ac8"/>
+            <stop offset="25%" stop-color="#7ac0ff"/>
+            <stop offset="65%" stop-color="#1a6ac8"/>
             <stop offset="100%" stop-color="#002a5a"/>
           </radialGradient>
           <radialGradient id="bulbPink" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#ffe0f0"/>
-            <stop offset="28%" stop-color="#ff9ad0"/>
-            <stop offset="68%" stop-color="#c81a80"/>
+            <stop offset="25%" stop-color="#ff9ad0"/>
+            <stop offset="65%" stop-color="#c81a80"/>
             <stop offset="100%" stop-color="#5a0030"/>
           </radialGradient>
-
-          <!-- Glow gradients -->
           <radialGradient id="glowAmber">
-            <stop offset="0%" stop-color="#ffb030" stop-opacity="0.7"/>
-            <stop offset="35%" stop-color="#ff8800" stop-opacity="0.25"/>
+            <stop offset="0%" stop-color="#ffb030" stop-opacity="0.75"/>
+            <stop offset="30%" stop-color="#ff8800" stop-opacity="0.3"/>
             <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="glowRed">
-            <stop offset="0%" stop-color="#ff5050" stop-opacity="0.65"/>
-            <stop offset="35%" stop-color="#cc2020" stop-opacity="0.22"/>
+            <stop offset="0%" stop-color="#ff5050" stop-opacity="0.7"/>
+            <stop offset="30%" stop-color="#cc2020" stop-opacity="0.28"/>
             <stop offset="100%" stop-color="#880000" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="glowWhite">
-            <stop offset="0%" stop-color="#fff5d0" stop-opacity="0.7"/>
-            <stop offset="35%" stop-color="#ffd080" stop-opacity="0.22"/>
+            <stop offset="0%" stop-color="#fff5d0" stop-opacity="0.75"/>
+            <stop offset="30%" stop-color="#ffd080" stop-opacity="0.28"/>
             <stop offset="100%" stop-color="#aa7020" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="glowBlue">
-            <stop offset="0%" stop-color="#88c8ff" stop-opacity="0.6"/>
-            <stop offset="35%" stop-color="#3080dd" stop-opacity="0.2"/>
+            <stop offset="0%" stop-color="#88c8ff" stop-opacity="0.65"/>
+            <stop offset="30%" stop-color="#3080dd" stop-opacity="0.25"/>
             <stop offset="100%" stop-color="#002266" stop-opacity="0"/>
           </radialGradient>
           <radialGradient id="glowPink">
-            <stop offset="0%" stop-color="#ff90cc" stop-opacity="0.6"/>
-            <stop offset="35%" stop-color="#dd2080" stop-opacity="0.2"/>
+            <stop offset="0%" stop-color="#ff90cc" stop-opacity="0.65"/>
+            <stop offset="30%" stop-color="#dd2080" stop-opacity="0.25"/>
             <stop offset="100%" stop-color="#660033" stop-opacity="0"/>
           </radialGradient>
-
-          <!-- Star gradient -->
           <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stop-color="#fff8d0"/>
             <stop offset="50%" stop-color="#ffd76a"/>
             <stop offset="100%" stop-color="#e89617"/>
           </radialGradient>
+          <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#ffd76a" stop-opacity="0.8"/>
+            <stop offset="40%" stop-color="#ff8800" stop-opacity="0.25"/>
+            <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softBlur" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+          <filter id="bigBlur" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
         </defs>
 
-        <!-- TRUNK -->
-        <rect x="278" y="780" width="44" height="80" fill="#3a2515" rx="2"/>
-        <rect x="278" y="780" width="44" height="8" fill="#1a0e05"/>
+        <ellipse cx="300" cy="500" rx="320" ry="380" fill="url(#bgGlow)"/>
 
-        <!-- TREE LAYERS -->
-        <polygon points="300,140 235,290 365,290" fill="url(#treeGrad1)"/>
-        <polygon points="300,230 200,400 400,400" fill="url(#treeGrad2)"/>
-        <polygon points="300,340 165,540 435,540" fill="url(#treeGrad2)"/>
-        <polygon points="300,470 125,680 475,680" fill="url(#treeGrad3)"/>
-        <polygon points="300,610 85,830 515,830" fill="url(#treeGrad3)"/>
-
-        <!-- Soft tree highlights -->
-        <polygon points="300,150 290,280 310,280" fill="#3a5e36" opacity="0.15"/>
-        <polygon points="300,250 285,390 315,390" fill="#3a5e36" opacity="0.12"/>
-        <polygon points="300,360 280,530 320,530" fill="#3a5e36" opacity="0.1"/>
-
-        <!-- STAR -->
-        <g class="tree-star">
-          <polygon points="300,55 307,75 328,76 311,89 318,109 300,97 282,109 289,89 272,76 293,75"
-                   fill="url(#starGrad)"
-                   stroke="#8a5a10"
-                   stroke-width="0.8"
-                   stroke-linejoin="round"/>
-        </g>
-
-        <!-- GARLAND WIRE -->
-        <path id="garlandPath" class="garland-wire"
-              d="M 250,200 Q 300,240 350,200
-                 L 385,290
-                 Q 300,340 215,290
-                 L 185,380
-                 Q 300,430 415,380
-                 L 445,470
-                 Q 300,520 155,470
-                 L 125,560
-                 Q 300,610 475,560
-                 L 505,650
-                 Q 300,700 95,650
-                 L 60,740
-                 Q 300,790 540,740"
-              stroke="rgba(140,80,20,0.45)"
-              stroke-width="1.5"
-              fill="none"
-              stroke-linecap="round"/>
-
-        <!-- Running light -->
-        <circle id="runningLight" r="4" fill="#fff8dc" opacity="0">
-          <animate attributeName="opacity" values="0;1;1;0" dur="1s" repeatCount="indefinite"/>
-        </circle>
-
-        <!-- Bulbs container -->
+        <g id="treeGroup"></g>
         <g id="bulbs"></g>
       </svg>
     </div>
@@ -647,25 +643,20 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 
 <div class="garland-message" id="garlandMessage"></div>
 
-<!-- FORM -->
 <section class="form-section">
   <div class="container">
     <h2 class="form-title">Какую эпоху ты готов закончить?</h2>
     <p class="form-sub">выбери или напиши своё</p>
-
     <div class="preset-grid" id="presetGrid"></div>
-
     <form class="custom-form" id="customForm">
       <div class="custom-label">или своё</div>
       <input type="text" class="epoch-input" id="epochInput" placeholder="что пора отпустить…" maxlength="120" required>
       <button type="submit" class="epoch-submit">Закончить эпоху</button>
     </form>
-
     <div class="epoch-cloud" id="epochCloud"></div>
   </div>
 </section>
 
-<!-- FINAL -->
 <section class="final-section">
   <div class="container">
     <div class="final-photo">
@@ -682,16 +673,40 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   </div>
 </section>
 
-<!-- POSTCARD MODAL -->
 <div class="postcard-modal" id="postcardModal">
   <div class="postcard" id="postcard">
     <div class="postcard-icon" id="postcardIcon"></div>
     <div class="postcard-title" id="postcardTitle"></div>
     <div class="postcard-body" id="postcardBody"></div>
     <div class="postcard-sign">Radio Teplo · Конец эпох · 18.12</div>
-    <div class="postcard-actions">
-      <button class="postcard-btn" id="postcardShare">Скопировать</button>
-      <button class="postcard-btn" id="postcardClose">Закрыть</button>
+    <div class="share-section">
+      <div class="share-main">
+        <button class="share-btn" id="shareImageBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+          Поделиться карточкой
+        </button>
+        <button class="share-btn secondary" id="downloadBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+          Скачать
+        </button>
+      </div>
+      <div class="share-socials">
+        <a class="share-social-btn" id="shareTelegramBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+          Telegram
+        </a>
+        <a class="share-social-btn" id="shareVKBtn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.16 17.06c-5.03 0-8.18-3.53-8.31-9.4h2.65c.09 4.31 2.04 6.14 3.55 6.5V7.66h2.48v3.71c1.49-.16 3.06-1.88 3.59-3.71h2.47c-.41 2.26-2.12 3.98-3.33 4.68 1.21.56 3.16 2.06 3.9 4.72h-2.72c-.58-1.79-2.01-3.18-3.91-3.37v3.37h-.37z"/></svg>
+          VK
+        </a>
+        <button class="share-social-btn" id="copyTextBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Копировать
+        </button>
+      </div>
+    </div>
+    <div class="postcard-close-wrap">
+      <button class="postcard-close-btn" id="postcardClose">закрыть</button>
     </div>
   </div>
 </div>
@@ -718,7 +733,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     bokeh.appendChild(d);
   }
 
-  /* ============ AUDIO (ambient) ============ */
+  /* ============ AUDIO ============ */
   const audio = document.getElementById('bgAudio');
   const audioToggle = document.getElementById('audioToggle');
   audioToggle.addEventListener('click', () => {
@@ -734,7 +749,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     }
   });
 
-  /* ============ GLASS BREAK SOUND (Web Audio) ============ */
+  /* ============ GLASS BREAK ============ */
   let audioCtx = null;
   function getAudioCtx() {
     if (!audioCtx) {
@@ -745,13 +760,10 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     if (audioCtx.state === 'suspended') audioCtx.resume();
     return audioCtx;
   }
-
   function playGlassBreak() {
     const ctx = getAudioCtx();
     if (!ctx) return;
     const now = ctx.currentTime;
-
-    // Noise burst for shards
     const bufferSize = Math.floor(ctx.sampleRate * 0.35);
     const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
     const data = buffer.getChannelData(0);
@@ -760,46 +772,26 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     }
     const noise = ctx.createBufferSource();
     noise.buffer = buffer;
-
     const filter = ctx.createBiquadFilter();
     filter.type = 'highpass';
     filter.frequency.value = 2400;
-
     const gain = ctx.createGain();
     gain.gain.setValueAtTime(0.22, now);
     gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-
-    noise.connect(filter);
-    filter.connect(gain);
-    gain.connect(ctx.destination);
+    noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
     noise.start(now);
-
-    // Small high "shards" ping
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(4200, now);
-    osc.frequency.exponentialRampToValueAtTime(7500, now + 0.08);
-    const oscGain = ctx.createGain();
-    oscGain.gain.setValueAtTime(0.08, now);
-    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-    osc.connect(oscGain);
-    oscGain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.2);
-
-    // Second brief shard
-    const osc2 = ctx.createOscillator();
-    osc2.type = 'triangle';
-    osc2.frequency.setValueAtTime(6800, now + 0.02);
-    const g2 = ctx.createGain();
-    g2.gain.setValueAtTime(0.05, now + 0.02);
-    g2.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-    osc2.connect(g2);
-    g2.connect(ctx.destination);
-    osc2.start(now + 0.02);
-    osc2.stop(now + 0.16);
+    [4200, 6800].forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.02);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(idx === 0 ? 0.08 : 0.05, now + idx * 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.02 + 0.18);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + idx * 0.02);
+      osc.stop(now + idx * 0.02 + 0.2);
+    });
   }
-
   function playSoftChime() {
     const ctx = getAudioCtx();
     if (!ctx) return;
@@ -812,15 +804,222 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
       g.gain.setValueAtTime(0, now + i * 0.06);
       g.gain.linearRampToValueAtTime(0.06, now + i * 0.06 + 0.02);
       g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.5);
-      osc.connect(g);
-      g.connect(ctx.destination);
+      osc.connect(g); g.connect(ctx.destination);
       osc.start(now + i * 0.06);
       osc.stop(now + i * 0.06 + 0.6);
     });
   }
 
-  /* ============ TREE GARLAND ============ */
-  // Messages for the 7 bulbs (from the song)
+  /* ============ TREE GENERATION ============ */
+  const treeGroup = document.getElementById('treeGroup');
+
+  // Deterministic random
+  function seededRandom(seed) {
+    let s = seed;
+    return function() {
+      s = (s * 9301 + 49297) % 233280;
+      return s / 233280;
+    };
+  }
+
+  // Build one tree tier: triangle with jagged/ragged bottom edge
+  function buildTierPath(cx, top, bot, w, rand, jags) {
+    const halfW = w / 2;
+    const shoulderY = top + (bot - top) * 0.62;
+    const pts = [[cx, top]];
+    // right slope
+    pts.push([cx + halfW, shoulderY]);
+    // jagged bottom - right to left, with irregular spikes
+    const N = jags || 11;
+    for (let i = 1; i <= N; i++) {
+      const t = i / N;
+      const x = cx + halfW - w * t;
+      // spikes go down, with alternating depth and slight noise
+      const down = (i % 2 === 0) ? (18 + rand() * 18) : (-8 - rand() * 10);
+      const y = bot + down;
+      pts.push([x, y]);
+    }
+    // left slope up
+    pts.push([cx - halfW, shoulderY]);
+    let d = `M ${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)}`;
+    for (let i = 1; i < pts.length; i++) {
+      d += ` L ${pts[i][0].toFixed(1)},${pts[i][1].toFixed(1)}`;
+    }
+    d += ' Z';
+    return d;
+  }
+
+  // Build needle texture: lots of short lines scattered across a tier's triangle
+  function buildNeedlePath(cx, top, bot, w, rand, count) {
+    const halfW = w / 2;
+    let d = '';
+    for (let i = 0; i < count; i++) {
+      // pick random point inside triangle
+      const ty = rand();
+      const y = top + (bot - top) * ty;
+      // width at y position
+      const wAtY = w * ty * 0.85;
+      const x = cx + (rand() - 0.5) * wAtY * 2;
+      // small needle: short line with slight angle
+      const angle = (rand() - 0.5) * Math.PI * 0.8;
+      const len = 3 + rand() * 5;
+      const dx = Math.cos(angle) * len;
+      const dy = Math.sin(angle) * len + 2;
+      d += `M ${x.toFixed(1)},${y.toFixed(1)} L ${(x + dx).toFixed(1)},${(y + dy).toFixed(1)} `;
+    }
+    return d;
+  }
+
+  function createTree() {
+    const rand = seededRandom(42);
+    const CX = 300;
+
+    // TRUNK
+    const trunk = document.createElementNS(SVG_NS, 'g');
+    trunk.innerHTML = `
+      <rect x="281" y="760" width="38" height="95" fill="url(#trunkGrad)" rx="2"/>
+      <path d="M 287,760 L 286,855 M 293,760 L 292,855 M 307,760 L 308,855 M 313,760 L 314,855"
+            stroke="#0d0601" stroke-width="0.7" opacity="0.6" fill="none"/>
+      <ellipse cx="300" cy="860" rx="60" ry="6" fill="#000" opacity="0.4"/>
+      <ellipse cx="300" cy="760" rx="20" ry="3" fill="#5a3818" opacity="0.4"/>
+    `;
+    treeGroup.appendChild(trunk);
+
+    // 6 TIERS - from back/wide to front/narrow conceptually, but drawn top to bottom
+    const tiers = [
+      { top: 105, bot: 220, w: 95,  fill: 'treeNear', needleCount: 35 },
+      { top: 195, bot: 335, w: 140, fill: 'treeMid',  needleCount: 50 },
+      { top: 300, bot: 465, w: 185, fill: 'treeNear', needleCount: 65 },
+      { top: 415, bot: 595, w: 235, fill: 'treeMid',  needleCount: 75 },
+      { top: 540, bot: 720, w: 285, fill: 'treeNear', needleCount: 90 },
+      { top: 665, bot: 825, w: 335, fill: 'treeMid',  needleCount: 100 }
+    ];
+
+    tiers.forEach((tier, idx) => {
+      const g = document.createElementNS(SVG_NS, 'g');
+
+      // Shadow under tier
+      const shadow = document.createElementNS(SVG_NS, 'ellipse');
+      shadow.setAttribute('cx', CX);
+      shadow.setAttribute('cy', tier.bot + 10);
+      shadow.setAttribute('rx', tier.w / 2.2);
+      shadow.setAttribute('ry', 12);
+      shadow.setAttribute('fill', '#000');
+      shadow.setAttribute('opacity', '0.35');
+      shadow.setAttribute('filter', 'url(#bigBlur)');
+      g.appendChild(shadow);
+
+      // Main tier body
+      const mainPath = document.createElementNS(SVG_NS, 'path');
+      mainPath.setAttribute('d', buildTierPath(CX, tier.top, tier.bot, tier.w, rand, 13));
+      mainPath.setAttribute('fill', `url(#${tier.fill})`);
+      g.appendChild(mainPath);
+
+      // Right-side shadow (darker overlay)
+      const shadowPath = document.createElementNS(SVG_NS, 'path');
+      const halfW = tier.w / 2;
+      const shoulderY = tier.top + (tier.bot - tier.top) * 0.62;
+      shadowPath.setAttribute('d', `M ${CX},${tier.top} L ${CX + halfW},${shoulderY} L ${CX + halfW * 0.3},${tier.bot + 10} L ${CX},${tier.bot} Z`);
+      shadowPath.setAttribute('fill', '#000');
+      shadowPath.setAttribute('opacity', '0.22');
+      g.appendChild(shadowPath);
+
+      // Left-side highlight
+      const hiPath = document.createElementNS(SVG_NS, 'path');
+      hiPath.setAttribute('d', `M ${CX},${tier.top} L ${CX - halfW},${shoulderY} L ${CX - halfW * 0.4},${tier.bot - 5} L ${CX},${tier.bot - 15} Z`);
+      hiPath.setAttribute('fill', 'url(#treeHighlight)');
+      hiPath.setAttribute('opacity', '0.18');
+      g.appendChild(hiPath);
+
+      // Needle texture overlay
+      const needles = document.createElementNS(SVG_NS, 'path');
+      needles.setAttribute('d', buildNeedlePath(CX, tier.top + 10, tier.bot, tier.w * 0.9, rand, tier.needleCount));
+      needles.setAttribute('stroke', idx % 2 === 0 ? '#4a7a3a' : '#5a8a44');
+      needles.setAttribute('stroke-width', '0.8');
+      needles.setAttribute('opacity', '0.35');
+      needles.setAttribute('stroke-linecap', 'round');
+      g.appendChild(needles);
+
+      treeGroup.appendChild(g);
+    });
+
+    // STAR
+    const starGroup = document.createElementNS(SVG_NS, 'g');
+    starGroup.innerHTML = `
+      <circle cx="300" cy="80" r="50" fill="url(#starGlow)" opacity="0.8" filter="url(#softBlur)"/>
+      <polygon points="300,48 308,72 333,73 313,88 320,112 300,98 280,112 287,88 267,73 292,72"
+               fill="url(#starGrad)" stroke="#8a5a10" stroke-width="0.8" stroke-linejoin="round"
+               style="animation: starTwinkle 4s ease-in-out infinite; transform-origin: 300px 80px; transform-box: fill-box;"/>
+    `;
+    treeGroup.appendChild(starGroup);
+
+    // FALLING SPARKLES (a few tiny dots)
+    for (let i = 0; i < 20; i++) {
+      const spark = document.createElementNS(SVG_NS, 'circle');
+      spark.setAttribute('cx', 100 + rand() * 400);
+      spark.setAttribute('cy', 80 + rand() * 780);
+      spark.setAttribute('r', 0.8 + rand() * 0.8);
+      spark.setAttribute('fill', '#ffd76a');
+      spark.setAttribute('opacity', 0.2 + rand() * 0.4);
+      treeGroup.appendChild(spark);
+    }
+  }
+
+  createTree();
+
+  /* ============ GARLAND (spiral around tree) ============ */
+  // Generate a spiral wire path around the tree
+  function buildGarlandPath() {
+    // Spiral from top to bottom
+    const cx = 300;
+    const segments = 12;
+    const topY = 175;
+    const botY = 800;
+    let d = '';
+    for (let i = 0; i < segments; i++) {
+      const t1 = i / segments;
+      const t2 = (i + 1) / segments;
+      const y1 = topY + (botY - topY) * t1;
+      const y2 = topY + (botY - topY) * t2;
+      // width increases toward bottom
+      const w1 = 40 + (335 - 40) * t1;
+      const w2 = 40 + (335 - 40) * t2;
+      // alternate left/right for zigzag, sag between
+      const x1 = cx + (i % 2 === 0 ? 1 : -1) * w1 * 0.9;
+      const x2 = cx + (i % 2 === 0 ? -1 : 1) * w2 * 0.9;
+      const midY = (y1 + y2) / 2 + 12;
+      const midX = (x1 + x2) / 2;
+      if (i === 0) {
+        d += `M ${x1.toFixed(1)},${y1.toFixed(1)}`;
+      }
+      d += ` Q ${midX.toFixed(1)},${midY.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+    }
+    return d;
+  }
+
+  const treeSvg = document.getElementById('treeSvg');
+
+  // Add garland wire as SVG path
+  const wirePath = document.createElementNS(SVG_NS, 'path');
+  const garlandD = buildGarlandPath();
+  wirePath.setAttribute('id', 'garlandPath');
+  wirePath.setAttribute('d', garlandD);
+  wirePath.setAttribute('stroke', '#0a1a05');
+  wirePath.setAttribute('stroke-width', '1.8');
+  wirePath.setAttribute('fill', 'none');
+  wirePath.setAttribute('stroke-linecap', 'round');
+  treeSvg.appendChild(wirePath);
+
+  // Add running light on the wire
+  const runningLight = document.createElementNS(SVG_NS, 'circle');
+  runningLight.setAttribute('id', 'runningLight');
+  runningLight.setAttribute('r', '4');
+  runningLight.setAttribute('fill', '#fff8dc');
+  runningLight.setAttribute('opacity', '0');
+  runningLight.innerHTML = '<animate attributeName="opacity" values="0;1;1;0" dur="1s" repeatCount="indefinite"/>';
+  treeSvg.appendChild(runningLight);
+
+  /* ============ BULBS ============ */
   const MESSAGES = [
     'Снег оставит след в прихожей',
     'Мандариновая кожа',
@@ -831,16 +1030,20 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     'Конец и пох'
   ];
 
-  // Bulb positions & colors (sag points of each arc)
-  const BULBS = [
-    { x: 293, y: 218, color: 'Amber', msg: 0 },
-    { x: 307, y: 313, color: 'Red',   msg: 1 },
-    { x: 295, y: 403, color: 'White', msg: 2 },
-    { x: 305, y: 493, color: 'Blue',  msg: 3 },
-    { x: 297, y: 583, color: 'Pink',  msg: 4 },
-    { x: 303, y: 673, color: 'Amber', msg: 5 },
-    { x: 300, y: 763, color: 'Red',   msg: 6 }
-  ];
+  // Compute bulb positions along the wire path using getPointAtLength
+  // We'll wait for DOM to render, then sample the path
+  const wireEl = document.getElementById('garlandPath');
+  const totalWireLen = wireEl.getTotalLength();
+  const numBulbs = 7;
+  const BULB_POSITIONS = [];
+  const COLOR_CYCLE = ['Amber', 'Red', 'White', 'Blue', 'Pink', 'Amber', 'Red'];
+
+  for (let i = 0; i < numBulbs; i++) {
+    // distribute bulbs along the wire, offset from ends
+    const t = 0.08 + (i / (numBulbs - 1)) * 0.84;
+    const pt = wireEl.getPointAtLength(totalWireLen * t);
+    BULB_POSITIONS.push({ x: pt.x, y: pt.y, color: COLOR_CYCLE[i], msg: i });
+  }
 
   const bulbsGroup = document.getElementById('bulbs');
   const msgEl = document.getElementById('garlandMessage');
@@ -850,128 +1053,152 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 
   function createBulb(bulb) {
     const { x, y, color, msg } = bulb;
-    const wireY = y - 18; // wire is above bulb by 18
-    const capTop = y - 15;
-    const capBot = y - 10;
-    const bulbCy = y + 1;
+    // bulb hangs slightly below the wire
+    const hangY = y + 14;
 
     const g = document.createElementNS(SVG_NS, 'g');
     g.classList.add('bulb-group');
     g.dataset.msg = msg;
 
-    // Hit area (bigger clickable zone)
+    // soft shadow under bulb on needles
+    const shadow = document.createElementNS(SVG_NS, 'ellipse');
+    shadow.setAttribute('cx', x + 3);
+    shadow.setAttribute('cy', hangY + 12);
+    shadow.setAttribute('rx', 8);
+    shadow.setAttribute('ry', 3);
+    shadow.setAttribute('fill', '#000');
+    shadow.setAttribute('opacity', '0.35');
+    shadow.setAttribute('filter', 'url(#softBlur)');
+
+    // hit area
     const hit = document.createElementNS(SVG_NS, 'circle');
     hit.setAttribute('cx', x);
-    hit.setAttribute('cy', y);
-    hit.setAttribute('r', 28);
-    hit.classList.add('bulb-hit');
+    hit.setAttribute('cy', hangY);
+    hit.setAttribute('r', 30);
+    hit.setAttribute('fill', 'transparent');
 
-    // Glow
+    // glow
     const glow = document.createElementNS(SVG_NS, 'circle');
     glow.setAttribute('cx', x);
-    glow.setAttribute('cy', bulbCy);
-    glow.setAttribute('r', 34);
+    glow.setAttribute('cy', hangY);
+    glow.setAttribute('r', 40);
     glow.setAttribute('fill', `url(#glow${color})`);
     glow.classList.add('bulb-glow');
     glow.style.animationDelay = (msg * 0.35) + 's';
 
-    // Wire stem
-    const stem = document.createElementNS(SVG_NS, 'line');
-    stem.setAttribute('x1', x);
-    stem.setAttribute('y1', wireY);
-    stem.setAttribute('x2', x);
-    stem.setAttribute('y2', capTop);
-    stem.setAttribute('stroke', '#2a1808');
-    stem.setAttribute('stroke-width', '1.2');
+    // small drop wire from main wire down to bulb
+    const drop = document.createElementNS(SVG_NS, 'line');
+    drop.setAttribute('x1', x);
+    drop.setAttribute('y1', y);
+    drop.setAttribute('x2', x);
+    drop.setAttribute('y2', hangY - 8);
+    drop.setAttribute('stroke', '#0a1a05');
+    drop.setAttribute('stroke-width', '1');
 
-    // Cap (metallic base)
+    // metal cap
     const cap = document.createElementNS(SVG_NS, 'rect');
-    cap.setAttribute('x', x - 5);
-    cap.setAttribute('y', capTop);
-    cap.setAttribute('width', 10);
+    cap.setAttribute('x', x - 4.5);
+    cap.setAttribute('y', hangY - 8);
+    cap.setAttribute('width', 9);
     cap.setAttribute('height', 5);
-    cap.setAttribute('rx', 1.5);
+    cap.setAttribute('rx', 1.2);
     cap.setAttribute('fill', '#2a1808');
-    cap.setAttribute('stroke', '#4a2e14');
+    cap.setAttribute('stroke', '#5a3010');
     cap.setAttribute('stroke-width', '0.5');
+    // ribbing on cap
+    const capRib1 = document.createElementNS(SVG_NS, 'line');
+    capRib1.setAttribute('x1', x - 2);
+    capRib1.setAttribute('y1', hangY - 8);
+    capRib1.setAttribute('x2', x - 2);
+    capRib1.setAttribute('y2', hangY - 3);
+    capRib1.setAttribute('stroke', '#1a0c02');
+    capRib1.setAttribute('stroke-width', '0.4');
+    const capRib2 = document.createElementNS(SVG_NS, 'line');
+    capRib2.setAttribute('x1', x + 2);
+    capRib2.setAttribute('y1', hangY - 8);
+    capRib2.setAttribute('x2', x + 2);
+    capRib2.setAttribute('y2', hangY - 3);
+    capRib2.setAttribute('stroke', '#1a0c02');
+    capRib2.setAttribute('stroke-width', '0.4');
 
-    // Glass body
-    const body = document.createElementNS(SVG_NS, 'ellipse');
-    body.setAttribute('cx', x);
-    body.setAttribute('cy', bulbCy);
-    body.setAttribute('rx', 11);
-    body.setAttribute('ry', 14);
+    // glass body (pear-shaped: wide bottom, narrow top)
+    const body = document.createElementNS(SVG_NS, 'path');
+    // tear-drop shape
+    body.setAttribute('d', `M ${x},${hangY - 4}
+                            C ${x - 10},${hangY - 4} ${x - 12},${hangY + 6} ${x - 11},${hangY + 12}
+                            C ${x - 10},${hangY + 20} ${x - 5},${hangY + 24} ${x},${hangY + 24}
+                            C ${x + 5},${hangY + 24} ${x + 10},${hangY + 20} ${x + 11},${hangY + 12}
+                            C ${x + 12},${hangY + 6} ${x + 10},${hangY - 4} ${x},${hangY - 4} Z`);
     body.setAttribute('fill', `url(#bulb${color})`);
-    body.classList.add('bulb-body');
-    body.setAttribute('stroke', 'rgba(0,0,0,0.3)');
+    body.setAttribute('stroke', 'rgba(0,0,0,0.35)');
     body.setAttribute('stroke-width', '0.4');
+    body.classList.add('bulb-body');
 
-    // Rim light (right side)
-    const rim = document.createElementNS(SVG_NS, 'ellipse');
-    rim.setAttribute('cx', x + 3);
-    rim.setAttribute('cy', bulbCy + 1);
-    rim.setAttribute('rx', 7);
-    rim.setAttribute('ry', 10);
+    // bright inner core (filament glow)
+    const core = document.createElementNS(SVG_NS, 'ellipse');
+    core.setAttribute('cx', x);
+    core.setAttribute('cy', hangY + 12);
+    core.setAttribute('rx', 5);
+    core.setAttribute('ry', 8);
+    core.setAttribute('fill', '#fff8dc');
+    core.setAttribute('opacity', '0.85');
+    core.setAttribute('filter', 'url(#softBlur)');
+    core.classList.add('bulb-core');
+
+    // rim light (right side)
+    const rim = document.createElementNS(SVG_NS, 'path');
+    rim.setAttribute('d', `M ${x + 8},${hangY + 4} C ${x + 11},${hangY + 10} ${x + 9},${hangY + 18} ${x + 6},${hangY + 21}`);
+    rim.setAttribute('stroke', 'rgba(255,255,255,0.35)');
+    rim.setAttribute('stroke-width', '1');
     rim.setAttribute('fill', 'none');
-    rim.setAttribute('stroke', 'rgba(255,255,255,0.18)');
-    rim.setAttribute('stroke-width', '1.2');
+    rim.setAttribute('stroke-linecap', 'round');
 
-    // Highlight (top-left)
+    // main highlight (top-left)
     const hl = document.createElementNS(SVG_NS, 'ellipse');
-    hl.setAttribute('cx', x - 3.5);
-    hl.setAttribute('cy', bulbCy - 5);
-    hl.setAttribute('rx', 2.8);
+    hl.setAttribute('cx', x - 4);
+    hl.setAttribute('cy', hangY + 6);
+    hl.setAttribute('rx', 2.5);
     hl.setAttribute('ry', 4.5);
-    hl.setAttribute('fill', '#ffffff');
-    hl.setAttribute('opacity', '0.7');
+    hl.setAttribute('fill', '#fff');
+    hl.setAttribute('opacity', '0.75');
 
-    // Small highlight (bottom sparkle)
-    const hl2 = document.createElementNS(SVG_NS, 'ellipse');
+    // small sparkle at bottom
+    const hl2 = document.createElementNS(SVG_NS, 'circle');
     hl2.setAttribute('cx', x + 4);
-    hl2.setAttribute('cy', bulbCy + 7);
-    hl2.setAttribute('rx', 1.3);
-    hl2.setAttribute('ry', 1.8);
-    hl2.setAttribute('fill', '#ffffff');
-    hl2.setAttribute('opacity', '0.45');
+    hl2.setAttribute('cy', hangY + 19);
+    hl2.setAttribute('r', 1.3);
+    hl2.setAttribute('fill', '#fff');
+    hl2.setAttribute('opacity', '0.5');
 
-    // Filament glow (center)
-    const fil = document.createElementNS(SVG_NS, 'ellipse');
-    fil.setAttribute('cx', x);
-    fil.setAttribute('cy', bulbCy + 1);
-    fil.setAttribute('rx', 5);
-    fil.setAttribute('ry', 7);
-    fil.setAttribute('fill', '#fff8dc');
-    fil.setAttribute('opacity', '0.85');
-
+    g.appendChild(shadow);
     g.appendChild(hit);
     g.appendChild(glow);
-    g.appendChild(stem);
+    g.appendChild(drop);
     g.appendChild(cap);
+    g.appendChild(capRib1);
+    g.appendChild(capRib2);
     g.appendChild(body);
-    g.appendChild(fil);
+    g.appendChild(core);
     g.appendChild(rim);
     g.appendChild(hl);
     g.appendChild(hl2);
 
-    g.addEventListener('click', () => onBulbClick(g, msg, x, y));
-
+    g.addEventListener('click', () => onBulbClick(g, msg, x, hangY));
     return g;
   }
 
-  BULBS.forEach(b => bulbsGroup.appendChild(createBulb(b)));
+  BULB_POSITIONS.forEach(b => bulbsGroup.appendChild(createBulb(b)));
 
   function onBulbClick(g, msg, x, y) {
     playGlassBreak();
-
     if (!reduceMotion) {
-      const rect = document.getElementById('treeSvg').getBoundingClientRect();
-      const scaleX = rect.width / 600;
-      const scaleY = rect.height / 900;
-      const screenX = rect.left + x * scaleX;
-      const screenY = rect.top + y * scaleY;
+      const svgRect = treeSvg.getBoundingClientRect();
+      const scaleX = svgRect.width / 600;
+      const scaleY = svgRect.height / 900;
+      const screenX = svgRect.left + x * scaleX;
+      const screenY = svgRect.top + y * scaleY;
       spawnParticles(screenX, screenY);
     }
-
     if (!g.classList.contains('revealed')) {
       g.classList.add('revealed');
       revealedCount++;
@@ -979,7 +1206,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
         setTimeout(() => finalEl.classList.add('show'), 700);
       }
     }
-
     msgEl.textContent = MESSAGES[msg];
     msgEl.classList.add('show');
     clearTimeout(msgTimer);
@@ -994,12 +1220,10 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
       p.style.left = x + 'px';
       p.style.top = y + 'px';
       document.body.appendChild(p);
-
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
       const dist = 40 + Math.random() * 80;
       const dx = Math.cos(angle) * dist;
       const dy = Math.sin(angle) * dist;
-
       p.animate([
         { transform: 'translate(0,0) scale(1)', opacity: 1 },
         { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
@@ -1012,19 +1236,15 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   }
 
   /* ============ RUNNING LIGHT ============ */
-  const garlandPath = document.getElementById('garlandPath');
-  const runningLight = document.getElementById('runningLight');
-  const totalLen = garlandPath.getTotalLength();
-  const runSpeed = 90; // px per second
+  const runSpeed = 110;
   let runOffset = 0;
   let lastTime = performance.now();
-
   function animateRunningLight(now) {
     const dt = Math.min((now - lastTime) / 1000, 0.1);
     lastTime = now;
     if (!reduceMotion) {
-      runOffset = (runOffset + runSpeed * dt) % totalLen;
-      const pt = garlandPath.getPointAtLength(runOffset);
+      runOffset = (runOffset + runSpeed * dt) % totalWireLen;
+      const pt = wireEl.getPointAtLength(runOffset);
       runningLight.setAttribute('cx', pt.x);
       runningLight.setAttribute('cy', pt.y);
     }
@@ -1032,7 +1252,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   }
   requestAnimationFrame(animateRunningLight);
 
-  /* ============ PRESETS DATA ============ */
+  /* ============ ICONS ============ */
   const ICONS = {
     candle: `<svg viewBox="0 0 60 60"><rect x="24" y="24" width="12" height="28" fill="currentColor" opacity="0.7" rx="1"/><ellipse cx="30" cy="23" rx="6" ry="2.5" fill="currentColor" opacity="0.9"/><path d="M 30,10 Q 33,17 30,22 Q 27,17 30,10" fill="currentColor" opacity="0.85"/><ellipse cx="30" cy="18" rx="1.8" ry="3" fill="#fff" opacity="0.6"/></svg>`,
     clock: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="30" y1="30" x2="30" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="30" y1="30" x2="40" y2="30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="30" r="2" fill="currentColor"/></svg>`,
@@ -1042,48 +1262,79 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     star: `<svg viewBox="0 0 60 60"><polygon points="30,12 35,26 50,26 38,36 43,50 30,41 17,50 22,36 10,26 25,26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`
   };
 
+  /* ============ PRESETS (5 variants each) ============ */
   const PRESETS = [
     {
       thing: 'обиды',
       icon: 'candle',
       comment: 'как в песне — оставив уже',
-      title: 'Диплом об окончании эпохи обид',
-      body: 'Обиды оставив уже. Ключи от прошлого сданы, ковёр выбит, консьерж предупреждён. Действителен бессрочно. Возврату не подлежит.'
+      variants: [
+        { title: 'Диплом об окончании эпохи обид', body: 'Обиды оставив уже. Ключи от прошлого сданы, ковёр выбит, консьерж предупреждён. Действителен бессрочно. Возврату не подлежит.' },
+        { title: 'Справка об утилизации старых обид', body: 'Сдал обиды в утиль. Приняли без чека. Обратно не принимают — это по-нашему. Психолог в отпуске, но ты и сам справился.' },
+        { title: 'Акт приёма-передачи обид', body: 'Обиды — это старые новогодние игрушки. Красивые, но уже не вешаются. Сдал на антресоль. Достанешь лет через двадцать, посмеёшься.' },
+        { title: 'Сертификат о прощении', body: 'Эпоха закрыта. Приём — по предъявлению улыбки. Ты простил. Не потому что надо, а потому что легче.' },
+        { title: 'Удостоверение бывшего обиженного', body: 'Сдано, подписано, забыто. Диплом подписан задним числом. Пускать в прошлое — только по большим праздникам.' }
+      ]
     },
     {
       thing: 'прокрастинацию',
       icon: 'clock',
       comment: 'завтра начнём. честно.',
-      title: 'Сертификат об отставке прокрастинации',
-      body: 'Завтра обязательно начнётся новая жизнь. Ну или послезавтра. Главное — уже не сегодня. Ты сделал главный шаг: признал.'
+      variants: [
+        { title: 'Сертификат об отставке прокрастинации', body: 'Завтра обязательно начнётся новая жизнь. Ну или послезавтра. Главное — уже не сегодня. Ты сделал главный шаг: признал.' },
+        { title: 'Свидетельство о закрытии прокрастинации', body: 'Прокрастинация уволена. На её место пришла... небольшая пауза. Это другое. Совсем другое.' },
+        { title: 'Гарантийный талон на новую жизнь', body: 'Сертификат действителен. Завтра с утра начнёшь. Точно-точно. Клянёмся. Ну, может, после кофе.' },
+        { title: 'Уведомление о переносе прокрастинации', body: 'Прокрастинация официально отложена на потом. Соответствующая бумага подписана. Потом. Всё будет потом.' },
+        { title: 'Медаль за признание', body: 'Признал прокрастинацию. Это уже подвиг. Диплом — заслуженный. Следующий шаг — завтра. Или послезавтра.' }
+      ]
     },
     {
       thing: 'кредит',
       icon: 'coin',
       comment: 'эпоха рассрочек окончена',
-      title: 'Справка об окончании эпохи кредитов',
-      body: 'Эпоха рассрочек официально окончена. Консьерж предупреждён, коллекторы переведены в режим ожидания. Конец и пох.'
+      variants: [
+        { title: 'Справка об окончании эпохи кредитов', body: 'Эпоха рассрочек официально окончена. Коллекторы переведены в режим ожидания. Консьерж предупреждён. Чайник поставлен.' },
+        { title: 'Свидетельство о закрытии кредита', body: 'Долг прощён. Не банком, но вселенной. У неё свои методы. У неё свои проценты — и они поменьше.' },
+        { title: 'Пропуск в жизнь без рассрочек', body: 'Кредит закрыт. Консьерж предупреждён. Можно выдохнуть. И даже вдохнуть что-нибудь подороже.' },
+        { title: 'Акт сверки с прошлым', body: 'Справка о закрытии кредита. Печать поставлена. Банк в шоке, но доволен. Возврату не подлежит. Спасибо, что были с нами.' },
+        { title: 'Диплом об окончании эпохи долгов', body: 'Кредит перешёл в разряд историй. Рассказывать внукам — можно. С гордостью. С бокалом чего-нибудь.' }
+      ]
     },
     {
       thing: 'дедлайн',
       icon: 'calendar',
       comment: 'переносится на следующий год',
-      title: 'Уведомление о переносе дедлайна',
-      body: 'Дедлайн официально переносится на следующий год. Все документы подписаны, печать поставлена. Можно выдохнуть. Ты не подвёл.'
+      variants: [
+        { title: 'Уведомление о переносе дедлайна', body: 'Дедлайн официально переносится на следующий год. Все документы подписаны, печать поставлена. Можно выдохнуть. Ты не подвёл.' },
+        { title: 'Справка о переносе сроков', body: 'Дедлайн вышел. Не попрощался. Ну и ладно. У нас с ним давно были сложные отношения.' },
+        { title: 'Приказ о несостоявшемся дедлайне', body: 'Приказ: дедлайн считать несостоявшимся. Подпись. Печать. Можно спать. Завтра — новое «завтра».' },
+        { title: 'Свидетельство о закрытии срочности', body: 'Справка о переносе. Действительна. Следующий — 31 декабря в 23:59. Успеешь. Как всегда.' },
+        { title: 'Пропуск в жизнь без дедлайнов', body: 'Дедлайн ушёл в отпуск. Отпуск — бессрочный. Ты остался. И это главное.' }
+      ]
     },
     {
       thing: 'токсичных людей',
       icon: 'door',
       comment: 'скатертью дорога',
-      title: 'Пропуск на выход из эпохи токсичности',
-      body: 'Дверь открыта, свет горит, чайник кипит. У нас и без них тепло. Скатертью дорога — и спасибо, что заглянули.'
+      variants: [
+        { title: 'Пропуск на выход из эпохи токсичности', body: 'Дверь открыта, свет горит, чайник кипит. У нас и без них тепло. Скатертью дорога — и спасибо, что заглянули.' },
+        { title: 'Акт вывода токсичных из жизни', body: 'Скатертью дорога. И спасибо, что заглянули. Приходите... нет, не приходите. Извините.' },
+        { title: 'Справка о проветривании', body: 'Токсичные — эвакуированы. Помещение проветрено. Аромалампа включена. Всё, можно жить.' },
+        { title: 'Свидетельство о закрытии эпохи', body: 'Пропуск на выход. Односторонний. С любовью, RADIO TEPLO. Без обид, но и без возврата.' },
+        { title: 'Диплом об уборке', body: 'Ушёл сам — и хорошо. Ушёл с шумом — тем более. Новогодняя уборка, она такая. Главное — вымыто.' }
+      ]
     },
     {
       thing: 'самобичевание',
       icon: 'star',
       comment: 'ты не непутёвый. ты в процессе.',
-      title: 'Свидетельство о закрытии самобичевания',
-      body: 'Ты не непутёвый. Ты просто в процессе. Себя самому непутёвому — конец и пох. С любовью, RADIO TEPLO.'
+      variants: [
+        { title: 'Свидетельство о закрытии самобичевания', body: 'Ты не непутёвый. Ты просто в процессе. Себя самому непутёвому — конец и пох. С любовью, RADIO TEPLO.' },
+        { title: 'Сертификат о бережности к себе', body: 'Самобичевание уволено. На его место принят... бережный внутренний голос. Он говорит тише, но по делу.' },
+        { title: 'Справка об утилизации кнута', body: 'Кнут сдан в утиль. Пряник — выдан. Баланс восстановлен. Ты молодец. Правда. Даже если не веришь.' },
+        { title: 'Пропуск к себе', body: 'Себя самому непутёвому — конец и пох. Сказано в душе. Услышано. Принято. Можно идти дальше.' },
+        { title: 'Диплом об окончании самобичевания', body: 'Свидетельство о закрытии самобичевания. Возврату не подлежит. Ты справился. И продолжаешь справляться.' }
+      ]
     }
   ];
 
@@ -1091,10 +1342,9 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     (t) => `Эпоха «${t}» официально закрыта. Ключи сданы, ковёр выбит, консьерж предупреждён. Возврату не подлежит.`,
     (t) => `«${t}» — всё. Как говорит наш басист: конец и пох. А он плохого не скажет.`,
     (t) => `Диплом об окончании эпохи «${t}» выдан. Действителен бессрочно. Возврату не подлежит.`,
-    (t) => `«${t}» отправлено в архив. Доступ — только по большим праздникам.`,
-    (t) => `Поздравляем с выходом из эпохи «${t}». Следующая — уже в пути.`
+    (t) => `«${t}» отправлено в архив. Доступ — только по большим праздникам. И только с бокалом.`,
+    (t) => `Поздравляем с выходом из эпохи «${t}». Следующая — уже в пути. Но это уже другая история.`
   ];
-
   const CUSTOM_ICONS = ['candle', 'clock', 'calendar', 'star', 'door'];
   const CUSTOM_TITLES = [
     'Диплом об окончании эпохи',
@@ -1117,12 +1367,9 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     `;
     btn.addEventListener('click', () => {
       playGlassBreak();
+      const variant = preset.variants[Math.floor(Math.random() * preset.variants.length)];
       saveToCloud(preset.thing);
-      showPostcard({
-        icon: preset.icon,
-        title: preset.title,
-        body: preset.body
-      });
+      showPostcard({ icon: preset.icon, title: variant.title, body: variant.body });
     });
     presetGrid.appendChild(btn);
   });
@@ -1130,28 +1377,20 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   /* ============ CUSTOM FORM ============ */
   const customForm = document.getElementById('customForm');
   const epochInput = document.getElementById('epochInput');
-
   customForm.addEventListener('submit', (e) => {
     e.preventDefault();
     const value = epochInput.value.trim();
     if (!value) return;
     playGlassBreak();
     saveToCloud(value);
-
     const randomIcon = CUSTOM_ICONS[Math.floor(Math.random() * CUSTOM_ICONS.length)];
     const randomTemplate = CUSTOM_TEMPLATES[Math.floor(Math.random() * CUSTOM_TEMPLATES.length)];
     const randomTitle = CUSTOM_TITLES[Math.floor(Math.random() * CUSTOM_TITLES.length)] + ' «' + value + '»';
-
-    showPostcard({
-      icon: randomIcon,
-      title: randomTitle,
-      body: randomTemplate(value)
-    });
-
+    showPostcard({ icon: randomIcon, title: randomTitle, body: randomTemplate(value) });
     epochInput.value = '';
   });
 
-  /* ============ CLOUD (localStorage) ============ */
+  /* ============ CLOUD ============ */
   const cloudEl = document.getElementById('epochCloud');
   function saveToCloud(text) {
     let saved = [];
@@ -1161,7 +1400,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     localStorage.setItem('radioTeploEpochs', JSON.stringify(saved));
     renderCloud();
   }
-
   function renderCloud() {
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
@@ -1180,37 +1418,261 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   const postcardIcon = document.getElementById('postcardIcon');
   const postcardTitle = document.getElementById('postcardTitle');
   const postcardBody = document.getElementById('postcardBody');
-  const postcardClose = document.getElementById('postcardClose');
-  const postcardShare = document.getElementById('postcardShare');
+  let currentPostcard = null;
 
   function showPostcard(data) {
+    currentPostcard = data;
     postcardIcon.innerHTML = ICONS[data.icon] || ICONS.star;
     postcardTitle.textContent = data.title;
     postcardBody.textContent = data.body;
     modal.classList.add('show');
     setTimeout(() => playSoftChime(), 250);
   }
-
-  function closeModal() {
-    modal.classList.remove('show');
-  }
-
-  postcardClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
+  function closeModal() { modal.classList.remove('show'); }
+  document.getElementById('postcardClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
   });
 
-  postcardShare.addEventListener('click', () => {
-    const text = postcardTitle.textContent + '\n\n' + postcardBody.textContent + '\n\n— RADIO TEPLO, «Конец эпох»';
+  /* ============ CANVAS RENDER FOR SHARING ============ */
+  async function svgToImage(svgStr, size) {
+    const filled = svgStr.replace(/currentColor/g, '#8a6d3a');
+    const withAttrs = filled.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" `);
+    const blob = new Blob([withAttrs], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = url;
+    });
+    URL.revokeObjectURL(url);
+    return img;
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let current = '';
+    words.forEach(word => {
+      const test = current ? current + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  async function renderPostcardCanvas(data) {
+    await document.fonts.ready;
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    // Background gradient
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#f6ead1');
+    grad.addColorStop(0.55, '#ecdcb9');
+    grad.addColorStop(1, '#e4d0a6');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    // Paper texture: subtle noise
+    ctx.globalAlpha = 0.04;
+    for (let i = 0; i < 4000; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? '#3a2510' : '#ffffff';
+      ctx.fillRect(Math.random() * W, Math.random() * H, 1, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    // Double border
+    ctx.strokeStyle = 'rgba(58,37,16,0.4)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+    ctx.strokeStyle = 'rgba(58,37,16,0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(64, 64, W - 128, H - 128);
+
+    // Corner stars
+    ctx.fillStyle = 'rgba(58,37,16,0.35)';
+    ctx.font = '28px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✦', 100, 100);
+    ctx.fillText('✦', W - 100, 100);
+    ctx.fillText('✦', 100, H - 100);
+    ctx.fillText('✦', W - 100, H - 100);
+
+    // Icon
+    try {
+      const iconImg = await svgToImage(ICONS[data.icon] || ICONS.star, 160);
+      ctx.drawImage(iconImg, W / 2 - 80, 200, 160, 160);
+    } catch (e) {}
+
+    // Title
+    ctx.fillStyle = '#3a2510';
+    ctx.font = '500 62px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const titleLines = wrapText(ctx, data.title, W - 280);
+    let y = 430;
+    titleLines.forEach(line => {
+      ctx.fillText(line, W / 2, y);
+      y += 78;
+    });
+
+    // Divider
+    y += 20;
+    const divGrad = ctx.createLinearGradient(W / 2 - 200, 0, W / 2 + 200, 0);
+    divGrad.addColorStop(0, 'rgba(138,109,58,0)');
+    divGrad.addColorStop(0.5, 'rgba(138,109,58,0.7)');
+    divGrad.addColorStop(1, 'rgba(138,109,58,0)');
+    ctx.fillStyle = divGrad;
+    ctx.fillRect(W / 2 - 200, y, 400, 1.5);
+    y += 50;
+
+    // Body
+    ctx.fillStyle = '#4a3518';
+    ctx.font = 'italic 400 42px "Cormorant Garamond", serif';
+    const bodyLines = wrapText(ctx, data.body, W - 280);
+    const bodyLineHeight = 64;
+    bodyLines.forEach(line => {
+      ctx.fillText(line, W / 2, y);
+      y += bodyLineHeight;
+    });
+
+    // Signature
+    const sigY = H - 180;
+    // Dashed line
+    ctx.strokeStyle = 'rgba(58,37,16,0.3)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 220, sigY - 30);
+    ctx.lineTo(W / 2 + 220, sigY - 30);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Signature text
+    ctx.fillStyle = 'rgba(58,37,16,0.6)';
+    ctx.font = '500 18px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('R A D I O   T E P L O   ·   К О Н Е Ц   Э П О Х   ·   1 8 . 1 2', W / 2, sigY);
+
+    return canvas;
+  }
+
+  async function sharePostcard() {
+    if (!currentPostcard) return;
+    const btn = document.getElementById('shareImageBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Готовим…';
+    btn.disabled = true;
+    try {
+      const canvas = await renderPostcardCanvas(currentPostcard);
+      canvas.toBlob(async (blob) => {
+        if (!blob) { btn.innerHTML = originalText; btn.disabled = false; return; }
+        const file = new File([blob], 'radio-teplo-konec-epoh.png', { type: 'image/png' });
+        const shareText = currentPostcard.title + '\n\n' + currentPostcard.body + '\n\n— RADIO TEPLO, «Конец эпох» · 18.12';
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'RADIO TEPLO — Конец эпох',
+              text: shareText
+            });
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            return;
+          } catch (err) {
+            if (err.name !== 'AbortError') console.warn('Share failed:', err);
+          }
+        }
+        // Fallback: download
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'radio-teplo-konec-epoh.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.innerHTML = 'Скачано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 1800);
+      }, 'image/png');
+    } catch (e) {
+      console.warn(e);
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  async function downloadPostcard() {
+    if (!currentPostcard) return;
+    const btn = document.getElementById('downloadBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Готовим…';
+    btn.disabled = true;
+    try {
+      const canvas = await renderPostcardCanvas(currentPostcard);
+      canvas.toBlob((blob) => {
+        if (!blob) { btn.innerHTML = originalText; btn.disabled = false; return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'radio-teplo-konec-epoh.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.innerHTML = 'Скачано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 1800);
+      }, 'image/png');
+    } catch (e) {
+      console.warn(e);
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('shareImageBtn').addEventListener('click', sharePostcard);
+  document.getElementById('downloadBtn').addEventListener('click', downloadPostcard);
+
+  // Copy text
+  document.getElementById('copyTextBtn').addEventListener('click', () => {
+    if (!currentPostcard) return;
+    const text = currentPostcard.title + '\n\n' + currentPostcard.body + '\n\n— RADIO TEPLO, «Конец эпох» · 18.12';
+    const btn = document.getElementById('copyTextBtn');
+    const originalText = btn.innerHTML;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(text).then(() => {
-        postcardShare.textContent = 'Скопировано ✓';
-        setTimeout(() => { postcardShare.textContent = 'Скопировать'; }, 2000);
+        btn.innerHTML = 'Скопировано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; }, 1800);
       });
     }
+  });
+
+  // Direct social share (text + link)
+  function buildShareText() {
+    if (!currentPostcard) return '';
+    return currentPostcard.title + '\n\n' + currentPostcard.body + '\n\n— RADIO TEPLO, «Конец эпох» · 18.12\n' + location.href;
+  }
+  document.getElementById('shareTelegramBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(location.href) +
+                '&text=' + encodeURIComponent(currentPostcard.title + '\n\n' + currentPostcard.body);
+    window.open(url, '_blank');
+  });
+  document.getElementById('shareVKBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = 'https://vk.com/share.php?url=' + encodeURIComponent(location.href) +
+                '&title=' + encodeURIComponent(currentPostcard.title) +
+                '&comment=' + encodeURIComponent(currentPostcard.body);
+    window.open(url, '_blank');
   });
 
   /* ============ REMIND ============ */
