@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17191b">
+<meta name="description" content="Какую эпоху ты готов закончить? RADIO TEPLO — КОНЕЦ ЭПОХ, 18.12.2026">
+<title>КОНЕЦ ЭПОХ — RADIO TEPLO</title>
+<style>
+:root{--ink:#17191b;--milk:#e9e5dc;--stone:#a7a39b;--blue:#8ca4b4;--amber:#d89b53;--wine:#653b43}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--milk);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.page{min-height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;padding:32px 22px;isolation:isolate;overflow:hidden}
+.page:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 68% 25%,#8ca4b421,transparent 40%),radial-gradient(ellipse at 20% 80%,#d89b5315,transparent 38%);z-index:-2}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.45'/%3E%3C/svg%3E")}
+.top{position:absolute;top:25px;left:22px;right:22px;display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b7b3aa}
+.logo{font-weight:700;color:var(--milk)}
+.date{color:var(--amber)}
+.hero{max-width:900px;margin:auto;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
+.kicker{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--amber);margin-bottom:18px}
+h1{font-size:clamp(48px,10vw,116px);line-height:.84;letter-spacing:-.07em;margin:0 0 26px;font-weight:800}
+h1 span{display:block;color:var(--amber);font-weight:500;font-style:italic}
+.lead{font-size:clamp(16px,2.5vw,22px);line-height:1.45;max-width:430px;color:#d0ccc4}
+.btn{border:1px solid #d89b5370;background:var(--amber);color:#1b1a18;border-radius:100px;padding:16px 24px;font-weight:700;margin-top:24px;transition:.25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px #d89b5330}
+.btn.secondary{background:transparent;color:var(--milk);border-color:#ffffff35}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.tree-wrap{height:min(66vh,570px);min-height:340px;display:flex;align-items:center;justify-content:center;position:relative}
+.tree{width:100%;height:100%;max-width:420px;filter:drop-shadow(0 0 30px #d89b5310)}
+.tree-glow{position:absolute;width:55%;aspect-ratio:1;border-radius:50%;background:#d89b5315;filter:blur(60px);top:25%;left:25%}
+.small-note{font-size:11px;letter-spacing:.1em;color:#918d86;margin-top:18px}
+.screen{display:none;max-width:760px;width:100%;margin:auto}
+.screen.active{display:block;animation:rise .55s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+h2{font-size:clamp(34px,7vw,68px);line-height:.95;letter-spacing:-.05em;margin:10px 0 22px}
+.sub{color:#aaa69e;line-height:1.5;max-width:580px}
+.choices{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:30px}
+.choice{background:#ffffff08;border:1px solid #ffffff20;color:var(--milk);text-align:left;padding:18px 17px;border-radius:12px;min-height:82px;transition:.2s}
+.choice:hover,.choice.selected{border-color:var(--amber);background:#d89b5315}
+.choice b{display:block;font-size:16px;font-weight:600}
+.choice small{display:block;color:#99958d;margin-top:7px;font-size:12px}
+.result-card{margin:28px 0;padding:28px;border:1px solid #d89b5360;background:linear-gradient(135deg,#d89b5316,#8ca4b410);border-radius:18px;position:relative;overflow:hidden}
+.result-card:after{content:"✦";position:absolute;right:20px;top:15px;font-size:55px;color:#d89b5330}
+.result-label{font-size:10px;letter-spacing:.2em;color:var(--amber);text-transform:uppercase}
+.result-text{font-size:clamp(23px,4vw,38px);line-height:1.18;letter-spacing:-.03em;margin:15px 0 22px;max-width:560px}
+.result-foot{font-size:11px;letter-spacing:.14em;color:#aaa69e;text-transform:uppercase}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.footer{padding:25px 22px;text-align:center;font-size:10px;letter-spacing:.14em;color:#77736c;text-transform:uppercase}
+.ornament{transform-origin:center;animation:swing 4s ease-in-out infinite}
+.ornament:nth-child(2n){animation-delay:-1.5s}
+@keyframes swing{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media(max-width:650px){
+.hero{grid-template-columns:1fr;gap:0}
+.tree-wrap{height:36vh;min-height:240px;order:-1}
+.hero-copy{padding-bottom:35px}
+h1{font-size:clamp(55px,17vw,90px)}
+.page{padding:70px 22px 35px}
+.choices{grid-template-columns:1fr}
+.choice{min-height:auto}
+.top{top:18px}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<section class="page" id="home">
+  <div class="top">
+    <div class="logo">RADIO TEPLO</div>
+    <div class="date">18 · 12 · 2026</div>
+  </div>
+
+  <div class="hero">
+    <div class="hero-copy">
+      <div class="kicker">Новогодний интерактив</div>
+      <h1>КОНЕЦ <span>ЭПОХ</span></h1>
+      <p class="lead">У каждой эпохи должен быть красивый финал. Или хотя бы смешной.</p>
+      <button class="btn" onclick="go('choose')">Зажечь свою гирлянду ↗</button>
+      <div class="small-note">Новый трек RADIO TEPLO · 18 декабря</div>
+    </div>
+
+    <div class="tree-wrap">
+      <div class="tree-glow"></div>
+      <svg class="tree" viewBox="0 0 400 520" role="img" aria-label="Ёлка эпох с янтарными огнями">
+        <defs>
+          <linearGradient id="pine" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#8ca4b4" stop-opacity=".65"/>
+            <stop offset="1" stop-color="#28373b" stop-opacity=".25"/>
+          </linearGradient>
+          <radialGradient id="light">
+            <stop stop-color="#ffe2a5"/>
+            <stop offset=".45" stop-color="#d89b53"/>
+            <stop offset="1" stop-color="#d89b53" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <path d="M200 34 L126 151 166 145 91 260 151 244 68 360 171 340 141 414 259 414 229 340 332 360 249 244 309 260 234 145 274 151Z" fill="url(#pine)" stroke="#a8b6b7" stroke-opacity=".25"/>
+        <path d="M200 85 C155 125 270 155 165 204 S280 255 155 310 S260 355 180 395" fill="none" stroke="#d89b53" stroke-opacity=".6" stroke-width="2"/>
+        <path d="M200 85 C245 125 130 155 235 204 S120 255 245 310 S140 355 220 395" fill="none" stroke="#8ca4b4" stroke-opacity=".5" stroke-width="1.5"/>
+
+        <g class="ornament">
+          <circle cx="155" cy="170" r="18" fill="#d89b53" fill-opacity=".82"/>
+          <circle cx="155" cy="170" r="29" fill="url(#light)"/>
+          <circle cx="248" cy="220" r="14" fill="#8ca4b4" fill-opacity=".85"/>
+          <circle cx="248" cy="220" r="25" fill="url(#light)"/>
+          <circle cx="143" cy="290" r="12" fill="#653b43"/>
+          <circle cx="143" cy="290" r="24" fill="url(#light)"/>
+          <circle cx="260" cy="330" r="17" fill="#d89b53" fill-opacity=".75"/>
+          <circle cx="260" cy="330" r="29" fill="url(#light)"/>
+        </g>
+
+        <rect x="181" y="404" width="38" height="66" rx="5" fill="#5b5145"/>
+        <path d="M145 470 H255" stroke="#d89b53" stroke-opacity=".55"/>
+        <circle cx="200" cy="34" r="8" fill="#d89b53"/>
+        <circle cx="200" cy="34" r="22" fill="url(#light)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="interaction">
+  <div class="top">
+    <div class="logo">RADIO TEPLO</div>
+    <div class="date">Ёлка эпох</div>
+  </div>
+
+  <div class="screen active" id="choose">
+    <div class="kicker">01 / Выбери украшение</div>
+    <h2>Какую эпоху<br>ты готов закончить?</h2>
+    <p class="sub">Выбери свою. Мы не осуждаем. Мы сами там были.</p>
+
+    <div class="choices">
+      <button class="choice" data-era="child" onclick="selectEra(this)">
+        <b>Эпоха вечного ребёнка</b><small>«Мам, а что на ужин?»</small>
+      </button>
+      <button class="choice" data-era="later" onclick="selectEra(this)">
+        <b>Эпоха «я всё успею»</b><small>Когда-нибудь. Но не сегодня.</small>
+      </button>
+      <button class="choice" data-era="ex" onclick="selectEra(this)">
+        <b>Эпоха бывших</b><small>Пусть останутся в прошлом. Там им и место.</small>
+      </button>
+      <button class="choice" data-era="next" onclick="selectEra(this)">
+        <b>Эпоха «со следующего года»</b><small>Спорт, режим, новая жизнь — всё это.</small>
+      </button>
+      <button class="choice" data-era="self" onclick="selectEra(this)">
+        <b>Эпоха «ну я такой»</b><small>Можно попробовать быть ещё и другим.</small>
+      </button>
+      <button class="choice" data-era="own" onclick="selectEra(this)">
+        <b>Своя эпоха</b><small>Что-то личное, без названия.</small>
+      </button>
+    </div>
+
+    <button class="btn" id="finishBtn" disabled onclick="finish()">Закончить эту эпоху ✦</button>
+  </div>
+
+  <div class="screen" id="result">
+    <div class="kicker">02 / Свет прошёл сквозь тебя</div>
+    <h2>Ну всё.<br>Отпускаем.</h2>
+
+    <div class="result-card" id="card">
+      <div class="result-label">Моя завершённая эпоха</div>
+      <div class="result-text" id="message"></div>
+      <div class="result-foot">RADIO TEPLO · КОНЕЦ ЭПОХ · 18.12.2026</div>
+    </div>
+
+    <p class="sub">А теперь пусть начнётся что-нибудь хорошее. Или хотя бы интересное.</p>
+
+    <div class="actions">
+      <button class="btn" onclick="share()">Поделиться карточкой ↗</button>
+      <button class="btn secondary" onclick="go('music')">К треку →</button>
+      <button class="btn secondary" onclick="go('choose')">Закончить ещё одну</button>
+    </div>
+  </div>
+
+  <div class="screen" id="music">
+    <div class="kicker">03 / Новая эпоха начинается</div>
+    <h2>КОНЕЦ ЭПОХ.<br><span style="color:var(--amber);font-style:italic">ГОДА НАЧАЛО НОВОГО.</span></h2>
+    <p class="lead">Новый трек RADIO TEPLO — 18 декабря 2026.</p>
+    <p class="sub">Оставь обиды в старом году. И себя самому непутёвому тихо скажи в душе: конец и пох.</p>
+    <button class="btn" onclick="share()">Позвать друзей закончить эпоху ↗</button>
+    <button class="btn secondary" onclick="go('choose')">Вернуться к ёлке</button>
+  </div>
+</section>
+
+<div class="footer">С теплом и самоиронией · RADIO TEPLO</div>
+
+<script>
+let selected = null;
+
+const messages = {
+  child: [
+    "Ты вырос. Но внутренний ребёнок всё ещё ждёт, что кто-нибудь нарежет ему яблоко. Пусть в новом году он хотя бы сам помоет посуду.",
+    "Эпоха «я взрослый, но позвоню маме» официально завершена. Хотя звонить маме всё равно можно."
+  ],
+  later: [
+    "Всё успеть невозможно. Зато можно успеть выдохнуть, обнять своих и не делать вид, что ты календарь с ногами.",
+    "Список дел не закончится никогда. А вот вечер с близкими — вполне. Закрывай ноутбук, эпоха."
+  ],
+  ex: [
+    "Пусть бывшие останутся в прошлом, как старый пароль от почты. Не вспоминаем, не восстанавливаем.",
+    "Ты не обязан возвращаться туда, где однажды уже закончилась музыка. Включай новую."
+  ],
+  next: [
+    "Со следующего года — это прекрасное место. Но давай хотя бы начнём с этой недели. Без героизма.",
+    "Новая жизнь не обязана начинаться с понедельника. Можно начать с мандарина и хорошего сна."
+  ],
+  self: [
+    "«Ну я такой» — не приговор, а черновик. Можно переписать пару строк. Можно оставить смешные.",
+    "Не обязательно становиться идеальным. Достаточно иногда быть чуточку добрее к себе — и к людям рядом."
+  ],
+  own: [
+    "Не всё нужно объяснять словами. Некоторые эпохи просто тихо закрываешь и идёшь дальше — к своим.",
+    "Пусть закончится то, что давно просилось на выход. А хорошее пусть задержится, сколько захочет."
+  ]
+};
+
+function go(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.getElementById('interaction').scrollIntoView({behavior:'smooth'});
+}
+
+function selectEra(el) {
+  document.querySelectorAll('.choice').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selected = el.dataset.era;
+  document.getElementById('finishBtn').disabled = false;
+}
+
+function finish() {
+  if (!selected) return;
+  const options = messages[selected];
+  document.getElementById('message').textContent = options[Math.floor(Math.random() * options.length)];
+  go('result');
+}
+
+async function share() {
+  const txt = document.getElementById('message').textContent || 'Какую эпоху ты готов закончить?';
+  const shareText = 'Я заканчиваю свою эпоху вместе с RADIO TEPLO. «КОНЕЦ ЭПОХ» — 18.12.2026\n' + txt + '\nА какую эпоху закончишь ты?';
+
+  if (navigator.share) {
+    try {
+      await navigator.share({
+        title: 'КОНЕЦ ЭПОХ — RADIO TEPLO',
+        text: shareText,
+        url: location.href
+      });
+      return;
+    } catch(e) {}
+  }
+
+  try {
+    await navigator.clipboard.writeText(shareText + '\n' + location.href);
+    alert('Текст карточки скопирован. Отправь его друзьям!');
+  } catch(e) {
+    alert(shareText);
+  }
+}
+</script>
+</body>
+</html>
