@@ -31,70 +31,42 @@ body {
 
 /* ==== COZY ROOM BACKGROUND ==== */
 .bg-room {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 18% 22%, rgba(190, 92, 24, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(140, 60, 14, 0.14) 0%, transparent 55%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(60, 30, 12, 0.35) 0%, transparent 70%),
+    radial-gradient(ellipse 70% 55% at 18% 22%, rgba(190,92,24,0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(140,60,14,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(60,30,12,0.3) 0%, transparent 70%),
     radial-gradient(ellipse at center, #1a0f08 0%, #0e0704 65%, #050302 100%);
 }
-.bg-bokeh {
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-}
+.bg-bokeh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bokeh-dot {
-  position: absolute;
-  border-radius: 50%;
+  position: absolute; border-radius: 50%;
   background: radial-gradient(circle, #ffc860 0%, #ff8a00 45%, transparent 100%);
-  filter: blur(5px);
-  opacity: 0.5;
+  filter: blur(5px); opacity: 0.5;
   animation: bokehFloat ease-in-out infinite alternate;
 }
 @keyframes bokehFloat {
-  0% { transform: translate(0, 0) scale(1); opacity: 0.25; }
+  0% { transform: translate(0,0) scale(1); opacity: 0.25; }
   50% { opacity: 0.6; }
-  100% { transform: translate(25px, -35px) scale(1.15); opacity: 0.35; }
+  100% { transform: translate(25px,-35px) scale(1.15); opacity: 0.35; }
 }
 .vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 85%, rgba(0,0,0,0.8) 100%);
 }
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0.045;
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.045;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* ==== AUDIO ==== */
+/* ==== AUDIO BUTTON ==== */
 .audio-toggle {
-  position: fixed;
-  bottom: 24px;
-  right: 24px;
-  z-index: 100;
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
+  position: fixed; bottom: 24px; right: 24px; z-index: 100;
+  width: 48px; height: 48px; border-radius: 50%;
   border: 1px solid rgba(249,166,2,0.35);
-  background: rgba(10,6,4,0.7);
-  backdrop-filter: blur(10px);
-  color: var(--accent);
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background: rgba(10,6,4,0.7); backdrop-filter: blur(10px);
+  color: var(--accent); cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
   transition: all 0.3s ease;
 }
 .audio-toggle:hover { border-color: var(--accent); box-shadow: 0 0 24px rgba(249,166,2,0.35); }
@@ -105,312 +77,391 @@ body::before {
 
 /* ==== HERO ==== */
 .hero {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  z-index: 3;
-  padding: 40px 20px;
-  text-align: center;
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  position: relative; z-index: 3; padding: 40px 20px; text-align: center;
 }
 .hero-content { position: relative; z-index: 2; }
 .hero-eyebrow {
-  font-size: 12px;
-  letter-spacing: 0.5em;
-  color: var(--text-dim);
-  margin-bottom: 28px;
-  text-transform: uppercase;
+  font-size: 12px; letter-spacing: 0.5em;
+  color: var(--text-dim); margin-bottom: 28px; text-transform: uppercase;
 }
 .hero-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-weight: 300;
-  font-size: clamp(56px, 13vw, 170px);
-  line-height: 0.88;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  text-shadow:
-    0 0 30px rgba(249,166,2,0.15),
-    0 0 80px rgba(249,166,2,0.08);
+  font-family: 'Cormorant Garamond', serif; font-weight: 300;
+  font-size: clamp(56px, 13vw, 170px); line-height: 0.88;
+  letter-spacing: -0.02em; color: var(--text);
+  text-shadow: 0 0 30px rgba(249,166,2,0.15), 0 0 80px rgba(249,166,2,0.08);
 }
 .hero-date {
-  margin-top: 42px;
-  font-size: 13px;
-  letter-spacing: 0.42em;
-  color: var(--accent);
-  text-transform: uppercase;
+  margin-top: 42px; font-size: 13px; letter-spacing: 0.42em;
+  color: var(--accent); text-transform: uppercase;
 }
 .hero-scroll {
-  position: absolute;
-  bottom: 32px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 10px;
-  letter-spacing: 0.4em;
-  color: var(--text-dim);
-  text-transform: uppercase;
+  position: absolute; bottom: 32px; left: 50%;
+  transform: translateX(-50%); font-size: 10px; letter-spacing: 0.4em;
+  color: var(--text-dim); text-transform: uppercase;
   animation: bounce 3s ease-in-out infinite;
 }
 @keyframes bounce {
-  0%, 100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
+  0%,100% { opacity: 0.35; transform: translateX(-50%) translateY(0); }
   50% { opacity: 0.9; transform: translateX(-50%) translateY(6px); }
 }
 
 section { position: relative; z-index: 3; padding: 100px 24px; }
 .container { max-width: 720px; margin: 0 auto; }
 
-/* ==== GARLAND ==== */
-.garland-section {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* ==== TREE SECTION ==== */
+.tree-section {
+  min-height: 100vh; display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  padding: 80px 20px 60px;
 }
-.garland-inner {
-  width: 100%;
-  max-width: 960px;
-  margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
+.tree-inner {
+  width: 100%; max-width: 700px; margin: 0 auto;
+  display: flex; flex-direction: column; align-items: center; gap: 10px;
 }
-.garland-title {
+.tree-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(32px, 5vw, 52px);
-  font-weight: 300;
-  text-align: center;
-  color: var(--text);
+  font-size: clamp(32px, 5vw, 52px); font-weight: 300;
+  text-align: center; color: var(--text);
   text-shadow: 0 0 40px rgba(249,166,2,0.15);
 }
-.garland-sub {
-  font-size: 11px;
-  letter-spacing: 0.35em;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  text-align: center;
-  margin-bottom: 20px;
+.tree-sub {
+  font-size: 11px; letter-spacing: 0.35em;
+  color: var(--text-dim); text-transform: uppercase;
+  text-align: center; margin-bottom: 10px;
 }
-.garland-wrap {
+.tree-svg-wrap {
   width: 100%;
-  padding: 10px 10px 20px;
-  overflow: visible;
+  display: flex; justify-content: center;
+  padding: 10px 0;
 }
-.garland-svg {
-  width: 100%;
-  height: auto;
-  display: block;
-  overflow: visible;
-  filter: drop-shadow(0 0 40px rgba(249,166,2,0.08));
+.tree-svg {
+  width: 100%; max-width: 560px; max-height: 78vh; height: auto;
+  display: block; overflow: visible;
+  filter: drop-shadow(0 0 60px rgba(249,166,2,0.06));
 }
+
+.bulb-group { cursor: pointer; }
+.bulb-group .bulb-hit { fill: transparent; }
+.bulb-group:hover .bulb-body { filter: brightness(1.15); }
+.bulb-group.revealed .bulb-body { filter: grayscale(0.7) brightness(0.4); }
+.bulb-group.revealed .bulb-glow { opacity: 0 !important; animation: none !important; }
+.bulb-group.revealed { cursor: default; }
+
 .bulb-glow {
   animation: bulbPulse 3.5s ease-in-out infinite;
   transform-origin: center;
+  transform-box: fill-box;
+  pointer-events: none;
 }
 @keyframes bulbPulse {
-  0%, 100% { opacity: 0.6; }
+  0%,100% { opacity: 0.55; }
   50% { opacity: 1; }
 }
-.bulb-group {
-  cursor: pointer;
-  transition: opacity 0.3s ease;
+
+.tree-star {
+  animation: starTwinkle 4s ease-in-out infinite;
+  transform-origin: center;
+  transform-box: fill-box;
 }
-.bulb-group:hover .bulb-body {
-  filter: brightness(1.3) drop-shadow(0 0 8px #ffb030);
-}
-.bulb-group.revealed .bulb-glow {
-  animation: none;
-  opacity: 0.25;
-}
-.bulb-group.revealed .bulb-body {
-  fill: url(#bulbDim);
+@keyframes starTwinkle {
+  0%,100% { opacity: 0.85; filter: drop-shadow(0 0 8px #ffd76a); }
+  50% { opacity: 1; filter: drop-shadow(0 0 20px #ffb030); }
 }
 
 .garland-message {
-  position: fixed;
-  top: 50%; left: 50%;
-  transform: translate(-50%, -50%) scale(0.92);
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(26px, 4.5vw, 48px);
-  font-weight: 300;
-  text-align: center;
-  color: var(--text);
-  text-shadow:
-    0 0 30px rgba(249,166,2,0.5),
-    0 0 80px rgba(249,166,2,0.25);
-  max-width: 90vw;
-  padding: 24px;
-  opacity: 0;
-  pointer-events: none;
+  position: fixed; top: 50%; left: 50%;
+  transform: translate(-50%,-50%) scale(0.92);
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(26px, 4.5vw, 48px); font-weight: 300;
+  text-align: center; color: var(--text);
+  text-shadow: 0 0 30px rgba(249,166,2,0.5), 0 0 80px rgba(249,166,2,0.25);
+  max-width: 90vw; padding: 24px;
+  opacity: 0; pointer-events: none;
   transition: opacity 0.7s ease, transform 0.7s ease;
   z-index: 50;
 }
-.garland-message.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.garland-message.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
 
 .particle {
-  position: fixed;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: #ffc860;
-  pointer-events: none;
-  z-index: 60;
+  position: fixed; width: 5px; height: 5px; border-radius: 50%;
+  background: #ffc860; pointer-events: none; z-index: 60;
   box-shadow: 0 0 8px #ffa030, 0 0 16px rgba(255,140,0,0.6);
 }
 
 .garland-final {
   text-align: center;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: clamp(20px, 3vw, 32px);
-  color: var(--accent);
-  opacity: 0;
-  transform: translateY(16px);
-  transition: all 1.2s ease;
-  margin-top: 20px;
+  font-family: 'Cormorant Garamond', serif; font-style: italic;
+  font-size: clamp(20px, 3vw, 32px); color: var(--accent);
+  opacity: 0; transform: translateY(16px);
+  transition: all 1.2s ease; margin-top: 20px;
 }
 .garland-final.show { opacity: 1; transform: translateY(0); }
 
-/* ==== FORM ==== */
-.epoch-form-section { text-align: center; }
+/* ==== FORM SECTION ==== */
+.form-section { text-align: center; }
 .form-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 46px);
-  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px); font-weight: 300;
   margin-bottom: 10px;
   text-shadow: 0 0 40px rgba(249,166,2,0.1);
 }
 .form-sub {
-  color: var(--text-dim);
-  font-size: 11px;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  margin-bottom: 40px;
+  color: var(--text-dim); font-size: 11px;
+  letter-spacing: 0.35em; text-transform: uppercase;
+  margin-bottom: 36px;
 }
-.epoch-form { display: flex; flex-direction: column; gap: 16px; max-width: 480px; margin: 0 auto; }
+
+.preset-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  max-width: 640px;
+  margin: 0 auto 36px;
+}
+@media (min-width: 720px) {
+  .preset-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.preset-card {
+  background: rgba(20,10,5,0.45);
+  border: 1px solid rgba(249,166,2,0.2);
+  color: var(--text);
+  padding: 16px 14px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: 'Inter', sans-serif;
+  transition: all 0.3s ease;
+  display: flex; flex-direction: column; gap: 6px;
+  position: relative;
+}
+.preset-card:hover {
+  border-color: var(--accent);
+  background: rgba(30,18,8,0.6);
+  box-shadow: 0 0 20px rgba(249,166,2,0.15);
+  transform: translateY(-2px);
+}
+.preset-icon {
+  width: 26px; height: 26px; stroke: var(--accent);
+  fill: none; stroke-width: 1.5;
+  opacity: 0.85;
+  margin-bottom: 2px;
+}
+.preset-icon * { vector-effect: non-scaling-stroke; }
+.preset-thing {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px; font-weight: 400;
+  color: var(--text);
+  letter-spacing: 0.01em;
+}
+.preset-comment {
+  font-family: 'Inter', sans-serif;
+  font-size: 10.5px; color: var(--text-dim);
+  letter-spacing: 0.06em; line-height: 1.4;
+  font-style: italic;
+}
+
+.custom-form {
+  display: flex; flex-direction: column; gap: 12px;
+  max-width: 480px; margin: 0 auto;
+}
+.custom-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 17px;
+  color: var(--text-dim); margin-bottom: 4px;
+}
 .epoch-input {
-  width: 100%;
-  padding: 16px 20px;
+  width: 100%; padding: 14px 18px;
   background: rgba(20,10,5,0.4);
   border: 1px solid rgba(249,166,2,0.3);
   color: var(--text);
   font-family: 'Cormorant Garamond', serif;
-  font-size: 20px;
-  text-align: center;
-  outline: none;
-  transition: all 0.3s ease;
+  font-size: 19px; text-align: center;
+  outline: none; transition: all 0.3s ease;
   border-radius: 2px;
 }
 .epoch-input::placeholder { color: var(--text-dim); font-style: italic; }
 .epoch-input:focus { border-color: var(--accent); box-shadow: 0 0 24px rgba(249,166,2,0.2); }
 .epoch-submit {
-  padding: 16px 32px;
+  padding: 14px 32px;
   background: transparent;
   border: 1px solid var(--accent);
   color: var(--accent);
   font-family: 'Inter', sans-serif;
-  font-size: 12px;
-  letter-spacing: 0.3em;
+  font-size: 11px; letter-spacing: 0.3em;
   text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
+  cursor: pointer; transition: all 0.3s ease;
   border-radius: 2px;
 }
-.epoch-submit:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 30px rgba(249,166,2,0.45); }
-.epoch-saved {
-  margin-top: 40px;
-  font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 22px;
-  color: var(--accent);
-  opacity: 0;
-  transition: opacity 0.6s ease;
+.epoch-submit:hover {
+  background: var(--accent); color: var(--bg);
+  box-shadow: 0 0 30px rgba(249,166,2,0.45);
 }
-.epoch-saved.show { opacity: 1; }
+
 .epoch-cloud {
   margin-top: 48px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
+  display: flex; flex-wrap: wrap; gap: 10px;
   justify-content: center;
+  max-width: 640px; margin-left: auto; margin-right: auto;
 }
 .epoch-cloud-item {
   font-family: 'Cormorant Garamond', serif;
-  font-style: italic;
-  font-size: 17px;
+  font-style: italic; font-size: 16px;
   color: var(--text-dim);
-  padding: 6px 16px;
+  padding: 5px 14px;
   border: 1px solid rgba(249,166,2,0.15);
   border-radius: 100px;
 }
 
+/* ==== POSTCARD MODAL ==== */
+.postcard-modal {
+  position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.78);
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center; justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.4s ease;
+}
+.postcard-modal.show { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.postcard {
+  background:
+    linear-gradient(135deg, #f6ead1 0%, #ecdcb9 55%, #e4d0a6 100%);
+  color: #3a2510;
+  width: 100%; max-width: 420px;
+  padding: 40px 32px 32px;
+  border-radius: 2px;
+  position: relative;
+  box-shadow:
+    0 30px 80px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(58,37,16,0.3),
+    inset 0 0 0 6px #f6ead1,
+    inset 0 0 0 7px rgba(58,37,16,0.25);
+  text-align: center;
+  animation: cardIn 0.5s cubic-bezier(0.2,0.8,0.3,1.2);
+}
+@keyframes cardIn {
+  from { transform: scale(0.85) rotate(-2deg); opacity: 0; }
+  to { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+.postcard::before, .postcard::after {
+  content: '✦';
+  position: absolute;
+  color: rgba(58,37,16,0.35);
+  font-size: 14px;
+}
+.postcard::before { top: 14px; left: 16px; }
+.postcard::after { bottom: 14px; right: 16px; }
+
+.postcard-icon {
+  width: 60px; height: 60px;
+  margin: 0 auto 18px;
+  display: block;
+  color: #8a6d3a;
+}
+.postcard-icon svg { width: 100%; height: 100%; }
+
+.postcard-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-weight: 500;
+  line-height: 1.3;
+  color: #3a2510;
+  margin-bottom: 18px;
+  padding-bottom: 16px;
+  position: relative;
+}
+.postcard-title::after {
+  content: '';
+  position: absolute; bottom: 0; left: 30%; right: 30%;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #8a6d3a, transparent);
+}
+.postcard-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic; font-size: 17px;
+  line-height: 1.55;
+  color: #4a3518;
+  margin-bottom: 24px;
+}
+.postcard-sign {
+  font-family: 'Inter', sans-serif;
+  font-size: 9px; letter-spacing: 0.35em;
+  color: rgba(58,37,16,0.55);
+  text-transform: uppercase;
+  padding-top: 16px;
+  border-top: 1px dashed rgba(58,37,16,0.25);
+  margin-bottom: 22px;
+}
+.postcard-actions {
+  display: flex; gap: 10px;
+  justify-content: center;
+}
+.postcard-btn {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px; letter-spacing: 0.25em;
+  text-transform: uppercase;
+  padding: 10px 20px;
+  background: transparent;
+  border: 1px solid rgba(58,37,16,0.4);
+  color: #3a2510;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+.postcard-btn:hover { background: #3a2510; color: #f6ead1; }
+
 /* ==== FINAL ==== */
 .final-section { text-align: center; padding-bottom: 120px; }
 .final-photo {
-  width: 100%;
-  max-width: 520px;
-  aspect-ratio: 4 / 5;
-  margin: 0 auto 36px;
-  border-radius: 2px;
-  overflow: hidden;
+  width: 100%; max-width: 520px; aspect-ratio: 4/5;
+  margin: 0 auto 36px; border-radius: 2px; overflow: hidden;
   position: relative;
-  background:
-    radial-gradient(ellipse at center, #2a1a10, #0e0704);
+  background: radial-gradient(ellipse at center, #2a1a10, #0e0704);
   box-shadow: 0 0 100px rgba(249,166,2,0.12);
 }
 .final-photo img { width: 100%; height: 100%; object-fit: cover; filter: sepia(0.25) contrast(1.05) brightness(0.95); }
-.final-caption {
-  font-size: 11px;
-  letter-spacing: 0.42em;
-  color: var(--text-dim);
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
+.final-caption { font-size: 11px; letter-spacing: 0.42em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 10px; }
 .final-title {
   font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(28px, 4vw, 46px);
-  font-weight: 300;
+  font-size: clamp(28px, 4vw, 46px); font-weight: 300;
   margin-bottom: 36px;
 }
 .remind-btn {
-  display: inline-block;
-  padding: 18px 40px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  text-decoration: none;
-  font-size: 12px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  transition: all 0.3s ease;
-  cursor: pointer;
-  background: transparent;
-  font-family: inherit;
+  display: inline-block; padding: 18px 40px;
+  border: 1px solid var(--accent); color: var(--accent);
+  text-decoration: none; font-size: 12px;
+  letter-spacing: 0.3em; text-transform: uppercase;
+  transition: all 0.3s ease; cursor: pointer;
+  background: transparent; font-family: inherit;
   border-radius: 2px;
 }
 .remind-btn:hover { background: var(--accent); color: var(--bg); box-shadow: 0 0 40px rgba(249,166,2,0.45); }
 .socials {
-  margin-top: 60px;
-  display: flex;
-  gap: 32px;
-  justify-content: center;
-  flex-wrap: wrap;
+  margin-top: 60px; display: flex; gap: 32px;
+  justify-content: center; flex-wrap: wrap;
 }
 .socials a {
-  color: var(--text-dim);
-  text-decoration: none;
-  font-size: 11px;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  transition: color 0.3s ease;
+  color: var(--text-dim); text-decoration: none;
+  font-size: 11px; letter-spacing: 0.3em;
+  text-transform: uppercase; transition: color 0.3s ease;
 }
 .socials a:hover { color: var(--accent); }
 
 @media (max-width: 600px) {
-  section { padding: 80px 18px; }
+  section { padding: 70px 18px; }
   .hero-title { font-size: clamp(48px, 16vw, 96px); }
-  .garland-title { font-size: 28px; }
-  .garland-wrap { padding: 0; }
+  .tree-svg { max-height: 70vh; }
+  .preset-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .preset-card { padding: 12px 10px; }
+  .preset-thing { font-size: 17px; }
+  .preset-comment { font-size: 9.5px; }
+  .postcard { padding: 30px 22px 24px; }
+  .postcard-title { font-size: 19px; }
+  .postcard-body { font-size: 15px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -447,33 +498,146 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   <div class="hero-scroll">листай</div>
 </section>
 
-<!-- GARLAND -->
-<section class="garland-section">
-  <div class="garland-inner">
-    <h2 class="garland-title">Гирлянда эпох</h2>
-    <p class="garland-sub">нажми на огонёк</p>
-    <div class="garland-wrap">
-      <svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid meet" class="garland-svg" id="garlandSvg">
+<!-- TREE -->
+<section class="tree-section">
+  <div class="tree-inner">
+    <h2 class="tree-title">Гирлянда эпох</h2>
+    <p class="tree-sub">нажми на огонёк</p>
+    <div class="tree-svg-wrap">
+      <svg class="tree-svg" viewBox="0 0 600 900" preserveAspectRatio="xMidYMid meet" id="treeSvg">
         <defs>
-          <radialGradient id="bulbGrad" cx="40%" cy="35%" r="65%">
+          <!-- Tree gradients -->
+          <linearGradient id="treeGrad1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1f3a1e"/>
+            <stop offset="100%" stop-color="#0d1a0c"/>
+          </linearGradient>
+          <linearGradient id="treeGrad2" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#244022"/>
+            <stop offset="100%" stop-color="#0f1e0e"/>
+          </linearGradient>
+          <linearGradient id="treeGrad3" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#2a4826"/>
+            <stop offset="100%" stop-color="#11220f"/>
+          </linearGradient>
+
+          <!-- Bulb gradients -->
+          <radialGradient id="bulbAmber" cx="38%" cy="32%" r="68%">
             <stop offset="0%" stop-color="#fff8dc"/>
-            <stop offset="30%" stop-color="#ffd76a"/>
+            <stop offset="28%" stop-color="#ffd76a"/>
             <stop offset="68%" stop-color="#e89617"/>
             <stop offset="100%" stop-color="#6b3a00"/>
           </radialGradient>
-          <radialGradient id="bulbDim" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#8a6438"/>
-            <stop offset="55%" stop-color="#4a2e10"/>
-            <stop offset="100%" stop-color="#1a0d04"/>
+          <radialGradient id="bulbRed" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffe0e0"/>
+            <stop offset="28%" stop-color="#ff7070"/>
+            <stop offset="68%" stop-color="#cc1a1a"/>
+            <stop offset="100%" stop-color="#5a0000"/>
           </radialGradient>
-          <radialGradient id="glowGrad">
-            <stop offset="0%" stop-color="#ffb030" stop-opacity="0.65"/>
-            <stop offset="35%" stop-color="#ff8800" stop-opacity="0.22"/>
+          <radialGradient id="bulbWhite" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="35%" stop-color="#fff0c8"/>
+            <stop offset="75%" stop-color="#d4a860"/>
+            <stop offset="100%" stop-color="#5a3a10"/>
+          </radialGradient>
+          <radialGradient id="bulbBlue" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#e0f0ff"/>
+            <stop offset="28%" stop-color="#7ac0ff"/>
+            <stop offset="68%" stop-color="#1a6ac8"/>
+            <stop offset="100%" stop-color="#002a5a"/>
+          </radialGradient>
+          <radialGradient id="bulbPink" cx="38%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffe0f0"/>
+            <stop offset="28%" stop-color="#ff9ad0"/>
+            <stop offset="68%" stop-color="#c81a80"/>
+            <stop offset="100%" stop-color="#5a0030"/>
+          </radialGradient>
+
+          <!-- Glow gradients -->
+          <radialGradient id="glowAmber">
+            <stop offset="0%" stop-color="#ffb030" stop-opacity="0.7"/>
+            <stop offset="35%" stop-color="#ff8800" stop-opacity="0.25"/>
             <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
           </radialGradient>
+          <radialGradient id="glowRed">
+            <stop offset="0%" stop-color="#ff5050" stop-opacity="0.65"/>
+            <stop offset="35%" stop-color="#cc2020" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#880000" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowWhite">
+            <stop offset="0%" stop-color="#fff5d0" stop-opacity="0.7"/>
+            <stop offset="35%" stop-color="#ffd080" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#aa7020" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowBlue">
+            <stop offset="0%" stop-color="#88c8ff" stop-opacity="0.6"/>
+            <stop offset="35%" stop-color="#3080dd" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#002266" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="glowPink">
+            <stop offset="0%" stop-color="#ff90cc" stop-opacity="0.6"/>
+            <stop offset="35%" stop-color="#dd2080" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#660033" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Star gradient -->
+          <radialGradient id="starGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#fff8d0"/>
+            <stop offset="50%" stop-color="#ffd76a"/>
+            <stop offset="100%" stop-color="#e89617"/>
+          </radialGradient>
         </defs>
-        <path class="wire" d="M 0,20 Q 100,100 200,20 Q 300,100 400,20 Q 500,100 600,20 Q 700,100 800,20"
-              stroke="#1a1005" stroke-width="1.2" fill="none" opacity="0.95"/>
+
+        <!-- TRUNK -->
+        <rect x="278" y="780" width="44" height="80" fill="#3a2515" rx="2"/>
+        <rect x="278" y="780" width="44" height="8" fill="#1a0e05"/>
+
+        <!-- TREE LAYERS -->
+        <polygon points="300,140 235,290 365,290" fill="url(#treeGrad1)"/>
+        <polygon points="300,230 200,400 400,400" fill="url(#treeGrad2)"/>
+        <polygon points="300,340 165,540 435,540" fill="url(#treeGrad2)"/>
+        <polygon points="300,470 125,680 475,680" fill="url(#treeGrad3)"/>
+        <polygon points="300,610 85,830 515,830" fill="url(#treeGrad3)"/>
+
+        <!-- Soft tree highlights -->
+        <polygon points="300,150 290,280 310,280" fill="#3a5e36" opacity="0.15"/>
+        <polygon points="300,250 285,390 315,390" fill="#3a5e36" opacity="0.12"/>
+        <polygon points="300,360 280,530 320,530" fill="#3a5e36" opacity="0.1"/>
+
+        <!-- STAR -->
+        <g class="tree-star">
+          <polygon points="300,55 307,75 328,76 311,89 318,109 300,97 282,109 289,89 272,76 293,75"
+                   fill="url(#starGrad)"
+                   stroke="#8a5a10"
+                   stroke-width="0.8"
+                   stroke-linejoin="round"/>
+        </g>
+
+        <!-- GARLAND WIRE -->
+        <path id="garlandPath" class="garland-wire"
+              d="M 250,200 Q 300,240 350,200
+                 L 385,290
+                 Q 300,340 215,290
+                 L 185,380
+                 Q 300,430 415,380
+                 L 445,470
+                 Q 300,520 155,470
+                 L 125,560
+                 Q 300,610 475,560
+                 L 505,650
+                 Q 300,700 95,650
+                 L 60,740
+                 Q 300,790 540,740"
+              stroke="rgba(140,80,20,0.45)"
+              stroke-width="1.5"
+              fill="none"
+              stroke-linecap="round"/>
+
+        <!-- Running light -->
+        <circle id="runningLight" r="4" fill="#fff8dc" opacity="0">
+          <animate attributeName="opacity" values="0;1;1;0" dur="1s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Bulbs container -->
         <g id="bulbs"></g>
       </svg>
     </div>
@@ -484,15 +648,19 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 <div class="garland-message" id="garlandMessage"></div>
 
 <!-- FORM -->
-<section class="epoch-form-section">
+<section class="form-section">
   <div class="container">
     <h2 class="form-title">Какую эпоху ты готов закончить?</h2>
-    <p class="form-sub">анонимно</p>
-    <form class="epoch-form" id="epochForm">
-      <input type="text" class="epoch-input" id="epochInput" placeholder="напиши здесь…" maxlength="140" required>
-      <button type="submit" class="epoch-submit">Оставить</button>
+    <p class="form-sub">выбери или напиши своё</p>
+
+    <div class="preset-grid" id="presetGrid"></div>
+
+    <form class="custom-form" id="customForm">
+      <div class="custom-label">или своё</div>
+      <input type="text" class="epoch-input" id="epochInput" placeholder="что пора отпустить…" maxlength="120" required>
+      <button type="submit" class="epoch-submit">Закончить эпоху</button>
     </form>
-    <div class="epoch-saved" id="epochSaved"></div>
+
     <div class="epoch-cloud" id="epochCloud"></div>
   </div>
 </section>
@@ -514,13 +682,27 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   </div>
 </section>
 
+<!-- POSTCARD MODAL -->
+<div class="postcard-modal" id="postcardModal">
+  <div class="postcard" id="postcard">
+    <div class="postcard-icon" id="postcardIcon"></div>
+    <div class="postcard-title" id="postcardTitle"></div>
+    <div class="postcard-body" id="postcardBody"></div>
+    <div class="postcard-sign">Radio Teplo · Конец эпох · 18.12</div>
+    <div class="postcard-actions">
+      <button class="postcard-btn" id="postcardShare">Скопировать</button>
+      <button class="postcard-btn" id="postcardClose">Закрыть</button>
+    </div>
+  </div>
+</div>
+
 <script>
 (function() {
   'use strict';
   const SVG_NS = 'http://www.w3.org/2000/svg';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ==== BOKEH BACKGROUND ==== */
+  /* ============ BOKEH ============ */
   const bokeh = document.getElementById('bokeh');
   const bokehCount = window.innerWidth < 600 ? 18 : 32;
   for (let i = 0; i < bokehCount; i++) {
@@ -536,7 +718,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     bokeh.appendChild(d);
   }
 
-  /* ==== AUDIO ==== */
+  /* ============ AUDIO (ambient) ============ */
   const audio = document.getElementById('bgAudio');
   const audioToggle = document.getElementById('audioToggle');
   audioToggle.addEventListener('click', () => {
@@ -552,8 +734,94 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     }
   });
 
-  /* ==== GARLAND ==== */
-  const lines = [
+  /* ============ GLASS BREAK SOUND (Web Audio) ============ */
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+
+  function playGlassBreak() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+
+    // Noise burst for shards
+    const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.5);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 2400;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.22, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+
+    noise.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+    noise.start(now);
+
+    // Small high "shards" ping
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(4200, now);
+    osc.frequency.exponentialRampToValueAtTime(7500, now + 0.08);
+    const oscGain = ctx.createGain();
+    oscGain.gain.setValueAtTime(0.08, now);
+    oscGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+    osc.connect(oscGain);
+    oscGain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.2);
+
+    // Second brief shard
+    const osc2 = ctx.createOscillator();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(6800, now + 0.02);
+    const g2 = ctx.createGain();
+    g2.gain.setValueAtTime(0.05, now + 0.02);
+    g2.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
+    osc2.connect(g2);
+    g2.connect(ctx.destination);
+    osc2.start(now + 0.02);
+    osc2.stop(now + 0.16);
+  }
+
+  function playSoftChime() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, now + i * 0.06);
+      g.gain.linearRampToValueAtTime(0.06, now + i * 0.06 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.5);
+      osc.connect(g);
+      g.connect(ctx.destination);
+      osc.start(now + i * 0.06);
+      osc.stop(now + i * 0.06 + 0.6);
+    });
+  }
+
+  /* ============ TREE GARLAND ============ */
+  // Messages for the 7 bulbs (from the song)
+  const MESSAGES = [
     'Снег оставит след в прихожей',
     'Мандариновая кожа',
     'Конец эпох, года начало нового',
@@ -563,121 +831,163 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     'Конец и пох'
   ];
 
-  const svgEl = document.getElementById('garlandSvg');
+  // Bulb positions & colors (sag points of each arc)
+  const BULBS = [
+    { x: 293, y: 218, color: 'Amber', msg: 0 },
+    { x: 307, y: 313, color: 'Red',   msg: 1 },
+    { x: 295, y: 403, color: 'White', msg: 2 },
+    { x: 305, y: 493, color: 'Blue',  msg: 3 },
+    { x: 297, y: 583, color: 'Pink',  msg: 4 },
+    { x: 303, y: 673, color: 'Amber', msg: 5 },
+    { x: 300, y: 763, color: 'Red',   msg: 6 }
+  ];
+
   const bulbsGroup = document.getElementById('bulbs');
   const msgEl = document.getElementById('garlandMessage');
   const finalEl = document.getElementById('garlandFinal');
-
-  // Wire Y formula (matches path above, 4 arcs across 800px)
-  const VIEW_W = 800;
-  function wireY(x) {
-    const arcW = VIEW_W / 4;
-    const xInArc = ((x % arcW) + arcW) % arcW;
-    const t = xInArc / arcW;
-    const topY = 20;
-    const controlY = 100;
-    return topY + 2 * (1 - t) * t * (controlY - topY);
-  }
-
-  const bulbXs = [80, 180, 280, 400, 520, 620, 720];
-  const STEM = 28;
-
   let revealedCount = 0;
   let msgTimer = null;
 
-  function createBulb(bx, i) {
-    const wy = wireY(bx);
-    const bulbY = wy + STEM + 8;
+  function createBulb(bulb) {
+    const { x, y, color, msg } = bulb;
+    const wireY = y - 18; // wire is above bulb by 18
+    const capTop = y - 15;
+    const capBot = y - 10;
+    const bulbCy = y + 1;
 
     const g = document.createElementNS(SVG_NS, 'g');
     g.classList.add('bulb-group');
-    g.dataset.index = i;
-    g.dataset.line = lines[i];
+    g.dataset.msg = msg;
 
+    // Hit area (bigger clickable zone)
     const hit = document.createElementNS(SVG_NS, 'circle');
-    hit.setAttribute('cx', bx);
-    hit.setAttribute('cy', bulbY);
-    hit.setAttribute('r', 22);
-    hit.setAttribute('fill', 'transparent');
+    hit.setAttribute('cx', x);
+    hit.setAttribute('cy', y);
+    hit.setAttribute('r', 28);
+    hit.classList.add('bulb-hit');
 
+    // Glow
     const glow = document.createElementNS(SVG_NS, 'circle');
-    glow.setAttribute('cx', bx);
-    glow.setAttribute('cy', bulbY);
-    glow.setAttribute('r', 26);
-    glow.setAttribute('fill', 'url(#glowGrad)');
+    glow.setAttribute('cx', x);
+    glow.setAttribute('cy', bulbCy);
+    glow.setAttribute('r', 34);
+    glow.setAttribute('fill', `url(#glow${color})`);
     glow.classList.add('bulb-glow');
-    glow.style.animationDelay = (i * 0.35) + 's';
+    glow.style.animationDelay = (msg * 0.35) + 's';
 
-    const stem = document.createElementNS(SVG_NS, 'path');
-    const stemMid = (wy + bulbY - 10) / 2;
-    stem.setAttribute('d', `M ${bx},${wy} Q ${bx+1.5},${stemMid} ${bx},${bulbY-10}`);
-    stem.setAttribute('stroke', '#1a1005');
-    stem.setAttribute('stroke-width', '1');
-    stem.setAttribute('fill', 'none');
+    // Wire stem
+    const stem = document.createElementNS(SVG_NS, 'line');
+    stem.setAttribute('x1', x);
+    stem.setAttribute('y1', wireY);
+    stem.setAttribute('x2', x);
+    stem.setAttribute('y2', capTop);
+    stem.setAttribute('stroke', '#2a1808');
+    stem.setAttribute('stroke-width', '1.2');
 
+    // Cap (metallic base)
     const cap = document.createElementNS(SVG_NS, 'rect');
-    cap.setAttribute('x', bx - 3);
-    cap.setAttribute('y', bulbY - 10);
-    cap.setAttribute('width', 6);
-    cap.setAttribute('height', 3.5);
-    cap.setAttribute('fill', '#1a1005');
-    cap.setAttribute('rx', 1);
+    cap.setAttribute('x', x - 5);
+    cap.setAttribute('y', capTop);
+    cap.setAttribute('width', 10);
+    cap.setAttribute('height', 5);
+    cap.setAttribute('rx', 1.5);
+    cap.setAttribute('fill', '#2a1808');
+    cap.setAttribute('stroke', '#4a2e14');
+    cap.setAttribute('stroke-width', '0.5');
 
+    // Glass body
     const body = document.createElementNS(SVG_NS, 'ellipse');
-    body.setAttribute('cx', bx);
-    body.setAttribute('cy', bulbY);
-    body.setAttribute('rx', 6);
-    body.setAttribute('ry', 7.5);
-    body.setAttribute('fill', 'url(#bulbGrad)');
+    body.setAttribute('cx', x);
+    body.setAttribute('cy', bulbCy);
+    body.setAttribute('rx', 11);
+    body.setAttribute('ry', 14);
+    body.setAttribute('fill', `url(#bulb${color})`);
     body.classList.add('bulb-body');
+    body.setAttribute('stroke', 'rgba(0,0,0,0.3)');
+    body.setAttribute('stroke-width', '0.4');
 
+    // Rim light (right side)
+    const rim = document.createElementNS(SVG_NS, 'ellipse');
+    rim.setAttribute('cx', x + 3);
+    rim.setAttribute('cy', bulbCy + 1);
+    rim.setAttribute('rx', 7);
+    rim.setAttribute('ry', 10);
+    rim.setAttribute('fill', 'none');
+    rim.setAttribute('stroke', 'rgba(255,255,255,0.18)');
+    rim.setAttribute('stroke-width', '1.2');
+
+    // Highlight (top-left)
     const hl = document.createElementNS(SVG_NS, 'ellipse');
-    hl.setAttribute('cx', bx - 1.8);
-    hl.setAttribute('cy', bulbY - 2.5);
-    hl.setAttribute('rx', 1.5);
-    hl.setAttribute('ry', 2.2);
+    hl.setAttribute('cx', x - 3.5);
+    hl.setAttribute('cy', bulbCy - 5);
+    hl.setAttribute('rx', 2.8);
+    hl.setAttribute('ry', 4.5);
     hl.setAttribute('fill', '#ffffff');
-    hl.setAttribute('opacity', '0.75');
+    hl.setAttribute('opacity', '0.7');
+
+    // Small highlight (bottom sparkle)
+    const hl2 = document.createElementNS(SVG_NS, 'ellipse');
+    hl2.setAttribute('cx', x + 4);
+    hl2.setAttribute('cy', bulbCy + 7);
+    hl2.setAttribute('rx', 1.3);
+    hl2.setAttribute('ry', 1.8);
+    hl2.setAttribute('fill', '#ffffff');
+    hl2.setAttribute('opacity', '0.45');
+
+    // Filament glow (center)
+    const fil = document.createElementNS(SVG_NS, 'ellipse');
+    fil.setAttribute('cx', x);
+    fil.setAttribute('cy', bulbCy + 1);
+    fil.setAttribute('rx', 5);
+    fil.setAttribute('ry', 7);
+    fil.setAttribute('fill', '#fff8dc');
+    fil.setAttribute('opacity', '0.85');
 
     g.appendChild(hit);
     g.appendChild(glow);
     g.appendChild(stem);
     g.appendChild(cap);
     g.appendChild(body);
+    g.appendChild(fil);
+    g.appendChild(rim);
     g.appendChild(hl);
+    g.appendChild(hl2);
 
-    g.addEventListener('click', () => onBulbClick(g, bx, bulbY));
+    g.addEventListener('click', () => onBulbClick(g, msg, x, y));
 
     return g;
   }
 
-  bulbXs.forEach((bx, i) => bulbsGroup.appendChild(createBulb(bx, i)));
+  BULBS.forEach(b => bulbsGroup.appendChild(createBulb(b)));
 
-  function onBulbClick(g, bx, bulbY) {
+  function onBulbClick(g, msg, x, y) {
+    playGlassBreak();
+
     if (!reduceMotion) {
-      const rect = svgEl.getBoundingClientRect();
-      const scale = rect.width / VIEW_W;
-      const screenX = rect.left + bx * scale;
-      const screenY = rect.top + bulbY * scale;
+      const rect = document.getElementById('treeSvg').getBoundingClientRect();
+      const scaleX = rect.width / 600;
+      const scaleY = rect.height / 900;
+      const screenX = rect.left + x * scaleX;
+      const screenY = rect.top + y * scaleY;
       spawnParticles(screenX, screenY);
     }
 
     if (!g.classList.contains('revealed')) {
       g.classList.add('revealed');
       revealedCount++;
-      if (revealedCount === lines.length) {
+      if (revealedCount === MESSAGES.length) {
         setTimeout(() => finalEl.classList.add('show'), 700);
       }
     }
 
-    msgEl.textContent = g.dataset.line;
+    msgEl.textContent = MESSAGES[msg];
     msgEl.classList.add('show');
     clearTimeout(msgTimer);
     msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
   }
 
   function spawnParticles(x, y) {
-    const count = 16;
+    const count = 18;
     for (let i = 0; i < count; i++) {
       const p = document.createElement('div');
       p.className = 'particle';
@@ -686,7 +996,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
       document.body.appendChild(p);
 
       const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
-      const dist = 40 + Math.random() * 70;
+      const dist = 40 + Math.random() * 80;
       const dx = Math.cos(angle) * dist;
       const dy = Math.sin(angle) * dist;
 
@@ -701,13 +1011,158 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     }
   }
 
-  /* ==== FORM ==== */
-  const form = document.getElementById('epochForm');
-  const input = document.getElementById('epochInput');
-  const savedEl = document.getElementById('epochSaved');
-  const cloudEl = document.getElementById('epochCloud');
+  /* ============ RUNNING LIGHT ============ */
+  const garlandPath = document.getElementById('garlandPath');
+  const runningLight = document.getElementById('runningLight');
+  const totalLen = garlandPath.getTotalLength();
+  const runSpeed = 90; // px per second
+  let runOffset = 0;
+  let lastTime = performance.now();
 
-  function renderSaved() {
+  function animateRunningLight(now) {
+    const dt = Math.min((now - lastTime) / 1000, 0.1);
+    lastTime = now;
+    if (!reduceMotion) {
+      runOffset = (runOffset + runSpeed * dt) % totalLen;
+      const pt = garlandPath.getPointAtLength(runOffset);
+      runningLight.setAttribute('cx', pt.x);
+      runningLight.setAttribute('cy', pt.y);
+    }
+    requestAnimationFrame(animateRunningLight);
+  }
+  requestAnimationFrame(animateRunningLight);
+
+  /* ============ PRESETS DATA ============ */
+  const ICONS = {
+    candle: `<svg viewBox="0 0 60 60"><rect x="24" y="24" width="12" height="28" fill="currentColor" opacity="0.7" rx="1"/><ellipse cx="30" cy="23" rx="6" ry="2.5" fill="currentColor" opacity="0.9"/><path d="M 30,10 Q 33,17 30,22 Q 27,17 30,10" fill="currentColor" opacity="0.85"/><ellipse cx="30" cy="18" rx="1.8" ry="3" fill="#fff" opacity="0.6"/></svg>`,
+    clock: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="30" y1="30" x2="30" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="30" y1="30" x2="40" y2="30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="30" r="2" fill="currentColor"/></svg>`,
+    coin: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="30" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/><text x="30" y="37" text-anchor="middle" font-size="18" fill="currentColor" font-family="serif">₽</text></svg>`,
+    calendar: `<svg viewBox="0 0 60 60"><rect x="15" y="18" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.8" rx="1"/><line x1="15" y1="26" x2="45" y2="26" stroke="currentColor" stroke-width="1.8"/><line x1="22" y1="14" x2="22" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="14" x2="38" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="33" x2="40" y2="33" stroke="currentColor" stroke-width="1" opacity="0.6"/><line x1="20" y1="39" x2="34" y2="39" stroke="currentColor" stroke-width="1" opacity="0.6"/></svg>`,
+    door: `<svg viewBox="0 0 60 60"><rect x="18" y="12" width="24" height="38" fill="none" stroke="currentColor" stroke-width="1.8" rx="1"/><circle cx="36" cy="32" r="1.6" fill="currentColor"/><path d="M 42,28 L 50,32 L 42,36 Z" fill="currentColor" opacity="0.6"/><line x1="50" y1="20" x2="50" y2="44" stroke="currentColor" stroke-width="0.8" opacity="0.4" stroke-dasharray="2,2"/></svg>`,
+    star: `<svg viewBox="0 0 60 60"><polygon points="30,12 35,26 50,26 38,36 43,50 30,41 17,50 22,36 10,26 25,26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+  };
+
+  const PRESETS = [
+    {
+      thing: 'обиды',
+      icon: 'candle',
+      comment: 'как в песне — оставив уже',
+      title: 'Диплом об окончании эпохи обид',
+      body: 'Обиды оставив уже. Ключи от прошлого сданы, ковёр выбит, консьерж предупреждён. Действителен бессрочно. Возврату не подлежит.'
+    },
+    {
+      thing: 'прокрастинацию',
+      icon: 'clock',
+      comment: 'завтра начнём. честно.',
+      title: 'Сертификат об отставке прокрастинации',
+      body: 'Завтра обязательно начнётся новая жизнь. Ну или послезавтра. Главное — уже не сегодня. Ты сделал главный шаг: признал.'
+    },
+    {
+      thing: 'кредит',
+      icon: 'coin',
+      comment: 'эпоха рассрочек окончена',
+      title: 'Справка об окончании эпохи кредитов',
+      body: 'Эпоха рассрочек официально окончена. Консьерж предупреждён, коллекторы переведены в режим ожидания. Конец и пох.'
+    },
+    {
+      thing: 'дедлайн',
+      icon: 'calendar',
+      comment: 'переносится на следующий год',
+      title: 'Уведомление о переносе дедлайна',
+      body: 'Дедлайн официально переносится на следующий год. Все документы подписаны, печать поставлена. Можно выдохнуть. Ты не подвёл.'
+    },
+    {
+      thing: 'токсичных людей',
+      icon: 'door',
+      comment: 'скатертью дорога',
+      title: 'Пропуск на выход из эпохи токсичности',
+      body: 'Дверь открыта, свет горит, чайник кипит. У нас и без них тепло. Скатертью дорога — и спасибо, что заглянули.'
+    },
+    {
+      thing: 'самобичевание',
+      icon: 'star',
+      comment: 'ты не непутёвый. ты в процессе.',
+      title: 'Свидетельство о закрытии самобичевания',
+      body: 'Ты не непутёвый. Ты просто в процессе. Себя самому непутёвому — конец и пох. С любовью, RADIO TEPLO.'
+    }
+  ];
+
+  const CUSTOM_TEMPLATES = [
+    (t) => `Эпоха «${t}» официально закрыта. Ключи сданы, ковёр выбит, консьерж предупреждён. Возврату не подлежит.`,
+    (t) => `«${t}» — всё. Как говорит наш басист: конец и пох. А он плохого не скажет.`,
+    (t) => `Диплом об окончании эпохи «${t}» выдан. Действителен бессрочно. Возврату не подлежит.`,
+    (t) => `«${t}» отправлено в архив. Доступ — только по большим праздникам.`,
+    (t) => `Поздравляем с выходом из эпохи «${t}». Следующая — уже в пути.`
+  ];
+
+  const CUSTOM_ICONS = ['candle', 'clock', 'calendar', 'star', 'door'];
+  const CUSTOM_TITLES = [
+    'Диплом об окончании эпохи',
+    'Сертификат об отставке',
+    'Свидетельство о закрытии',
+    'Справка об окончании',
+    'Пропуск на выход из эпохи'
+  ];
+
+  /* ============ RENDER PRESET CARDS ============ */
+  const presetGrid = document.getElementById('presetGrid');
+  PRESETS.forEach((preset, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preset-card';
+    btn.innerHTML = `
+      <div class="preset-icon">${ICONS[preset.icon]}</div>
+      <div class="preset-thing">${preset.thing.charAt(0).toUpperCase() + preset.thing.slice(1)}</div>
+      <div class="preset-comment">${preset.comment}</div>
+    `;
+    btn.addEventListener('click', () => {
+      playGlassBreak();
+      saveToCloud(preset.thing);
+      showPostcard({
+        icon: preset.icon,
+        title: preset.title,
+        body: preset.body
+      });
+    });
+    presetGrid.appendChild(btn);
+  });
+
+  /* ============ CUSTOM FORM ============ */
+  const customForm = document.getElementById('customForm');
+  const epochInput = document.getElementById('epochInput');
+
+  customForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = epochInput.value.trim();
+    if (!value) return;
+    playGlassBreak();
+    saveToCloud(value);
+
+    const randomIcon = CUSTOM_ICONS[Math.floor(Math.random() * CUSTOM_ICONS.length)];
+    const randomTemplate = CUSTOM_TEMPLATES[Math.floor(Math.random() * CUSTOM_TEMPLATES.length)];
+    const randomTitle = CUSTOM_TITLES[Math.floor(Math.random() * CUSTOM_TITLES.length)] + ' «' + value + '»';
+
+    showPostcard({
+      icon: randomIcon,
+      title: randomTitle,
+      body: randomTemplate(value)
+    });
+
+    epochInput.value = '';
+  });
+
+  /* ============ CLOUD (localStorage) ============ */
+  const cloudEl = document.getElementById('epochCloud');
+  function saveToCloud(text) {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
+    saved.push(text);
+    if (saved.length > 20) saved = saved.slice(-20);
+    localStorage.setItem('radioTeploEpochs', JSON.stringify(saved));
+    renderCloud();
+  }
+
+  function renderCloud() {
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
     cloudEl.innerHTML = '';
@@ -718,26 +1173,47 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
       cloudEl.appendChild(item);
     });
   }
+  renderCloud();
 
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const value = input.value.trim();
-    if (!value) return;
-    let saved = [];
-    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
-    saved.push(value);
-    if (saved.length > 20) saved = saved.slice(-20);
-    localStorage.setItem('radioTeploEpochs', JSON.stringify(saved));
-    savedEl.textContent = '«' + value + '» — оставлено';
-    savedEl.classList.add('show');
-    input.value = '';
-    renderSaved();
-    setTimeout(() => savedEl.classList.remove('show'), 4000);
+  /* ============ POSTCARD ============ */
+  const modal = document.getElementById('postcardModal');
+  const postcardIcon = document.getElementById('postcardIcon');
+  const postcardTitle = document.getElementById('postcardTitle');
+  const postcardBody = document.getElementById('postcardBody');
+  const postcardClose = document.getElementById('postcardClose');
+  const postcardShare = document.getElementById('postcardShare');
+
+  function showPostcard(data) {
+    postcardIcon.innerHTML = ICONS[data.icon] || ICONS.star;
+    postcardTitle.textContent = data.title;
+    postcardBody.textContent = data.body;
+    modal.classList.add('show');
+    setTimeout(() => playSoftChime(), 250);
+  }
+
+  function closeModal() {
+    modal.classList.remove('show');
+  }
+
+  postcardClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
   });
 
-  renderSaved();
+  postcardShare.addEventListener('click', () => {
+    const text = postcardTitle.textContent + '\n\n' + postcardBody.textContent + '\n\n— RADIO TEPLO, «Конец эпох»';
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        postcardShare.textContent = 'Скопировано ✓';
+        setTimeout(() => { postcardShare.textContent = 'Скопировать'; }, 2000);
+      });
+    }
+  });
 
-  /* ==== REMIND ==== */
+  /* ============ REMIND ============ */
   document.getElementById('remindBtn').addEventListener('click', () => {
     const now = new Date();
     const year = (now.getMonth() === 11 && now.getDate() > 18) ? now.getFullYear() + 1 : now.getFullYear();
