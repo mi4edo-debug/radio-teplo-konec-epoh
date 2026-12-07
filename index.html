@@ -27,35 +27,37 @@ body {
   min-height: 100vh;
 }
 
+/* ==== COZY ROOM BACKGROUND ==== */
 .bg-room {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(ellipse 70% 55% at 18% 22%, rgba(190,92,24,0.16) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(140,60,14,0.12) 0%, transparent 55%),
-    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(60,30,12,0.3) 0%, transparent 70%),
-    radial-gradient(ellipse at center, #1a0f08 0%, #0e0704 65%, #050302 100%);
+    radial-gradient(ellipse 70% 55% at 18% 22%, rgba(190,92,24,0.12) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 50% at 82% 78%, rgba(140,60,14,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 90% 70% at 50% 50%, rgba(40,20,10,0.4) 0%, transparent 70%),
+    radial-gradient(ellipse at center, #120a06 0%, #080403 65%, #030201 100%);
 }
 .bg-bokeh { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
 .bokeh-dot {
   position: absolute; border-radius: 50%;
   background: radial-gradient(circle, #ffc860 0%, #ff8a00 45%, transparent 100%);
-  filter: blur(5px); opacity: 0.5;
+  filter: blur(6px); opacity: 0.4;
   animation: bokehFloat ease-in-out infinite alternate;
 }
 @keyframes bokehFloat {
-  0% { transform: translate(0,0) scale(1); opacity: 0.25; }
-  50% { opacity: 0.6; }
-  100% { transform: translate(25px,-35px) scale(1.15); opacity: 0.35; }
+  0% { transform: translate(0,0) scale(1); opacity: 0.2; }
+  50% { opacity: 0.5; }
+  100% { transform: translate(20px,-30px) scale(1.1); opacity: 0.3; }
 }
 .vignette {
   position: fixed; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.55) 85%, rgba(0,0,0,0.8) 100%);
+  background: radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.6) 90%, rgba(0,0,0,0.85) 100%);
 }
 body::before {
-  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.045;
+  content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 2; opacity: 0.04;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* ==== AUDIO ==== */
 .audio-toggle {
   position: fixed; bottom: 24px; right: 24px; z-index: 100;
   width: 48px; height: 48px; border-radius: 50%;
@@ -71,6 +73,7 @@ body::before {
 .audio-toggle.playing .icon-off { display: none; }
 .audio-toggle.playing .icon-on { display: block; }
 
+/* ==== HERO ==== */
 .hero {
   min-height: 100vh; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -105,6 +108,7 @@ body::before {
 section { position: relative; z-index: 3; padding: 100px 24px; }
 .container { max-width: 720px; margin: 0 auto; }
 
+/* ==== TREE SECTION ==== */
 .tree-section {
   min-height: 100vh; display: flex; flex-direction: column;
   align-items: center; justify-content: center;
@@ -112,7 +116,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 }
 .tree-inner {
   width: 100%; max-width: 700px; margin: 0 auto;
-  display: flex; flex-direction: column; align-items: center; gap: 10px;
+  display: flex; flex-direction: column; align-items: center; gap: 20px;
 }
 .tree-title {
   font-family: 'Cormorant Garamond', serif;
@@ -123,36 +127,136 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 .tree-sub {
   font-size: 11px; letter-spacing: 0.35em;
   color: var(--text-dim); text-transform: uppercase;
-  text-align: center; margin-bottom: 10px;
+  text-align: center;
 }
-.tree-svg-wrap {
+
+/* ==== 3D TREE ==== */
+.tree-3d-container {
   width: 100%;
-  display: flex; justify-content: center;
-  padding: 10px 0;
+  height: 55vh;
+  min-height: 400px;
+  max-height: 600px;
+  position: relative;
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
 }
-.tree-svg {
-  width: 100%; max-width: 600px; max-height: 80vh; height: auto;
-  display: block; overflow: visible;
-  filter: drop-shadow(0 0 80px rgba(190, 60, 20, 0.15));
+.tree-3d-container:active {
+  cursor: grabbing;
 }
-.bulb-group { cursor: pointer; }
-.bulb-group:hover .bulb-body { filter: brightness(1.18); }
-.bulb-group.revealed .bulb-body { filter: grayscale(0.75) brightness(0.4); }
-.bulb-group.revealed .bulb-glow { opacity: 0 !important; animation: none !important; }
-.bulb-group.revealed .bulb-core { opacity: 0 !important; }
-.bulb-group.revealed { cursor: default; }
+.tree-3d-scene {
+  position: relative;
+  width: 300px;
+  height: 400px;
+  transform-style: preserve-3d;
+  transition: transform 0.1s linear;
+}
+/* Each cone is a tier of the tree */
+.tree-tier {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-style: preserve-3d;
+}
+.tree-tier-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+.cone-face {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  transform-origin: bottom left;
+  background: linear-gradient(to bottom, rgba(30,60,25,0.95), rgba(10,25,8,0.95));
+  clip-path: polygon(0% 100%, 100% 0%, 100% 100%);
+  backface-visibility: hidden;
+}
+.cone-face::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.05) 50%, transparent);
+}
+/* Alternating shades for depth */
+.tree-tier:nth-child(odd) .cone-face {
+  background: linear-gradient(to bottom, rgba(35,70,30,0.95), rgba(15,35,12,0.95));
+}
+.tree-tier:nth-child(even) .cone-face {
+  background: linear-gradient(to bottom, rgba(25,55,22,0.95), rgba(8,20,6,0.95));
+}
+/* Tier sizes (top to bottom) */
+.tree-tier:nth-child(1) { width: 80px; height: 100px; bottom: 280px; }
+.tree-tier:nth-child(2) { width: 140px; height: 120px; bottom: 200px; }
+.tree-tier:nth-child(3) { width: 200px; height: 130px; bottom: 110px; }
+.tree-tier:nth-child(4) { width: 260px; height: 140px; bottom: 10px; }
+.tree-tier:nth-child(5) { width: 320px; height: 150px; bottom: -90px; }
 
-.bulb-glow {
-  animation: bulbPulse 3.5s ease-in-out infinite;
-  transform-origin: center;
-  transform-box: fill-box;
-  pointer-events: none;
-}
-@keyframes bulbPulse {
-  0%,100% { opacity: 0.6; }
-  50% { opacity: 1; }
+/* Trunk */
+.tree-trunk {
+  position: absolute;
+  bottom: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 40px;
+  background: #2a1505;
+  border-radius: 2px;
 }
 
+/* Star */
+.tree-star {
+  position: absolute;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  color: #ffd76a;
+  filter: drop-shadow(0 0 15px #ffb030);
+  animation: starTwinkle 3s ease-in-out infinite;
+  z-index: 10;
+}
+@keyframes starTwinkle {
+  0%,100% { opacity: 0.8; filter: drop-shadow(0 0 10px #ffb030); }
+  50% { opacity: 1; filter: drop-shadow(0 0 25px #ffd76a); }
+}
+
+/* Lights on 3D tree */
+.tree-light {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffecb3;
+  box-shadow: 0 0 10px #ffb030, 0 0 20px #ff8800;
+  transform-style: preserve-3d;
+  animation: lightPulse 2s ease-in-out infinite alternate;
+  cursor: pointer;
+  z-index: 20;
+}
+.tree-light:hover {
+  box-shadow: 0 0 20px #ffd76a, 0 0 40px #ffb030;
+}
+@keyframes lightPulse {
+  0% { opacity: 0.7; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1.2); }
+}
+.tree-light.revealed {
+  background: #444;
+  box-shadow: none;
+  animation: none;
+  cursor: default;
+}
+
+/* ==== GARLAND MESSAGE ==== */
 .garland-message {
   position: fixed; top: 50%; left: 50%;
   transform: translate(-50%,-50%) scale(0.92);
@@ -178,10 +282,11 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   font-family: 'Cormorant Garamond', serif; font-style: italic;
   font-size: clamp(20px, 3vw, 32px); color: var(--accent);
   opacity: 0; transform: translateY(16px);
-  transition: all 1.2s ease; margin-top: 20px;
+  transition: all 1.2s ease;
 }
 .garland-final.show { opacity: 1; transform: translateY(0); }
 
+/* ==== FORM SECTION ==== */
 .form-section { text-align: center; }
 .form-title {
   font-family: 'Cormorant Garamond', serif;
@@ -293,6 +398,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   border-radius: 100px;
 }
 
+/* ==== POSTCARD MODAL ==== */
 .postcard-modal {
   position: fixed; inset: 0; z-index: 200;
   background: rgba(0,0,0,0.78);
@@ -397,6 +503,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 }
 .postcard-close-btn:hover { color: #3a2510; }
 
+/* ==== FINAL SECTION ==== */
 .final-section { text-align: center; padding-bottom: 120px; }
 .final-photo {
   width: 100%; max-width: 520px; aspect-ratio: 4/5;
@@ -435,7 +542,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 @media (max-width: 600px) {
   section { padding: 70px 18px; }
   .hero-title { font-size: clamp(48px, 16vw, 96px); }
-  .tree-svg { max-height: 68vh; }
   .preset-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
   .preset-card { padding: 12px 10px; }
   .preset-thing { font-size: 17px; }
@@ -444,6 +550,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   .postcard-title { font-size: 19px; }
   .postcard-body { font-size: 15px; }
   .share-main { flex-direction: column; }
+  .tree-3d-container { height: 45vh; min-height: 300px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -483,113 +590,22 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   <div class="tree-inner">
     <h2 class="tree-title">Гирлянда эпох</h2>
     <p class="tree-sub">нажми на огонёк</p>
-    <div class="tree-svg-wrap">
-      <!-- VIEWBOX CHANGED TO 1000x1200 FOR MORE DETAIL -->
-      <svg class="tree-svg" viewBox="0 0 1000 1200" preserveAspectRatio="xMidYMid meet" id="treeSvg">
-        <defs>
-          <!-- Deep red blurred background like the photo -->
-          <radialGradient id="bgRedBlur" cx="50%" cy="50%" r="70%">
-            <stop offset="0%" stop-color="#4a0d0d" stop-opacity="0.9"/>
-            <stop offset="40%" stop-color="#2a0505" stop-opacity="0.6"/>
-            <stop offset="100%" stop-color="#0a0202" stop-opacity="0"/>
-          </radialGradient>
-          
-          <!-- Needle colors -->
-          <linearGradient id="needleDark" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0d1a08"/>
-            <stop offset="100%" stop-color="#050a02"/>
-          </linearGradient>
-          <linearGradient id="needleMid" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#1a3010"/>
-            <stop offset="100%" stop-color="#0a1505"/>
-          </linearGradient>
-          <linearGradient id="needleBright" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#2d4f1a"/>
-            <stop offset="100%" stop-color="#14260a"/>
-          </linearGradient>
-          <linearGradient id="needleHighlight" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#4a7a2a"/>
-            <stop offset="100%" stop-color="#234010"/>
-          </linearGradient>
-
-          <!-- Bulb gradients (photo-accurate) -->
-          <radialGradient id="bulbWarm" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="25%" stop-color="#fff4c2"/>
-            <stop offset="50%" stop-color="#ffb732"/>
-            <stop offset="100%" stop-color="#b35900"/>
-          </radialGradient>
-          <radialGradient id="bulbWarm2" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="30%" stop-color="#ffe8a0"/>
-            <stop offset="60%" stop-color="#ffaa20"/>
-            <stop offset="100%" stop-color="#994400"/>
-          </radialGradient>
-          
-          <!-- Glows -->
-          <radialGradient id="glowWarm">
-            <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.8"/>
-            <stop offset="25%" stop-color="#ff9900" stop-opacity="0.4"/>
-            <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
-          </radialGradient>
-          <radialGradient id="glowWarmSoft">
-            <stop offset="0%" stop-color="#ffcc66" stop-opacity="0.5"/>
-            <stop offset="40%" stop-color="#ff9900" stop-opacity="0.15"/>
-            <stop offset="100%" stop-color="#ff6600" stop-opacity="0"/>
-          </radialGradient>
-
-          <!-- Filters for depth of field -->
-          <filter id="bgBlur" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="15"/>
-          </filter>
-          <filter id="farBlur" x="-20%" y="-20%" width="140%" height="140%">
-            <feGaussianBlur stdDeviation="6"/>
-          </filter>
-          <filter id="midBlur" x="-10%" y="-10%" width="120%" height="120%">
-            <feGaussianBlur stdDeviation="2.5"/>
-          </filter>
-          <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="4"/>
-          </filter>
-          <filter id="bokehGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="12"/>
-          </filter>
-          <filter id="bigBokehGlow" x="-50%" y="-50%" width="200%" height="200%">
-            <feGaussianBlur stdDeviation="25"/>
-          </filter>
-        </defs>
-
-        <!-- BACKGROUND -->
-        <rect width="1000" height="1200" fill="#050201"/>
-        <ellipse cx="500" cy="600" rx="700" ry="700" fill="url(#bgRedBlur)" filter="url(#bgBlur)"/>
-
-        <!-- BACKGROUND BOKEH (Far) -->
-        <g filter="url(#bigBokehGlow)" opacity="0.6">
-          <circle cx="200" cy="300" r="18" fill="#ffb340"/>
-          <circle cx="800" cy="200" r="25" fill="#ffcc66"/>
-          <circle cx="850" cy="800" r="30" fill="#ffa020"/>
-          <circle cx="150" cy="900" r="22" fill="#ffb340"/>
-          <circle cx="350" cy="150" r="15" fill="#ffdd80"/>
-          <circle cx="650" cy="1000" r="20" fill="#ffc050"/>
-        </g>
+    <div class="tree-3d-container" id="treeContainer">
+      <div class="tree-3d-scene" id="treeScene">
+        <!-- Star -->
+        <svg class="tree-star" viewBox="0 0 60 60">
+          <polygon points="30,5 36,22 55,22 40,33 46,50 30,40 14,50 20,33 5,22 24,22" fill="currentColor"/>
+        </svg>
         
-        <!-- FAR TREE LAYER (Blurred) -->
-        <g filter="url(#farBlur)" opacity="0.8">
-          <path d="M 500,100 Q 600,300 750,450 Q 650,550 500,600 Q 350,550 250,450 Q 400,300 500,100 Z" fill="url(#needleDark)"/>
-          <path d="M 500,300 Q 700,500 850,700 Q 700,800 500,850 Q 300,800 150,700 Q 300,500 500,300 Z" fill="url(#needleDark)"/>
-        </g>
-
-        <!-- MID TREE LAYER (Slight blur) -->
-        <g filter="url(#midBlur)" opacity="0.9">
-          <path d="M 500,200 Q 650,400 800,600 Q 650,700 500,750 Q 350,700 200,600 Q 350,400 500,200 Z" fill="url(#needleMid)"/>
-        </g>
-
-        <!-- MAIN TREE GROUP (Sharp foreground) -->
-        <g id="treeGroup"></g>
+        <!-- Tree tiers -->
+        <div class="tree-tier"><div class="tree-tier-inner" id="tier1"></div></div>
+        <div class="tree-tier"><div class="tree-tier-inner" id="tier2"></div></div>
+        <div class="tree-tier"><div class="tree-tier-inner" id="tier3"></div></div>
+        <div class="tree-tier"><div class="tree-tier-inner" id="tier4"></div></div>
+        <div class="tree-tier"><div class="tree-tier-inner" id="tier5"></div></div>
         
-        <!-- BULBS GROUP -->
-        <g id="bulbs"></g>
-      </svg>
+        <div class="tree-trunk"></div>
+      </div>
     </div>
     <div class="garland-final" id="garlandFinal">Конец и пох. Тихо сказать в душе</div>
   </div>
@@ -614,6 +630,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 <section class="final-section">
   <div class="container">
     <div class="final-photo">
+      <!-- ИСПРАВЛЕННЫЙ ПУТЬ -->
       <img src="img-duo-photo.jpg" alt="RADIO TEPLO" onerror="this.style.display='none'">
     </div>
     <div class="final-caption">Radio Teplo</div>
@@ -668,7 +685,6 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 <script>
 (function() {
   'use strict';
-  const SVG_NS = 'http://www.w3.org/2000/svg';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ============ BOKEH ============ */
@@ -764,165 +780,36 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     });
   }
 
-  /* ============ REALISTIC TREE GENERATION ============ */
-  const treeGroup = document.getElementById('treeGroup');
-  const CX = 500; // Center X for 1000px wide viewBox
-
-  function seededRandom(seed) {
-    let s = seed;
-    return function() {
-      s = (s * 9301 + 49297) % 233280;
-      return s / 233280;
-    };
-  }
-
-  // Generates a sweeping, curved branch structure
-  function drawBranch(startX, startY, angle, length, thickness, color, isSharp) {
-    const g = document.createElementNS(SVG_NS, 'g');
-    const rand = seededRandom(startX * startY + length);
-    
-    // Draw main branch stem
-    const endX = startX + Math.cos(angle) * length;
-    const endY = startY + Math.sin(angle) * length;
-    const ctrlX = startX + Math.cos(angle * 0.8) * length * 0.6;
-    const ctrlY = startY + Math.sin(angle * 0.8) * length * 0.6;
-    
-    const stem = document.createElementNS(SVG_NS, 'path');
-    stem.setAttribute('d', `M ${startX},${startY} Q ${ctrlX},${ctrlY} ${endX},${endY}`);
-    stem.setAttribute('stroke', color);
-    stem.setAttribute('stroke-width', thickness);
-    stem.setAttribute('fill', 'none');
-    stem.setAttribute('stroke-linecap', 'round');
-    g.appendChild(stem);
-
-    // Generate needles along the branch
-    // We create paths to batch them for performance
-    let needlePath = '';
-    const numNeedles = Math.floor(length * 1.5);
-    
-    for (let i = 0; i < numNeedles; i++) {
-      const t = i / numNeedles;
-      // Point along the curve (approximated)
-      const px = (1-t)*(1-t)*startX + 2*(1-t)*t*ctrlX + t*t*endX;
-      const py = (1-t)*(1-t)*startY + 2*(1-t)*t*ctrlY + t*t*endY;
-      
-      // Needles grow outwards, decreasing in length towards the tip
-      const needleLen = (6 + rand() * 12) * (1 - t * 0.7);
-      const baseAngle = angle + (rand() - 0.5) * 1.5;
-      
-      // Randomize direction slightly
-      const a1 = baseAngle + Math.PI * 0.4 + (rand() - 0.5);
-      const a2 = baseAngle - Math.PI * 0.4 + (rand() - 0.5);
-      
-      const nx1 = px + Math.cos(a1) * needleLen;
-      const ny1 = py + Math.sin(a1) * needleLen;
-      const nx2 = px + Math.cos(a2) * needleLen;
-      const ny2 = py + Math.sin(a2) * needleLen;
-      
-      // Curved needles
-      const cx1 = px + Math.cos(a1 - 0.2) * needleLen * 0.5;
-      const cy1 = py + Math.sin(a1 - 0.2) * needleLen * 0.5;
-      const cx2 = px + Math.cos(a2 + 0.2) * needleLen * 0.5;
-      const cy2 = py + Math.sin(a2 + 0.2) * needleLen * 0.5;
-
-      needlePath += `M ${px},${py} Q ${cx1},${cy1} ${nx1},${ny1} M ${px},${py} Q ${cx2},${cy2} ${nx2},${ny2} `;
+  /* ============ 3D TREE ============ */
+  // Generate cone faces for each tier
+  function buildTier(tierEl, faces) {
+    for (let i = 0; i < faces; i++) {
+      const angle = (360 / faces) * i;
+      const face = document.createElement('div');
+      face.className = 'cone-face';
+      face.style.transform = `rotateY(${angle}deg)`;
+      tierEl.appendChild(face);
     }
-
-    const needles = document.createElementNS(SVG_NS, 'path');
-    needles.setAttribute('d', needlePath);
-    needles.setAttribute('stroke', color);
-    needles.setAttribute('stroke-width', isSharp ? '1.2' : '1');
-    needles.setAttribute('fill', 'none');
-    needles.setAttribute('stroke-linecap', 'round');
-    needles.setAttribute('opacity', '0.85');
-    g.appendChild(needles);
-
-    treeGroup.appendChild(g);
   }
 
-  function createTree() {
-    const rand = seededRandom(1337);
+  buildTier(document.getElementById('tier1'), 8);
+  buildTier(document.getElementById('tier2'), 10);
+  buildTier(document.getElementById('tier3'), 12);
+  buildTier(document.getElementById('tier4'), 14);
+  buildTier(document.getElementById('tier5'), 16);
 
-    // Background branches (blurred)
-    const bgGroup = document.createElementNS(SVG_NS, 'g');
-    bgGroup.setAttribute('filter', 'url(#farBlur)');
-    bgGroup.setAttribute('opacity', '0.6');
-    treeGroup.appendChild(bgGroup);
-    
-    // Draw background branches
-    for(let i=0; i<15; i++) {
-        // Custom logic for bg branches
-        // (Skipping for brevity, handled by main branch loop but with different params)
-    }
-
-    // Foreground Branches (Sharp and highly detailed)
-    // Structure: Vertical main stem, layers of branches sweeping down and out
-    
-    const tiers = [
-      { y: 200, spread: 120, count: 5, len: 150, thick: 4 },
-      { y: 350, spread: 220, count: 6, len: 200, thick: 5 },
-      { y: 520, spread: 320, count: 7, len: 250, thick: 6 },
-      { y: 700, spread: 420, count: 8, len: 300, thick: 7 },
-      { y: 880, spread: 500, count: 9, len: 350, thick: 8 }
-    ];
-
-    // Trunk
-    const trunk = document.createElementNS(SVG_NS, 'path');
-    trunk.setAttribute('d', `M 490,100 L 495,900 L 505,900 L 510,100 Z`);
-    trunk.setAttribute('fill', '#0d1a08');
-    treeGroup.appendChild(trunk);
-
-    tiers.forEach(tier => {
-      // Draw central branches
-      for (let i = 0; i < tier.count; i++) {
-        // Angle sweeps from slightly up to pointing down
-        const angle = Math.PI * 0.5 + (i / (tier.count - 1) - 0.5) * 1.8;
-        
-        // Right side branches
-        drawBranch(
-          CX + 10, tier.y, 
-          angle, 
-          tier.len * (0.8 + rand() * 0.4), 
-          tier.thick, 
-          'url(#needleMid)', 
-          true
-        );
-        // Left side branches
-        drawBranch(
-          CX - 10, tier.y, 
-          Math.PI - angle, 
-          tier.len * (0.8 + rand() * 0.4), 
-          tier.thick, 
-          'url(#needleMid)', 
-          true
-        );
-        
-        // Highlight branches (slightly forward/lighter color)
-        if (i % 2 === 0) {
-            drawBranch(
-                CX + 15, tier.y + 10, 
-                angle + 0.2, 
-                tier.len * 0.7, 
-                tier.thick * 0.7, 
-                'url(#needleHighlight)', 
-                true
-            );
-            drawBranch(
-                CX - 15, tier.y + 10, 
-                Math.PI - angle - 0.2, 
-                tier.len * 0.7, 
-                tier.thick * 0.7, 
-                'url(#needleHighlight)', 
-                true
-            );
-        }
-      }
-    });
-  }
-
-  createTree();
-
-  /* ============ BULBS (Fairy Lights) ============ */
+  // Add lights to the tree
+  const scene = document.getElementById('treeScene');
+  const lightsData = [
+    { x: 40, y: 65, msg: 0 },
+    { x: -50, y: 120, msg: 1 },
+    { x: 60, y: 160, msg: 2 },
+    { x: -70, y: 210, msg: 3 },
+    { x: 80, y: 260, msg: 4 },
+    { x: -60, y: 310, msg: 5 },
+    { x: 40, y: 350, msg: 6 }
+  ];
+  
   const MESSAGES = [
     'Снег оставит след в прихожей',
     'Мандариновая кожа',
@@ -933,114 +820,107 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     'Конец и пох'
   ];
 
-  const bulbsGroup = document.getElementById('bulbs');
   const msgEl = document.getElementById('garlandMessage');
   const finalEl = document.getElementById('garlandFinal');
   let revealedCount = 0;
   let msgTimer = null;
 
-  // Position bulbs along the branches, mimicking the photo
-  const BULB_POSITIONS = [
-    { x: 600, y: 250, msg: 0, color: 'Warm' },
-    { x: 350, y: 400, msg: 1, color: 'Warm2' },
-    { x: 700, y: 520, msg: 2, color: 'Warm' },
-    { x: 250, y: 650, msg: 3, color: 'Warm2' },
-    { x: 800, y: 720, msg: 4, color: 'Warm' },
-    { x: 400, y: 850, msg: 5, color: 'Warm2' },
-    { x: 650, y: 900, msg: 6, color: 'Warm' },
-  ];
-
-  function createBulb(bulb) {
-    const { x, y, color, msg } = bulb;
+  lightsData.forEach((data, index) => {
+    const light = document.createElement('div');
+    light.className = 'tree-light';
+    // Position based on percentage of tree height/width
+    light.style.left = `calc(50% + ${data.x}px)`;
+    light.style.bottom = `${data.y}px`;
+    light.style.animationDelay = (index * 0.3) + 's';
+    light.dataset.msg = data.msg;
     
-    const g = document.createElementNS(SVG_NS, 'g');
-    g.classList.add('bulb-group');
-    g.dataset.msg = msg;
-
-    // Hit area (invisible)
-    const hit = document.createElementNS(SVG_NS, 'circle');
-    hit.setAttribute('cx', x);
-    hit.setAttribute('cy', y);
-    hit.setAttribute('r', 35);
-    hit.setAttribute('fill', 'transparent');
-
-    // Massive soft glow
-    const glow = document.createElementNS(SVG_NS, 'circle');
-    glow.setAttribute('cx', x);
-    glow.setAttribute('cy', y);
-    glow.setAttribute('r', 45);
-    glow.setAttribute('fill', 'url(#glowWarm)');
-    glow.classList.add('bulb-glow');
-    glow.style.animationDelay = (msg * 0.4) + 's';
-
-    // Second softer glow for depth
-    const glow2 = document.createElementNS(SVG_NS, 'circle');
-    glow2.setAttribute('cx', x);
-    glow2.setAttribute('cy', y);
-    glow2.setAttribute('r', 25);
-    glow2.setAttribute('fill', 'url(#glowWarmSoft)');
-
-    // The bulb itself (bright core)
-    const core = document.createElementNS(SVG_NS, 'circle');
-    core.setAttribute('cx', x);
-    core.setAttribute('cy', y);
-    core.setAttribute('r', 4.5);
-    core.setAttribute('fill', '#ffffff');
-    core.classList.add('bulb-core');
-    
-    // The colored bulb casing (translucent)
-    const body = document.createElementNS(SVG_NS, 'circle');
-    body.setAttribute('cx', x);
-    body.setAttribute('cy', y);
-    body.setAttribute('r', 7);
-    body.setAttribute('fill', `url(#bulb${color})`);
-    body.setAttribute('opacity', '0.9');
-    body.classList.add('bulb-body');
-
-    // Tiny highlight
-    const hl = document.createElementNS(SVG_NS, 'circle');
-    hl.setAttribute('cx', x - 1.5);
-    hl.setAttribute('cy', y - 1.5);
-    hl.setAttribute('r', 1);
-    hl.setAttribute('fill', '#ffffff');
-    hl.setAttribute('opacity', '0.8');
-
-    g.appendChild(hit);
-    g.appendChild(glow);
-    g.appendChild(glow2);
-    g.appendChild(body);
-    g.appendChild(core);
-    g.appendChild(hl);
-
-    g.addEventListener('click', () => onBulbClick(g, msg, x, y));
-    return g;
-  }
-
-  BULB_POSITIONS.forEach(b => bulbsGroup.appendChild(createBulb(b)));
-
-  function onBulbClick(g, msg, x, y) {
-    playGlassBreak();
-    if (!reduceMotion) {
-      const svgRect = document.getElementById('treeSvg').getBoundingClientRect();
-      const scaleX = svgRect.width / 1000;
-      const scaleY = svgRect.height / 1200;
-      const screenX = svgRect.left + x * scaleX;
-      const screenY = svgRect.top + y * scaleY;
-      spawnParticles(screenX, screenY);
-    }
-    if (!g.classList.contains('revealed')) {
-      g.classList.add('revealed');
-      revealedCount++;
-      if (revealedCount === MESSAGES.length) {
-        setTimeout(() => finalEl.classList.add('show'), 700);
+    light.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playGlassBreak();
+      
+      // Particle burst
+      const rect = light.getBoundingClientRect();
+      if (!reduceMotion) {
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
       }
-    }
-    msgEl.textContent = MESSAGES[msg];
-    msgEl.classList.add('show');
-    clearTimeout(msgTimer);
-    msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
-  }
 
+      if (!light.classList.contains('revealed')) {
+        light.classList.add('revealed');
+        revealedCount++;
+        if (revealedCount === MESSAGES.length) {
+          setTimeout(() => finalEl.classList.add('show'), 700);
+        }
+      }
+
+      msgEl.textContent = MESSAGES[data.msg];
+      msgEl.classList.add('show');
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
+    });
+    
+    scene.appendChild(light);
+  });
+
+  /* ============ 3D ROTATION (DRAG) ============ */
+  const container = document.getElementById('treeContainer');
+  let isDragging = false;
+  let startX = 0;
+  let currentRotation = 0;
+  let targetRotation = 0;
+  let animationFrameId = null;
+  let autoRotate = true;
+  let autoRotateSpeed = 0.2;
+
+  container.addEventListener('mousedown', (e) => {
+    isDragging = true;
+    startX = e.clientX;
+    autoRotate = false;
+    container.style.cursor = 'grabbing';
+  });
+  container.addEventListener('touchstart', (e) => {
+    isDragging = true;
+    startX = e.touches[0].clientX;
+    autoRotate = false;
+  }, { passive: true });
+
+  window.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - startX;
+    targetRotation += dx * 0.5;
+    startX = e.clientX;
+  });
+  window.addEventListener('touchmove', (e) => {
+    if (!isDragging) return;
+    const dx = e.touches[0].clientX - startX;
+    targetRotation += dx * 0.5;
+    startX = e.touches[0].clientX;
+  }, { passive: true });
+
+  window.addEventListener('mouseup', () => {
+    isDragging = false;
+    container.style.cursor = 'grab';
+    setTimeout(() => { autoRotate = true; }, 3000);
+  });
+  window.addEventListener('touchend', () => {
+    isDragging = false;
+    setTimeout(() => { autoRotate = true; }, 3000);
+  });
+
+  function animateTree() {
+    if (autoRotate && !reduceMotion) {
+      targetRotation += autoRotateSpeed;
+    }
+    currentRotation += (targetRotation - currentRotation) * 0.08;
+    scene.style.transform = `rotateY(${currentRotation}deg)`;
+    animationFrameId = requestAnimationFrame(animateTree);
+  }
+  
+  // Wait for initial render before starting animation
+  setTimeout(() => {
+    if (!reduceMotion) animateTree();
+  }, 500);
+
+  /* ============ PARTICLES ============ */
   function spawnParticles(x, y) {
     const count = 18;
     for (let i = 0; i < count; i++) {
