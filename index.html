@@ -140,14 +140,12 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  /* Свечение вокруг ёлки */
   filter: drop-shadow(0 0 80px rgba(200, 80, 20, 0.15));
 }
 .tree-photo {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  /* Немного затемняем края фото, чтобы оно вписалось в фон */
   mask-image: radial-gradient(ellipse at center, black 60%, transparent 90%);
   -webkit-mask-image: radial-gradient(ellipse at center, black 60%, transparent 90%);
   pointer-events: none;
@@ -526,10 +524,8 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
     <p class="tree-sub">нажми на огонёк</p>
     
     <div class="tree-photo-container" id="treeContainer">
-      <!-- ФОТО ЁЛКИ. Убедись, что файл tree.png лежит в корне репозитория -->
+      <!-- ФОТО ЁЛКИ. Файл должен называться tree.png -->
       <img class="tree-photo" src="tree.png" alt="Ёлка" onerror="this.style.display='none'">
-      
-      <!-- Контейнер для лампочек, которые будут созданы скриптом -->
       <div id="lightsContainer"></div>
     </div>
     
@@ -556,7 +552,7 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
 <section class="final-section">
   <div class="container">
     <div class="final-photo">
-      <!-- ИСПРАВЛЕННЫЙ ПУТЬ -->
+      <!-- ФОТО ДУЭТА. Файл должен называться img-duo-photo.JPG -->
       <img src="img-duo-photo.JPG" alt="RADIO TEPLO" onerror="this.style.display='none'">
     </div>
     <div class="final-caption">Radio Teplo</div>
@@ -596,3 +592,620 @@ section { position: relative; z-index: 3; padding: 100px 24px; }
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.16 17.06c-5.03 0-8.18-3.53-8.31-9.4h2.65c.09 4.31 2.04 6.14 3.55 6.5V7.66h2.48v3.71c1.49-.16 3.06-1.88 3.59-3.71h2.47c-.41 2.26-2.12 3.98-3.33 4.68 1.21.56 3.16 2.06 3.9 4.72h-2.72c-.58-1.79-2.01-3.18-3.91-3.37v3.37h-.37z"/></svg>
           VK
         </a>
+        <button class="share-social-btn" id="copyTextBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Копировать
+        </button>
+      </div>
+    </div>
+    <div class="postcard-close-wrap">
+      <button class="postcard-close-btn" id="postcardClose">закрыть</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  'use strict';
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ============ BOKEH ============ */
+  const bokeh = document.getElementById('bokeh');
+  const bokehCount = window.innerWidth < 600 ? 18 : 32;
+  for (let i = 0; i < bokehCount; i++) {
+    const d = document.createElement('div');
+    d.className = 'bokeh-dot';
+    const size = 2 + Math.random() * 14;
+    d.style.width = size + 'px';
+    d.style.height = size + 'px';
+    d.style.left = (Math.random() * 100) + '%';
+    d.style.top = (Math.random() * 100) + '%';
+    d.style.animationDelay = (-Math.random() * 12) + 's';
+    d.style.animationDuration = (10 + Math.random() * 12) + 's';
+    bokeh.appendChild(d);
+  }
+
+  /* ============ AUDIO ============ */
+  const audio = document.getElementById('bgAudio');
+  const audioToggle = document.getElementById('audioToggle');
+  audioToggle.addEventListener('click', () => {
+    if (audio.paused) {
+      audio.play().then(() => {
+        audioToggle.classList.add('playing');
+        audioToggle.setAttribute('aria-label', 'Выключить звук');
+      }).catch(err => console.warn('Audio:', err));
+    } else {
+      audio.pause();
+      audioToggle.classList.remove('playing');
+      audioToggle.setAttribute('aria-label', 'Включить звук');
+    }
+  });
+
+  /* ============ GLASS BREAK & CHIME ============ */
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    return audioCtx;
+  }
+  function playGlassBreak() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const bufferSize = Math.floor(ctx.sampleRate * 0.35);
+    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < bufferSize; i++) {
+      data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 2.5);
+    }
+    const noise = ctx.createBufferSource();
+    noise.buffer = buffer;
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'highpass';
+    filter.frequency.value = 2400;
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(0.15, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+    noise.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+    noise.start(now);
+    [4200, 6800].forEach((f, idx) => {
+      const osc = ctx.createOscillator();
+      osc.type = idx === 0 ? 'sine' : 'triangle';
+      osc.frequency.setValueAtTime(f, now + idx * 0.02);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(idx === 0 ? 0.06 : 0.04, now + idx * 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.02 + 0.18);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + idx * 0.02);
+      osc.stop(now + idx * 0.02 + 0.2);
+    });
+  }
+  function playSoftChime() {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    [523.25, 659.25, 783.99].forEach((freq, i) => {
+      const osc = ctx.createOscillator();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0, now + i * 0.06);
+      g.gain.linearRampToValueAtTime(0.05, now + i * 0.06 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.06 + 0.5);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + i * 0.06);
+      osc.stop(now + i * 0.06 + 0.6);
+    });
+  }
+
+  /* ============ LIGHTS ON PHOTO ============ */
+  const MESSAGES = [
+    'Снег оставит след в прихожей',
+    'Мандариновая кожа',
+    'Конец эпох, года начало нового',
+    'Обиды оставив уже',
+    'Себя самому непутёвому',
+    'Тихо сказать в душе',
+    'Конец и пох'
+  ];
+
+  // Координаты лампочек относительно контейнера (в процентах)
+  // Подобраны так, чтобы попадать на ветки (примерно)
+  const LIGHT_POSITIONS = [
+    { top: '15%', left: '50%' }, // Верхушка
+    { top: '28%', left: '35%' }, // Верхний левый
+    { top: '30%', left: '65%' }, // Верхний правый
+    { top: '45%', left: '25%' }, // Средний левый
+    { top: '50%', left: '75%' }, // Средний правый
+    { top: '65%', left: '38%' }, // Нижний левый
+    { top: '75%', left: '60%' }, // Нижний правый
+  ];
+
+  const lightsContainer = document.getElementById('lightsContainer');
+  const msgEl = document.getElementById('garlandMessage');
+  const finalEl = document.getElementById('garlandFinal');
+  let revealedCount = 0;
+  let msgTimer = null;
+
+  LIGHT_POSITIONS.forEach((pos, index) => {
+    const light = document.createElement('div');
+    light.className = 'tree-light';
+    light.style.top = pos.top;
+    light.style.left = pos.left;
+    light.style.animationDelay = (index * 0.3) + 's';
+    
+    light.addEventListener('click', (e) => {
+      e.stopPropagation();
+      playGlassBreak();
+      
+      const rect = light.getBoundingClientRect();
+      if (!reduceMotion) {
+        spawnParticles(rect.left + rect.width / 2, rect.top + rect.height / 2);
+      }
+
+      if (!light.classList.contains('revealed')) {
+        light.classList.add('revealed');
+        revealedCount++;
+        if (revealedCount === MESSAGES.length) {
+          setTimeout(() => finalEl.classList.add('show'), 700);
+        }
+      }
+
+      msgEl.textContent = MESSAGES[index];
+      msgEl.classList.add('show');
+      clearTimeout(msgTimer);
+      msgTimer = setTimeout(() => msgEl.classList.remove('show'), 2800);
+    });
+    
+    lightsContainer.appendChild(light);
+  });
+
+  /* ============ PARTICLES ============ */
+  function spawnParticles(x, y) {
+    const count = 18;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement('div');
+      p.className = 'particle';
+      p.style.left = x + 'px';
+      p.style.top = y + 'px';
+      document.body.appendChild(p);
+      const angle = (Math.PI * 2 * i) / count + Math.random() * 0.6;
+      const dist = 40 + Math.random() * 80;
+      const dx = Math.cos(angle) * dist;
+      const dy = Math.sin(angle) * dist;
+      p.animate([
+        { transform: 'translate(0,0) scale(1)', opacity: 1 },
+        { transform: `translate(${dx}px, ${dy}px) scale(0)`, opacity: 0 }
+      ], {
+        duration: 900 + Math.random() * 500,
+        easing: 'cubic-bezier(0.2, 0.7, 0.3, 1)',
+        fill: 'forwards'
+      }).onfinish = () => p.remove();
+    }
+  }
+
+  /* ============ ICONS ============ */
+  const ICONS = {
+    candle: `<svg viewBox="0 0 60 60"><rect x="24" y="24" width="12" height="28" fill="currentColor" opacity="0.7" rx="1"/><ellipse cx="30" cy="23" rx="6" ry="2.5" fill="currentColor" opacity="0.9"/><path d="M 30,10 Q 33,17 30,22 Q 27,17 30,10" fill="currentColor" opacity="0.85"/><ellipse cx="30" cy="18" rx="1.8" ry="3" fill="#fff" opacity="0.6"/></svg>`,
+    clock: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor" stroke-width="1.8"/><line x1="30" y1="30" x2="30" y2="17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="30" y1="30" x2="40" y2="30" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="30" cy="30" r="2" fill="currentColor"/></svg>`,
+    coin: `<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="19" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="30" cy="30" r="14" fill="none" stroke="currentColor" stroke-width="0.8" opacity="0.5"/><text x="30" y="37" text-anchor="middle" font-size="18" fill="currentColor" font-family="serif">₽</text></svg>`,
+    calendar: `<svg viewBox="0 0 60 60"><rect x="15" y="18" width="30" height="28" fill="none" stroke="currentColor" stroke-width="1.8" rx="1"/><line x1="15" y1="26" x2="45" y2="26" stroke="currentColor" stroke-width="1.8"/><line x1="22" y1="14" x2="22" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="38" y1="14" x2="38" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><line x1="20" y1="33" x2="40" y2="33" stroke="currentColor" stroke-width="1" opacity="0.6"/><line x1="20" y1="39" x2="34" y2="39" stroke="currentColor" stroke-width="1" opacity="0.6"/></svg>`,
+    door: `<svg viewBox="0 0 60 60"><rect x="18" y="12" width="24" height="38" fill="none" stroke="currentColor" stroke-width="1.8" rx="1"/><circle cx="36" cy="32" r="1.6" fill="currentColor"/><path d="M 42,28 L 50,32 L 42,36 Z" fill="currentColor" opacity="0.6"/><line x1="50" y1="20" x2="50" y2="44" stroke="currentColor" stroke-width="0.8" opacity="0.4" stroke-dasharray="2,2"/></svg>`,
+    star: `<svg viewBox="0 0 60 60"><polygon points="30,12 35,26 50,26 38,36 43,50 30,41 17,50 22,36 10,26 25,26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>`
+  };
+
+  /* ============ PRESETS ============ */
+  const PRESETS = [
+    {
+      thing: 'обиды',
+      icon: 'candle',
+      comment: 'как в песне — оставив уже',
+      variants: [
+        { title: 'Диплом об окончании эпохи обид', body: 'Обиды оставив уже. Ключи от прошлого сданы, ковёр выбит, консьерж предупреждён. Действителен бессрочно. Возврату не подлежит.' },
+        { title: 'Справка об утилизации старых обид', body: 'Сдал обиды в утиль. Приняли без чека. Обратно не принимают — это по-нашему. Психолог в отпуске, но ты и сам справился.' },
+        { title: 'Акт приёма-передачи обид', body: 'Обиды — это старые новогодние игрушки. Красивые, но уже не вешаются. Сдал на антресоль. Достанешь лет через двадцать, посмеёшься.' },
+        { title: 'Сертификат о прощении', body: 'Эпоха закрыта. Приём — по предъявлению улыбки. Ты простил. Не потому что надо, а потому что легче.' },
+        { title: 'Удостоверение бывшего обиженного', body: 'Сдано, подписано, забыто. Диплом подписан задним числом. Пускать в прошлое — только по большим праздникам.' }
+      ]
+    },
+    {
+      thing: 'прокрастинацию',
+      icon: 'clock',
+      comment: 'завтра начнём. честно.',
+      variants: [
+        { title: 'Сертификат об отставке прокрастинации', body: 'Завтра обязательно начнётся новая жизнь. Ну или послезавтра. Главное — уже не сегодня. Ты сделал главный шаг: признал.' },
+        { title: 'Свидетельство о закрытии прокрастинации', body: 'Прокрастинация уволена. На её место пришла... небольшая пауза. Это другое. Совсем другое.' },
+        { title: 'Гарантийный талон на новую жизнь', body: 'Сертификат действителен. Завтра с утра начнёшь. Точно-точно. Клянёмся. Ну, может, после кофе.' },
+        { title: 'Уведомление о переносе прокрастинации', body: 'Прокрастинация официально отложена на потом. Соответствующая бумага подписана. Потом. Всё будет потом.' },
+        { title: 'Медаль за признание', body: 'Признал прокрастинацию. Это уже подвиг. Диплом — заслуженный. Следующий шаг — завтра. Или послезавтра.' }
+      ]
+    },
+    {
+      thing: 'кредит',
+      icon: 'coin',
+      comment: 'эпоха рассрочек окончена',
+      variants: [
+        { title: 'Справка об окончании эпохи кредитов', body: 'Эпоха рассрочек официально окончена. Коллекторы переведены в режим ожидания. Консьерж предупреждён. Чайник поставлен.' },
+        { title: 'Свидетельство о закрытии кредита', body: 'Долг прощён. Не банком, но вселенной. У неё свои методы. У неё свои проценты — и они поменьше.' },
+        { title: 'Пропуск в жизнь без рассрочек', body: 'Кредит закрыт. Консьерж предупреждён. Можно выдохнуть. И даже вдохнуть что-нибудь подороже.' },
+        { title: 'Акт сверки с прошлым', body: 'Справка о закрытии кредита. Печать поставлена. Банк в шоке, но доволен. Возврату не подлежит. Спасибо, что были с нами.' },
+        { title: 'Диплом об окончании эпохи долгов', body: 'Кредит перешёл в разряд историй. Рассказывать внукам — можно. С гордостью. С бокалом чего-нибудь.' }
+      ]
+    },
+    {
+      thing: 'дедлайн',
+      icon: 'calendar',
+      comment: 'переносится на следующий год',
+      variants: [
+        { title: 'Уведомление о переносе дедлайна', body: 'Дедлайн официально переносится на следующий год. Все документы подписаны, печать поставлена. Можно выдохнуть. Ты не подвёл.' },
+        { title: 'Справка о переносе сроков', body: 'Дедлайн вышел. Не попрощался. Ну и ладно. У нас с ним давно были сложные отношения.' },
+        { title: 'Приказ о несостоявшемся дедлайне', body: 'Приказ: дедлайн считать несостоявшимся. Подпись. Печать. Можно спать. Завтра — новое «завтра».' },
+        { title: 'Свидетельство о закрытии срочности', body: 'Справка о переносе. Действительна. Следующий — 31 декабря в 23:59. Успеешь. Как всегда.' },
+        { title: 'Пропуск в жизнь без дедлайнов', body: 'Дедлайн ушёл в отпуск. Отпуск — бессрочный. Ты остался. И это главное.' }
+      ]
+    },
+    {
+      thing: 'токсичных людей',
+      icon: 'door',
+      comment: 'скатертью дорога',
+      variants: [
+        { title: 'Пропуск на выход из эпохи токсичности', body: 'Дверь открыта, свет горит, чайник кипит. У нас и без них тепло. Скатертью дорога — и спасибо, что заглянули.' },
+        { title: 'Акт вывода токсичных из жизни', body: 'Скатертью дорога. И спасибо, что заглянули. Приходите... нет, не приходите. Извините.' },
+        { title: 'Справка о проветривании', body: 'Токсичные — эвакуированы. Помещение проветрено. Аромалампа включена. Всё, можно жить.' },
+        { title: 'Свидетельство о закрытии эпохи', body: 'Пропуск на выход. Односторонний. С любовью, RADIO TEPLO. Без обид, но и без возврата.' },
+        { title: 'Диплом об уборке', body: 'Ушёл сам — и хорошо. Ушёл с шумом — тем более. Новогодняя уборка, она такая. Главное — вымыто.' }
+      ]
+    },
+    {
+      thing: 'самобичевание',
+      icon: 'star',
+      comment: 'ты не непутёвый. ты в процессе.',
+      variants: [
+        { title: 'Свидетельство о закрытии самобичевания', body: 'Ты не непутёвый. Ты просто в процессе. Себя самому непутёвому — конец и пох. С любовью, RADIO TEPLO.' },
+        { title: 'Сертификат о бережности к себе', body: 'Самобичевание уволено. На его место принят... бережный внутренний голос. Он говорит тише, но по делу.' },
+        { title: 'Справка об утилизации кнута', body: 'Кнут сдан в утиль. Пряник — выдан. Баланс восстановлен. Ты молодец. Правда. Даже если не веришь.' },
+        { title: 'Пропуск к себе', body: 'Себя самому непутёвому — конец и пох. Сказано в душе. Услышано. Принято. Можно идти дальше.' },
+        { title: 'Диплом об окончании самобичевания', body: 'Свидетельство о закрытии самобичевания. Возврату не подлежит. Ты справился. И продолжаешь справляться.' }
+      ]
+    }
+  ];
+
+  const CUSTOM_TEMPLATES = [
+    (t) => `Эпоха «${t}» официально закрыта. Ключи сданы, ковёр выбит, консьерж предупреждён. Возврату не подлежит.`,
+    (t) => `«${t}» — всё. Как говорит наш басист: конец и пох. А он плохого не скажет.`,
+    (t) => `Диплом об окончании эпохи «${t}» выдан. Действителен бессрочно. Возврату не подлежит.`,
+    (t) => `«${t}» отправлено в архив. Доступ — только по большим праздникам. И только с бокалом.`,
+    (t) => `Поздравляем с выходом из эпохи «${t}». Следующая — уже в пути. Но это уже другая история.`
+  ];
+  const CUSTOM_ICONS = ['candle', 'clock', 'calendar', 'star', 'door'];
+  const CUSTOM_TITLES = [
+    'Диплом об окончании эпохи',
+    'Сертификат об отставке',
+    'Свидетельство о закрытии',
+    'Справка об окончании',
+    'Пропуск на выход из эпохи'
+  ];
+
+  /* ============ RENDER PRESET CARDS ============ */
+  const presetGrid = document.getElementById('presetGrid');
+  PRESETS.forEach((preset, idx) => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'preset-card';
+    btn.innerHTML = `
+      <div class="preset-icon">${ICONS[preset.icon]}</div>
+      <div class="preset-thing">${preset.thing.charAt(0).toUpperCase() + preset.thing.slice(1)}</div>
+      <div class="preset-comment">${preset.comment}</div>
+    `;
+    btn.addEventListener('click', () => {
+      playGlassBreak();
+      const variant = preset.variants[Math.floor(Math.random() * preset.variants.length)];
+      saveToCloud(preset.thing);
+      showPostcard({ icon: preset.icon, title: variant.title, body: variant.body });
+    });
+    presetGrid.appendChild(btn);
+  });
+
+  /* ============ CUSTOM FORM ============ */
+  const customForm = document.getElementById('customForm');
+  const epochInput = document.getElementById('epochInput');
+  customForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const value = epochInput.value.trim();
+    if (!value) return;
+    playGlassBreak();
+    saveToCloud(value);
+    const randomIcon = CUSTOM_ICONS[Math.floor(Math.random() * CUSTOM_ICONS.length)];
+    const randomTemplate = CUSTOM_TEMPLATES[Math.floor(Math.random() * CUSTOM_TEMPLATES.length)];
+    const randomTitle = CUSTOM_TITLES[Math.floor(Math.random() * CUSTOM_TITLES.length)] + ' «' + value + '»';
+    showPostcard({ icon: randomIcon, title: randomTitle, body: randomTemplate(value) });
+    epochInput.value = '';
+  });
+
+  /* ============ CLOUD ============ */
+  const cloudEl = document.getElementById('epochCloud');
+  function saveToCloud(text) {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
+    saved.push(text);
+    if (saved.length > 20) saved = saved.slice(-20);
+    localStorage.setItem('radioTeploEpochs', JSON.stringify(saved));
+    renderCloud();
+  }
+  function renderCloud() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem('radioTeploEpochs') || '[]'); } catch (e) {}
+    cloudEl.innerHTML = '';
+    saved.slice(-8).forEach(text => {
+      const item = document.createElement('span');
+      item.className = 'epoch-cloud-item';
+      item.textContent = text;
+      cloudEl.appendChild(item);
+    });
+  }
+  renderCloud();
+
+  /* ============ POSTCARD & SHARING ============ */
+  const modal = document.getElementById('postcardModal');
+  const postcardIcon = document.getElementById('postcardIcon');
+  const postcardTitle = document.getElementById('postcardTitle');
+  const postcardBody = document.getElementById('postcardBody');
+  let currentPostcard = null;
+
+  function showPostcard(data) {
+    currentPostcard = data;
+    postcardIcon.innerHTML = ICONS[data.icon] || ICONS.star;
+    postcardTitle.textContent = data.title;
+    postcardBody.textContent = data.body;
+    modal.classList.add('show');
+    setTimeout(() => playSoftChime(), 250);
+  }
+  function closeModal() { modal.classList.remove('show'); }
+  document.getElementById('postcardClose').addEventListener('click', closeModal);
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('show')) closeModal();
+  });
+
+  async function svgToImage(svgStr, size) {
+    const filled = svgStr.replace(/currentColor/g, '#8a6d3a');
+    const withAttrs = filled.replace('<svg ', `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" `);
+    const blob = new Blob([withAttrs], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    await new Promise((resolve, reject) => {
+      img.onload = resolve;
+      img.onerror = reject;
+      img.src = url;
+    });
+    URL.revokeObjectURL(url);
+    return img;
+  }
+
+  function wrapText(ctx, text, maxWidth) {
+    const words = text.split(' ');
+    const lines = [];
+    let current = '';
+    words.forEach(word => {
+      const test = current ? current + ' ' + word : word;
+      if (ctx.measureText(test).width > maxWidth && current) {
+        lines.push(current);
+        current = word;
+      } else {
+        current = test;
+      }
+    });
+    if (current) lines.push(current);
+    return lines;
+  }
+
+  async function renderPostcardCanvas(data) {
+    await document.fonts.ready;
+    const W = 1080, H = 1350;
+    const canvas = document.createElement('canvas');
+    canvas.width = W;
+    canvas.height = H;
+    const ctx = canvas.getContext('2d');
+
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, '#f6ead1');
+    grad.addColorStop(0.55, '#ecdcb9');
+    grad.addColorStop(1, '#e4d0a6');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, W, H);
+
+    ctx.globalAlpha = 0.04;
+    for (let i = 0; i < 4000; i++) {
+      ctx.fillStyle = Math.random() > 0.5 ? '#3a2510' : '#ffffff';
+      ctx.fillRect(Math.random() * W, Math.random() * H, 1, 1);
+    }
+    ctx.globalAlpha = 1;
+
+    ctx.strokeStyle = 'rgba(58,37,16,0.4)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(50, 50, W - 100, H - 100);
+    ctx.strokeStyle = 'rgba(58,37,16,0.25)';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(64, 64, W - 128, H - 128);
+
+    ctx.fillStyle = 'rgba(58,37,16,0.35)';
+    ctx.font = '28px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('✦', 100, 100);
+    ctx.fillText('✦', W - 100, 100);
+    ctx.fillText('✦', 100, H - 100);
+    ctx.fillText('✦', W - 100, H - 100);
+
+    try {
+      const iconImg = await svgToImage(ICONS[data.icon] || ICONS.star, 160);
+      ctx.drawImage(iconImg, W / 2 - 80, 200, 160, 160);
+    } catch (e) {}
+
+    ctx.fillStyle = '#3a2510';
+    ctx.font = '500 62px "Cormorant Garamond", serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'top';
+    const titleLines = wrapText(ctx, data.title, W - 280);
+    let y = 430;
+    titleLines.forEach(line => {
+      ctx.fillText(line, W / 2, y);
+      y += 78;
+    });
+
+    y += 20;
+    const divGrad = ctx.createLinearGradient(W / 2 - 200, 0, W / 2 + 200, 0);
+    divGrad.addColorStop(0, 'rgba(138,109,58,0)');
+    divGrad.addColorStop(0.5, 'rgba(138,109,58,0.7)');
+    divGrad.addColorStop(1, 'rgba(138,109,58,0)');
+    ctx.fillStyle = divGrad;
+    ctx.fillRect(W / 2 - 200, y, 400, 1.5);
+    y += 50;
+
+    ctx.fillStyle = '#4a3518';
+    ctx.font = 'italic 400 42px "Cormorant Garamond", serif';
+    const bodyLines = wrapText(ctx, data.body, W - 280);
+    const bodyLineHeight = 64;
+    bodyLines.forEach(line => {
+      ctx.fillText(line, W / 2, y);
+      y += bodyLineHeight;
+    });
+
+    const sigY = H - 180;
+    ctx.strokeStyle = 'rgba(58,37,16,0.3)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([6, 8]);
+    ctx.beginPath();
+    ctx.moveTo(W / 2 - 220, sigY - 30);
+    ctx.lineTo(W / 2 + 220, sigY - 30);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    ctx.fillStyle = 'rgba(58,37,16,0.6)';
+    ctx.font = '500 18px "Inter", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('R A D I O   T E P L O   ·   К О Н Е Ц   Э П О Х   ·   1 8 . 1 2', W / 2, sigY);
+
+    return canvas;
+  }
+
+  async function sharePostcard() {
+    if (!currentPostcard) return;
+    const btn = document.getElementById('shareImageBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Готовим…';
+    btn.disabled = true;
+    try {
+      const canvas = await renderPostcardCanvas(currentPostcard);
+      canvas.toBlob(async (blob) => {
+        if (!blob) { btn.innerHTML = originalText; btn.disabled = false; return; }
+        const file = new File([blob], 'radio-teplo-konec-epoh.png', { type: 'image/png' });
+        const shareText = currentPostcard.title + '\n\n' + currentPostcard.body + '\n\n— RADIO TEPLO, «Конец эпох» · 18.12';
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({
+              files: [file],
+              title: 'RADIO TEPLO — Конец эпох',
+              text: shareText
+            });
+            btn.innerHTML = originalText;
+            btn.disabled = false;
+            return;
+          } catch (err) {
+            if (err.name !== 'AbortError') console.warn('Share failed:', err);
+          }
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'radio-teplo-konec-epoh.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.innerHTML = 'Скачано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 1800);
+      }, 'image/png');
+    } catch (e) {
+      console.warn(e);
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  async function downloadPostcard() {
+    if (!currentPostcard) return;
+    const btn = document.getElementById('downloadBtn');
+    const originalText = btn.innerHTML;
+    btn.innerHTML = 'Готовим…';
+    btn.disabled = true;
+    try {
+      const canvas = await renderPostcardCanvas(currentPostcard);
+      canvas.toBlob((blob) => {
+        if (!blob) { btn.innerHTML = originalText; btn.disabled = false; return; }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'radio-teplo-konec-epoh.png';
+        a.click();
+        URL.revokeObjectURL(url);
+        btn.innerHTML = 'Скачано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; btn.disabled = false; }, 1800);
+      }, 'image/png');
+    } catch (e) {
+      console.warn(e);
+      btn.innerHTML = originalText;
+      btn.disabled = false;
+    }
+  }
+
+  document.getElementById('shareImageBtn').addEventListener('click', sharePostcard);
+  document.getElementById('downloadBtn').addEventListener('click', downloadPostcard);
+
+  document.getElementById('copyTextBtn').addEventListener('click', () => {
+    if (!currentPostcard) return;
+    const text = currentPostcard.title + '\n\n' + currentPostcard.body + '\n\n— RADIO TEPLO, «Конец эпох» · 18.12';
+    const btn = document.getElementById('copyTextBtn');
+    const originalText = btn.innerHTML;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(text).then(() => {
+        btn.innerHTML = 'Скопировано ✓';
+        setTimeout(() => { btn.innerHTML = originalText; }, 1800);
+      });
+    }
+  });
+
+  document.getElementById('shareTelegramBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = 'https://t.me/share/url?url=' + encodeURIComponent(location.href) +
+                '&text=' + encodeURIComponent(currentPostcard.title + '\n\n' + currentPostcard.body);
+    window.open(url, '_blank');
+  });
+  document.getElementById('shareVKBtn').addEventListener('click', (e) => {
+    e.preventDefault();
+    const url = 'https://vk.com/share.php?url=' + encodeURIComponent(location.href) +
+                '&title=' + encodeURIComponent(currentPostcard.title) +
+                '&comment=' + encodeURIComponent(currentPostcard.body);
+    window.open(url, '_blank');
+  });
+
+  /* ============ REMIND ============ */
+  document.getElementById('remindBtn').addEventListener('click', () => {
+    const now = new Date();
+    const year = (now.getMonth() === 11 && now.getDate() > 18) ? now.getFullYear() + 1 : now.getFullYear();
+    const start = `${year}1218T190000`;
+    const end = `${year}1218T200000`;
+    const title = encodeURIComponent('RADIO TEPLO — Конец эпох');
+    const details = encodeURIComponent('Премьера песни «Конец эпох»');
+    const url = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${start}/${end}&details=${details}`;
+    window.open(url, '_blank');
+  });
+
+})();
+</script>
+
+</body>
+</html>
