@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#210d12">
+<meta name="description" content="Встряхни свою эпоху. Новая песня RADIO TEPLO — Конец эпох. Пресейв и новогоднее предсказание.">
+<title>Конец эпох — RADIO TEPLO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--wine:#4b1723;--wine2:#210d12;--gold:#d7b77e;--cream:#f3e6cf;--ink:#211812}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f5e9d8;background:radial-gradient(ellipse at 50% 20%,#51202a 0,#2b1118 42%,#17090d 100%);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");z-index:10}
+header{position:relative;z-index:2;padding:26px 6vw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.19em;font-size:11px;color:#d8b98d;text-transform:uppercase}
+.brand{font-weight:600;letter-spacing:.28em;color:#f4e5ce}.release{opacity:.8}
+.hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.12fr);align-items:center;gap:3vw;max-width:1240px;margin:auto;padding:20px 6vw 60px;position:relative}
+.copy{position:relative;z-index:3}.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d8b98d;margin-bottom:22px}
+h1{font:italic 600 clamp(58px,8vw,112px)/.83 "Cormorant Garamond",serif;margin:0 0 25px;letter-spacing:-.04em;color:#f4e6d4;text-shadow:0 3px 30px #0004}
+h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;font-weight:400;margin-top:15px}
+.lead{max-width:420px;color:#d7c4b0;font-size:15px;line-height:1.8;font-weight:300}
+.countdown{display:flex;gap:13px;margin:30px 0 27px}.time{min-width:56px;padding:10px 12px;border:1px solid #8d654d55;background:#ffffff08;text-align:center;border-radius:3px}.time b{display:block;font:500 28px "Cormorant Garamond",serif;color:#f2d5a4}.time small{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#bca58f}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;padding:16px 22px;border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;cursor:pointer;transition:transform .25s,filter .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#e8c995,#b88751);color:#2a1117;box-shadow:0 8px 30px #0003}.secondary{border:1px solid #d7b77e66;color:#e7d5bf;background:#ffffff05}
+.globe-stage{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}.globe-stage:before{content:"";position:absolute;width:78%;height:72%;border-radius:50%;background:#d89d4b1b;filter:blur(60px);transition:all .6s}.globe-stage.hot:before{background:#ffe2a855;filter:blur(90px);transform:scale(1.2)}
+.globe-wrap{position:relative;width:min(100%,560px);aspect-ratio:4/5;cursor:pointer;user-select:none;transition:transform .3s;z-index:1}.globe-wrap:active{transform:scale(.985)}.globe-art{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 28px 30px #0007);border-radius:10px}
+.progress-ring{position:absolute;inset:7% 7% 13%;width:86%;height:80%;pointer-events:none;filter:drop-shadow(0 0 7px #eac58a66)}.progress-ring circle{fill:none;stroke:#e7c58a22;stroke-width:3}.progress-ring .progress{stroke:#ffe3a6;stroke-width:4;stroke-linecap:round;stroke-dasharray:1000;stroke-dashoffset:1000;transform:rotate(-90deg);transform-origin:50% 50%;transition:stroke-dashoffset .25s}
+.globe-prompt{position:absolute;bottom:6%;left:0;right:0;text-align:center;z-index:3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e5c89a;text-shadow:0 2px 10px #000}
+.snow-overlay{position:absolute;inset:15% 14% 25%;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen}.flake{position:absolute;width:3px;height:3px;background:#fff7df;border-radius:50%;box-shadow:0 0 4px #fff;animation:drift var(--d) linear infinite;opacity:var(--o)}@keyframes drift{from{transform:translate3d(var(--x),-15px,0) rotate(0)}to{transform:translate3d(calc(var(--x) + 35px),390px,0) rotate(360deg)}}
+.hint{text-align:center;color:#bba18a;font-size:11px;letter-spacing:.08em;margin-top:-20px;padding-bottom:42px}
+.section{max-width:1000px;margin:0 auto;padding:90px 6vw;text-align:center}.section .eyebrow{margin-bottom:14px}.section h2{font:italic 500 clamp(38px,5vw,64px)/1 "Cormorant Garamond",serif;margin:0 0 20px}.section p{color:#c9b5a2;line-height:1.8;max-width:620px;margin:0 auto 26px;font-size:14px}.divider{width:70px;height:1px;background:#c6a16d;margin:30px auto}
+#game{display:none;max-width:900px;margin:auto;padding:40px 6vw 80px;text-align:center}#game.active{display:block}.game-title{font:italic 500 48px "Cormorant Garamond",serif}.game-sub{color:#c8b4a0;font-size:13px;line-height:1.7}.game-globe{width:min(100%,480px);margin:15px auto 0;position:relative;cursor:pointer}.game-globe img{width:100%;filter:drop-shadow(0 22px 30px #0008)}.meter{height:4px;background:#ffffff18;max-width:420px;margin:25px auto 12px;border-radius:9px;overflow:hidden}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b98c57,#ffe7b4);transition:width .2s}.meter-caption{font-size:10px;letter-spacing:.16em;color:#d8bb91;text-transform:uppercase}.game-cta{margin-top:24px}
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}.flash.go{animation:flash .9s ease-out}@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+.result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#15080ddf;backdrop-filter:blur(12px);z-index:30;padding:20px;overflow:auto}.result.show{display:flex}.card{width:min(92vw,520px);aspect-ratio:1/1;background:#c9a783 url("assets/prediction-template.webp") center/100% 100% no-repeat;position:relative;box-shadow:0 20px 80px #0009;border:8px solid #c8a37a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#201710;padding:26px;text-align:center;overflow:hidden}.card:after,.card:before{display:none}.card-head{font:600 clamp(8px,1.8vw,13px) Manrope,sans-serif;letter-spacing:.13em;text-transform:uppercase;position:absolute;top:26%;width:86%;left:7%;color:#21170f}.card-main{font:italic 600 clamp(20px,4.5vw,38px)/1.08 "Cormorant Garamond",serif;position:absolute;top:38%;left:12%;width:76%;margin:0;color:#21170f;text-shadow:none}.card-underline{position:absolute;top:51%;left:34%;height:3px;width:32%;background:#8b2924;transform:rotate(-8deg)}.card-body{font:500 clamp(10px,2vw,15px)/1.55 "Cormorant Garamond",serif;position:absolute;top:57%;left:16%;width:68%;color:#21170f}.card-heart,.card-brand{display:none}
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}.result-actions .btn{padding:13px 16px}.close{position:absolute;top:20px;right:20px;border:1px solid #ffffff44;color:#f4e5ce;background:#ffffff0c;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px}
+footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}footer strong{color:#d8b98d}
+@media(max-width:760px){header{padding:20px 22px}.hero{grid-template-columns:1fr;padding:25px 23px 38px;gap:0;min-height:auto}.copy{text-align:center}.lead{margin:auto}.countdown{justify-content:center}.actions{justify-content:center}.globe-stage{min-height:0;margin:8px auto 0;width:min(100%,440px)}.globe-wrap{width:100%;aspect-ratio:4/5}.hint{margin:0;padding:0 20px 50px}.section{padding:65px 25px}.card{width:min(100%,370px);padding:22px}.card-main{font-size:32px}.card-body{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">RADIO TEPLO</div><div class="release">НОВЫЙ СИНГЛ · 18.12.2026</div></header>
+<main>
+<section class="hero">
+ <div class="copy">
+  <div class="eyebrow">Новогоднее предсказание начинается здесь</div>
+  <h1>КОНЕЦ <span>ЭПОХ</span></h1>
+  <p class="lead">У каждого есть эпоха, которая давно должна закончиться. Встряхни этот год. Оставь плохое внутри снежного шара.</p>
+  <div class="countdown" id="countdown">
+   <div class="time"><b id="days">00</b><small>дней</small></div><div class="time"><b id="hours">00</b><small>часов</small></div><div class="time"><b id="mins">00</b><small>минут</small></div><div class="time"><b id="secs">00</b><small>секунд</small></div>
+  </div>
+  <div class="eyebrow" style="margin-bottom:18px">До конца эпох осталось…</div>
+  <div class="actions"><a class="btn primary" href="https://band.link/konecepoh" target="_blank" rel="noopener">Сохранить песню ↗</a><button class="btn secondary" id="unlock">Я сделал пресейв</button></div>
+  <p style="font-size:10px;color:#a88f79;margin-top:13px">Сохрани трек — и открой своё предсказание.</p>
+ </div>
+ <div class="globe-stage" id="heroStage">
+  <div class="globe-wrap" id="heroGlobe" aria-label="Снежный шар">
+   <img class="globe-art" src="assets/snowglobe.png" alt="Стеклянный снежный шар с советской пятиэтажкой и тёплыми окнами">
+   <svg class="progress-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/><circle class="progress" id="heroProgress" cx="50" cy="50" r="46"/></svg>
+   <div class="snow-overlay" id="heroSnow"></div>
+   <div class="globe-prompt">Сохрани песню, чтобы встряхнуть шар</div>
+  </div>
+ </div>
+</section>
+<div class="hint">18 ДЕКАБРЯ · RADIO TEPLO</div>
+<section class="section" id="about">
+ <div class="eyebrow">Маленькое новогоднее чудо</div>
+ <h2>Какую эпоху ты готов закончить?</h2>
+ <p>Эпоху тревог. Сомнений. Ожидания, что однажды жизнь наконец начнётся. Сохрани новую песню RADIO TEPLO — и получи своё предсказание на 2027 год.</p>
+ <div class="divider"></div>
+ <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic">Иногда, чтобы начать заново, нужно просто встряхнуть снежный шар.</p>
+</section>
+<section id="game">
+ <div class="eyebrow">Твой личный ритуал</div><h2 class="game-title">Встряхни свою эпоху</h2><p class="game-sub">Тапай по шару. Чем чаще — тем сильнее метель.<br>Когда снег заполнит шар, плохая эпоха останется в прошлом.</p>
+ <div class="game-globe" id="gameGlobe"><img src="assets/snowglobe.png" alt="Встряхни снежный шар"><div class="snow-overlay" id="gameSnow"></div></div>
+ <div class="meter"><span id="meterFill"></span></div><div class="meter-caption" id="meterText">0% · Встряхни шар</div>
+ <button class="btn primary game-cta" id="tapButton">Встряхнуть ✦</button>
+</section>
+</main>
+<div class="flash" id="flash"></div>
+<div class="result" id="result">
+ <button class="close" id="closeResult" aria-label="Закрыть">×</button>
+ <div><div class="card" id="predictionCard"><div class="card-head">ПРЕДСКАЗАНИЕ НА 2027 ГОД</div><div class="card-main" id="predictionTitle">Пришёл конец эпохи тревог.</div><div class="card-underline"></div><div class="card-body" id="predictionBody">В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным.</div><div class="card-heart">♡</div><div class="card-brand">RADIO TEPLO · КОНЕЦ ЭПОХ</div></div>
+ <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button><button class="btn secondary" id="listen">Послушать песню</button></div></div>
+</div>
+<audio id="track" src="assets/track-fragment.mp3" preload="auto"></audio>
+<footer><strong>RADIO TEPLO</strong> · КОНЕЦ ЭПОХ · 18.12.2026<br><span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span></footer>
+<script>
+const release=new Date("2026-12-18T00:00:00");
+function tick(){let d=Math.max(0,release-Date.now());let days=Math.floor(d/86400000),hours=Math.floor(d%86400000/3600000),mins=Math.floor(d%3600000/60000),secs=Math.floor(d%60000/1000);["days","hours","mins","secs"].forEach((id,i)=>document.getElementById(id).textContent=String([days,hours,mins,secs][i]).padStart(2,"0"));}tick();setInterval(tick,1000);
+const predictions=[
+["Пришёл конец эпохи тревог.","В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным."],
+["Пришёл конец эпохи сомнений в себе.","В 2027 году ты удивишься, как далеко можешь зайти, если перестанешь просить у себя разрешения."],
+["Пришёл конец эпохи вечного ожидания.","То, что ты откладывал на потом, начнёт случаться. Однажды ты поймёшь: жизнь уже началась."],
+["Пришёл конец эпохи чужих ожиданий.","Ты наконец выберешь то, что делает счастливым именно тебя. И мир не рухнет — он станет твоим."],
+["Пришёл конец эпохи одиночества.","Впереди разговор, после которого станет теплее. И встреча, которую захочется продлить."],
+["Пришёл конец эпохи усталости.","В твоём календаре появится день без спешки. А потом ещё один. Ты вспомнишь, каково это — жить."],
+["Пришёл конец эпохи «я недостаточно хорош».","Всё, что ты искал в чужих глазах, однажды увидишь в собственном отражении."],
+["Пришёл конец эпохи невзаимности.","В 2027 году любовь перестанет быть работой в одну сторону. Тебя тоже будут выбирать."],
+["Пришёл конец эпохи маленьких мечтаний.","Ты разрешишь себе хотеть больше. И сделаешь первый шаг к тому, что раньше казалось слишком смелым."],
+["Пришёл конец эпохи бесконечного контроля.","Не всё нужно удерживать. Самое хорошее иногда приходит, когда ты наконец отпускаешь."],
+["Пришёл конец эпохи грусти по прошлому.","Однажды ты оглянешься и поймёшь: лучшее не осталось позади. Оно просто ещё не случилось."],
+["Пришёл конец эпохи жизни на паузе.","Новый год принесёт повод выйти из дома, сказать «да» и снова почувствовать себя живым."]
+];
+let unlocked=false,progress=0,done=false,cardIndex=0;
+const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
+function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
+createSnow(document.getElementById("heroSnow"),100);createSnow(document.getElementById("gameSnow"),150);
+function unlock(){if(unlocked)return;unlocked=true;document.getElementById("heroGlobe").querySelector(".globe-prompt").textContent="Тапай по шару — закончи свою эпоху";document.getElementById("unlock").textContent="Шар открыт ✓";document.getElementById("unlock").disabled=true;document.getElementById("game").classList.add("active");document.getElementById("game").scrollIntoView({behavior:"smooth"});heroGlobe.addEventListener("click",tap);stage.classList.add("hot");}
+document.getElementById("unlock").addEventListener("click",unlock);
+function tap(){if(done)return;progress=Math.min(100,progress+8+Math.random()*4);document.getElementById("meterFill").style.width=progress+"%";document.getElementById("meterText").textContent=Math.floor(progress)+"% · "+(progress<40?"Снег просыпается":progress<75?"Метель усиливается":"Шар сияет всё ярче");gameGlobe.style.transform=`scale(${1+Math.random()*.025}) rotate(${Math.random()*2-1}deg)`;stage.classList.add("hot");document.getElementById("heroProgress").style.strokeDashoffset=1000-(progress*10);document.getElementById("gameSnow").style.opacity=Math.min(1,progress/45);if(progress>=100)finish();}
+gameGlobe.addEventListener("click",tap);document.getElementById("tapButton").addEventListener("click",tap);
+function finish(){if(done)return;done=true;cardIndex=Math.floor(Math.random()*predictions.length);document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];document.getElementById("predictionBody").textContent=predictions[cardIndex][1];document.getElementById("flash").classList.remove("go");void document.getElementById("flash").offsetWidth;document.getElementById("flash").classList.add("go");setTimeout(()=>document.getElementById("result").classList.add("show"),500);const audio=document.getElementById("track");audio.currentTime=0;audio.play().catch(()=>{});}
+document.getElementById("closeResult").onclick=()=>document.getElementById("result").classList.remove("show");
+document.getElementById("listen").onclick=()=>{const a=document.getElementById("track");a.currentTime=0;a.play().catch(()=>alert("Нажми ещё раз, чтобы разрешить воспроизведение."));};
+async function renderCard(){
+ const p=predictions[cardIndex],c=document.createElement("canvas");c.width=1254;c.height=1254;const x=c.getContext("2d");
+ const template=new Image();template.src="assets/prediction-template.webp";await new Promise((resolve,reject)=>{template.onload=resolve;template.onerror=reject;});x.drawImage(template,0,0,1254,1254);
+ x.textAlign="center";x.fillStyle="#21170f";x.font="600 25px Manrope";x.fillText("ПРЕДСКАЗАНИЕ НА 2027 ГОД",627,345);
+ function wrap(text,font,maxWidth,lineHeight,startY){x.font=font;const words=text.split(/\\s+/),lines=[];let line="";for(const word of words){const test=(line+" "+word).trim();if(x.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);let y=startY-(lines.length*lineHeight)/2+lineHeight*.8;for(const t of lines){x.fillText(t,627,y);y+=lineHeight;}}
+ wrap(p[0],"italic 600 58px Georgia",880,66,535);
+ x.strokeStyle="#8b2924";x.lineWidth=5;x.beginPath();x.moveTo(470,630);x.quadraticCurveTo(625,600,780,625);x.stroke();
+ wrap(p[1],"500 31px Georgia",820,48,755);return c;
+}
+document.getElementById("downloadCard").onclick=async()=>{let c=await renderCard();let a=document.createElement("a");a.download="radio-teplo-prediction-2027.png";a.href=c.toDataURL("image/png");a.click();};
+document.getElementById("shareCard").onclick=async()=>{let c=await renderCard();c.toBlob(async blob=>{let file=new File([blob],"radio-teplo-prediction.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({title:"Моё предсказание на 2027 год · RADIO TEPLO",text:"А какая эпоха закончится у тебя?",files:[file]});return}catch(e){}}let a=document.createElement("a");a.href=c.toDataURL("image/png");a.download="radio-teplo-prediction.png";a.click();alert("Карточка скачана — теперь можно добавить её в Stories или отправить друзьям.");});};
+</script>
+</body>
+</html>
