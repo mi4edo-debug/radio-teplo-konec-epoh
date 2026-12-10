@@ -58,9 +58,9 @@ header,main,footer{position:relative;z-index:3}
 .modal-box{width:min(92vw,440px);background:linear-gradient(160deg,#1e2b23,#0f1813);border:1px solid #d7b77e55;border-radius:4px;padding:28px 24px;text-align:center;color:#e7d5bf;box-shadow:0 20px 60px #000a}
 .modal-box h3{font:italic 600 26px/1.1 "Cormorant Garamond",serif;margin:0 0 12px;color:#f4e6d4}
 .modal-box p{font-size:13px;line-height:1.7;color:#c9b5a2;margin:0 0 18px}
-.modal-box .check{display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:12px;color:#d8c4ae;margin:0 0 20px;cursor:pointer}
-.modal-box .check input{margin-top:2px;accent-color:#d7b77e}
 .modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.timer-btn{opacity:.5;pointer-events:none;transition:opacity .3s}
+.timer-btn.ready{opacity:1;pointer-events:auto}
 </style>
 </head>
 <body><div id="backgroundSnow" aria-hidden="true"></div>
@@ -109,15 +109,14 @@ header,main,footer{position:relative;z-index:3}
  <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button></div></div>
 </div>
 
-<!-- Модалка пресейва -->
+<!-- Модалка пресейва с проверкой -->
 <div class="modal" id="presaveModal">
  <div class="modal-box">
-  <h3>Перед тем как встряхнуть</h3>
-  <p>Сначала сохрани песню RADIO TEPLO — так ты поддержишь релиз и откроешь своё предсказание.</p>
-  <label class="check"><input type="checkbox" id="presaveCheck"> Я сохранил песню по кнопке выше и вернулся сюда</label>
+  <h3>Идет проверка...</h3>
+  <p id="modalStatusText">Пожалуйста, подождите. Мы проверяем, перешли ли вы на страницу пресейва.</p>
   <div class="modal-actions">
    <a class="btn primary" href="https://band.link/konecepoh" target="_blank" rel="noopener">Открыть пресейв ↗</a>
-   <button class="btn secondary" id="modalUnlock" disabled>Открыть шар</button>
+   <button class="btn secondary timer-btn" id="modalUnlock">Проверяем...</button>
    <button class="btn secondary" id="modalClose">Закрыть</button>
   </div>
  </div>
@@ -157,13 +156,14 @@ const predictions=[
 ];
 
 let unlocked=false,progress=0,done=false,cardIndex=0,soundOn=true;
-// Флаг, подтверждающий, что пользователь реально был на странице пресейва
-let presaveConfirmed=false; 
+let visitedPresaveThisSession=false; // Кликнул ли на ссылку в этой сессии
+let checkTimer=null;
 
 const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
 const meter=document.getElementById("meter"),meterFill=document.getElementById("meterFill"),meterText=document.getElementById("meterText");
 const gameSnowEl=document.getElementById("gameSnow"),heroSnowEl=document.getElementById("heroSnow");
 const heroGlow=document.getElementById("heroGlow"),gameGlow=document.getElementById("gameGlow");
+const modal=document.getElementById("presaveModal"),modalUnlock=document.getElementById("modalUnlock"),modalStatusText=document.getElementById("modalStatusText");
 
 // ==== Снег ====
 function createBackgroundSnow(){const bg=document.getElementById("backgroundSnow");if(!bg)return;bg.innerHTML="";for(let i=0;i<48;i++){const f=document.createElement("i");f.className="bg-flake";f.style.left=Math.random()*100+"%";f.style.width=f.style.height=(1+Math.random()*3)+"px";f.style.setProperty("--op",(.18+Math.random()*.55));f.style.setProperty("--drift",(Math.random()*90-45)+"px");f.style.animationDuration=(12+Math.random()*22)+"s";f.style.animationDelay=(-Math.random()*30)+"s";bg.appendChild(f);}}
@@ -171,45 +171,71 @@ createBackgroundSnow();
 function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
 createSnow(heroSnowEl,120);createSnow(gameSnowEl,180);
 
-// ==== ЛОГИКА ПРЕСЕЙВА ====
-const modal=document.getElementById("presaveModal"),presaveCheck=document.getElementById("presaveCheck"),modalUnlock=document.getElementById("modalUnlock");
+// ==== ЛОГИКА ПРЕСЕЙВА (ЗАЩИТА) ====
 
-// При клике на кнопку "Сохранить песню" ставим флаг
+// Отслеживаем клик по кнопке пресейва
 document.getElementById("presaveLink").addEventListener("click",()=>{
- presaveConfirmed=true;
- try{localStorage.setItem("radioTeploPresaveVisited","1");}catch(e){}
+ visitedPresaveThisSession=true;
  document.getElementById("unlock").textContent="Я сохранил песню — открыть шар";
 });
 
-// При клике на "Я сделал пресейв"
-document.getElementById("unlock").addEventListener("click",()=>{
- if(unlocked)return;
- 
- // Проверяем, кликал ли пользователь на ссылку в этой сессии, или есть ли метка в localStorage
- let savedInStorage=false;
- try{savedInStorage=localStorage.getItem("radioTeploPresaveVisited")==="1";}catch(e){}
-
- if(presaveConfirmed || savedInStorage){
-  unlock(); // Если всё ок, пускаем сразу
- } else {
-  modal.classList.add("show"); // Иначе показываем модалку с галочкой
+// Отслеживаем возврат на вкладку (когда пользователь ушел на band.link и вернулся)
+document.addEventListener("visibilitychange",()=>{
+ if(document.visibilityState === "visible" && visitedPresaveThisSession) {
+  // Если вернулись на вкладку и до этого кликали пресейв — игра разблокируется
+  if(!unlocked) {
+   unlock(); 
+   if(modal.classList.contains("show")) modal.classList.remove("show");
+  }
  }
 });
 
-// Активация кнопки в модалке только после клика по чекбоксу
-presaveCheck.addEventListener("change",()=>{modalUnlock.disabled=!presaveCheck.checked;});
+document.getElementById("unlock").addEventListener("click",()=>{
+ if(unlocked)return;
+ 
+ let savedInStorage=false;
+ try{savedInStorage=localStorage.getItem("radioTeploPresaveVisited")==="1";}catch(e){}
+
+ // Если уже кликали или есть метка в кэше
+ if(visitedPresaveThisSession || savedInStorage){
+  unlock();
+ } else {
+  // Показываем модалку с таймером
+  modal.classList.add("show");
+  modalUnlock.classList.remove("ready");
+  modalUnlock.textContent="Проверяем (5)";
+  let timeLeft = 5;
+
+  // Если пользователь перейдет по ссылке и вернется, сработает visibilitychange и закроет модалку
+  if(checkTimer) clearInterval(checkTimer);
+  checkTimer = setInterval(()=>{
+    timeLeft--;
+    if(timeLeft > 0) {
+      modalUnlock.textContent = `Проверяем (${timeLeft})`;
+    } else {
+      clearInterval(checkTimer);
+      modalUnlock.textContent = "Я подтверждаю";
+      modalUnlock.classList.add("ready");
+      modalStatusText.textContent = "Если вы действительно сохранили песню, нажмите кнопку ниже.";
+    }
+  }, 1000);
+ }
+});
+
+// Подтверждение в модалке
 modalUnlock.addEventListener("click",()=>{
  modal.classList.remove("show");
- presaveConfirmed = true; // Принудительно ставим флаг при подтверждении
  try{localStorage.setItem("radioTeploPresaveVisited","1");}catch(e){}
  unlock();
 });
-document.getElementById("modalClose").addEventListener("click",()=>modal.classList.remove("show"));
-modal.addEventListener("click",e=>{if(e.target===modal)modal.classList.remove("show");});
+document.getElementById("modalClose").addEventListener("click",()=>{if(checkTimer)clearInterval(checkTimer);modal.classList.remove("show");});
+modal.addEventListener("click",e=>{if(e.target===modal){if(checkTimer)clearInterval(checkTimer);modal.classList.remove("show");}});
 
 function unlock(){
  if(unlocked)return;
  unlocked=true;
+ if(checkTimer) clearInterval(checkTimer);
+ 
  const prompt=heroGlobe.querySelector(".globe-prompt");
  if(prompt)prompt.textContent="Тапай по шару — закончи свою эпоху";
  const btn=document.getElementById("unlock");
@@ -340,7 +366,7 @@ document.getElementById("soundToggle").onclick=()=>{
  document.getElementById("soundToggle").setAttribute("aria-label",soundOn?"Выключить звук":"Включить звук");
 };
 
-// ==== Рендер карточки (ИСПРАВЛЕН ПУТЬ К КАРТИНКЕ) ====
+// ==== Рендер карточки ====
 async function renderCard(){
  const p=predictions[cardIndex],c=document.createElement("canvas");
  c.width=1254;c.height=1254;const x=c.getContext("2d");
@@ -350,24 +376,17 @@ async function renderCard(){
   const template=await new Promise((resolve,reject)=>{
    const img=new Image();img.crossOrigin="anonymous";
    img.onload=()=>resolve(img);img.onerror=reject;
-   // ИСПРАВЛЕНО ИМЯ ФАЙЛА ТУТ
    img.src="assets/prediction-template.webp.PNG";
   });
   x.drawImage(template,0,0,1254,1254);
   templateLoaded = true;
- }catch(e){
-  console.warn("Не удалось загрузить картинку-основу, рисуем запасной фон.");
- }
+ }catch(e){ console.warn("Не удалось загрузить картинку-основу."); }
 
  if(!templateLoaded){
   const g=x.createLinearGradient(0,0,1254,1254);
-  g.addColorStop(0,"#e6d6c3");
-  g.addColorStop(1,"#c9a783");
-  x.fillStyle=g;
-  x.fillRect(0,0,1254,1254);
-  x.strokeStyle="#b08d6a";
-  x.lineWidth=8;
-  x.strokeRect(40,40,1254-80,1254-80);
+  g.addColorStop(0,"#e6d6c3"); g.addColorStop(1,"#c9a783");
+  x.fillStyle=g; x.fillRect(0,0,1254,1254);
+  x.strokeStyle="#b08d6a"; x.lineWidth=8; x.strokeRect(40,40,1254-80,1254-80);
  }
 
  x.textAlign="center";x.textBaseline="middle";x.fillStyle="#2b1e12";
@@ -395,7 +414,6 @@ async function renderCard(){
  return c;
 }
 
-// ==== Скачивание и шаринг ====
 function downloadBlob(blob,filename){
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");a.href=url;a.download=filename;
