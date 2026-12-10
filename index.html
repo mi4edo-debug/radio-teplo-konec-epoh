@@ -149,9 +149,40 @@ function unlock(){
  }
  unlocked=true;document.getElementById("heroGlobe").querySelector(".globe-prompt").textContent="Тапай по шару — закончи свою эпоху";document.getElementById("unlock").textContent="Шар открыт ✓";document.getElementById("unlock").disabled=true;document.getElementById("game").classList.add("active");document.getElementById("game").scrollIntoView({behavior:"smooth"});heroGlobe.addEventListener("click",tap);stage.classList.add("hot");}
 document.getElementById("unlock").addEventListener("click",unlock);
-let idleDrain=setInterval(()=>{if(unlocked&&!done&&progress>0){progress=Math.max(0,progress-.18);document.getElementById("meterFill").style.width=progress+"%";document.getElementById("meterText").textContent=Math.floor(progress)+"% · Снег постепенно оседает";}},700);function tap(){if(!unlocked||done)return;progress=Math.min(100,progress+2.5+Math.random()*1.2);document.getElementById("meterFill").style.width=progress+"%";document.getElementById("meterText").textContent=Math.floor(progress)+"% · "+(progress<40?"Снег просыпается":progress<75?"Метель усиливается":"Шар сияет всё ярче");gameGlobe.style.transform=`scale(${1+Math.random()*.025}) rotate(${Math.random()*2-1}deg)`;for(let j=0;j<8+Math.floor(progress/8);j++){let f=document.createElement("i");f.className="flake";f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(1.5+Math.random()*3)+"s");f.style.setProperty("--o",(.5+Math.random()*.5));f.style.width=f.style.height=(2+Math.random()*4)+"px";document.getElementById("gameSnow").appendChild(f);if(document.getElementById("gameSnow").children.length>260)document.getElementById("gameSnow").firstChild.remove();stage.classList.add("hot");document.getElementById("heroProgress").style.strokeDashoffset=1000-(progress*10);heroGlobe.style.setProperty("--glow",String(progress/100));heroGlobe.classList.add("lit");document.getElementById("gameSnow").style.opacity=Math.min(1,.35+progress/150);document.getElementById("gameSnow").style.filter=`blur(${Math.max(0,2-progress/50)}px)`;if(progress>=100)finish();}}
-gameGlobe.addEventListener("click",tap);document.getElementById("tapButton").addEventListener("click",tap);
-function finish(){if(done)return;done=true;cardIndex=Math.floor(Math.random()*predictions.length);document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];document.getElementById("predictionBody").textContent=predictions[cardIndex][1];document.getElementById("flash").classList.remove("go");void document.getElementById("flash").offsetWidth;document.getElementById("flash").classList.add("go");setTimeout(()=>document.getElementById("result").classList.add("show"),500);const audio=document.getElementById("track");if(soundOn){audio.currentTime=0;audio.play().catch(()=>{});}}
+let idleDrain=setInterval(()=>{if(unlocked&&!done&&progress>0){progress=Math.max(0,progress-.18);document.getElementById("meterFill").style.width=progress+"%";document.getElementById("meterText").textContent=Math.floor(progress)+"% · Снег постепенно оседает";}},700);function tap(){
+ if(!unlocked||done)return;
+ progress=Math.min(100,progress+2.5+Math.random()*1.2);
+ document.getElementById("meterFill").style.width=progress+"%";
+ document.getElementById("meterText").textContent=Math.floor(progress)+"% · "+(progress<40?"Снег просыпается":progress<75?"Метель усиливается":"Шар сияет всё ярче");
+ gameGlobe.style.transform=`scale(${1+Math.random()*.025}) rotate(${Math.random()*2-1}deg)`;
+ const snow=document.getElementById("gameSnow");
+ for(let j=0;j<8+Math.floor(progress/8);j++){
+  let f=document.createElement("i");f.className="flake";
+  f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";
+  f.style.setProperty("--x",Math.random()*100+"%");
+  f.style.setProperty("--d",(1.5+Math.random()*3)+"s");
+  f.style.setProperty("--o",(.5+Math.random()*.5));
+  f.style.width=f.style.height=(2+Math.random()*4)+"px";
+  snow.appendChild(f);
+  if(snow.children.length>260)snow.firstChild.remove();
+ }
+ stage.classList.add("hot");
+ heroGlobe.style.setProperty("--glow",String(progress/100));
+ heroGlobe.classList.add("lit");
+ snow.style.opacity=Math.min(1,.35+progress/150);
+ snow.style.filter=`blur(${Math.max(0,2-progress/50)}px)`;
+ if(progress>=100){
+  progress=100;
+  document.getElementById("meterFill").style.width="100%";
+  finish();
+ }
+}
+function finish(){if(done)return;done=true;cardIndex=Math.floor(Math.random()*predictions.length);document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];document.getElementById("predictionBody").textContent=predictions[cardIndex][1];document.getElementById("flash").classList.remove("go");void document.getElementById("flash").offsetWidth;document.getElementById("flash").classList.add("go");setTimeout(()=>{
+ const result=document.getElementById("result");
+ result.classList.add("show");
+ result.style.display="flex";
+ result.style.zIndex="9999";
+},500);const audio=document.getElementById("track");if(soundOn){audio.currentTime=0;audio.play().catch(()=>{});}}
 document.getElementById("closeResult").onclick=()=>document.getElementById("result").classList.remove("show");
 document.getElementById("soundToggle").onclick=()=>{soundOn=!soundOn;const a=document.getElementById("track");if(!soundOn)a.pause();document.getElementById("soundToggle").textContent=soundOn?"ЗВУК ВКЛ ●":"ЗВУК ВЫКЛ ○";document.getElementById("soundToggle").setAttribute("aria-label",soundOn?"Выключить звук":"Включить звук");};
 async function renderCard(){
