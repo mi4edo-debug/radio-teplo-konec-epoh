@@ -43,6 +43,13 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 .card-body{font:500 clamp(10px,1.8vw,16px)/1.4 "Cormorant Garamond",serif;position:absolute;top:58%;left:20%;width:60%;height:24%;max-height:24%;color:#201710;overflow:hidden;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;padding:0 2%;display:flex;align-items:center;justify-content:center;}
 .result-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}.result-actions .btn{padding:13px 16px}.sound-toggle{position:fixed;right:18px;bottom:18px;z-index:25;background:#18251dcc;border:1px solid #d7b77e66;color:#e7d5bf;padding:10px 13px;font:600 9px Manrope,sans-serif;letter-spacing:.12em;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px)}.close{position:absolute;top:20px;right:20px;border:1px solid #ffffff44;color:#f4e5ce;background:#ffffff0c;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px}
 footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}footer strong{color:#d8b98d}
+
+/* Новый блок с обложкой */
+.release-cover{display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:fadeInUp 0.8s ease forwards;margin:20px auto;width:min(100%, 500px)}
+.release-cover img{width:100%;height:auto;border-radius:4px;box-shadow:0 20px 60px #0008;border:1px solid #d7b77e33}
+.release-cover p{font:italic 500 clamp(22px,4vw,32px) "Cormorant Garamond",serif;color:#f4e6d4;margin:0;text-align:center;letter-spacing:.02em}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
 @media(max-width:760px){header{padding:20px 22px}.hero{grid-template-columns:1fr;padding:25px 23px 38px;gap:0;min-height:auto}.copy{text-align:center}.lead{margin:auto}.countdown{justify-content:center}.actions{justify-content:center}.globe-stage{min-height:0;margin:8px auto 0;width:min(100%,440px)}.globe-wrap{width:100%;aspect-ratio:4/5}.hint{margin:0;padding:0 20px 50px}.section{padding:65px 25px}.card{width:min(100%,370px);padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
@@ -78,6 +85,8 @@ header,main,footer{position:relative;z-index:3}
   <div class="actions"><a class="btn primary" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">Сохранить песню ↗</a><button class="btn secondary" id="unlock">Я сделал пресейв</button></div>
   <p style="font-size:10px;color:#a88f79;margin-top:13px">Сохрани трек — и открой своё предсказание.</p>
  </div>
+ 
+ <!-- Контейнер для шара и обложки -->
  <div class="globe-stage" id="heroStage">
   <div class="globe-wrap" id="heroGlobe" role="button" tabindex="0" aria-label="Снежный шар — встряхнуть">
    <img class="globe-art" src="assets/snowglobe-premium-clean.png" alt="Стеклянный снежный шар с советской пятиэтажкой и тёплыми окнами">
@@ -85,9 +94,16 @@ header,main,footer{position:relative;z-index:3}
    <div class="snow-overlay" id="heroSnow"></div>
    <div class="globe-prompt">Сохрани песню, чтобы встряхнуть шар</div>
   </div>
+  
+  <!-- Блок с обложкой (скрыт по умолчанию) -->
+  <div class="release-cover" id="releaseCover">
+   <!-- Замени assets/cover.jpg на реальное имя твоего файла обложки -->
+   <img src="assets/cover.jpg" alt="Обложка песни Конец эпох">
+   <p>Все только начинается</p>
+  </div>
  </div>
 </section>
-<div class="hint">18 ДЕКАБРЯ · RADIO TEPLO</div>
+<div class="hint" id="hintText">18 ДЕКАБРЯ · RADIO TEPLO</div>
 <section class="section" id="about">
  <div class="eyebrow">Маленькое новогоднее чудо</div>
  <h2>Какую эпоху ты готов закончить?</h2>
@@ -156,7 +172,7 @@ const predictions=[
 ];
 
 let unlocked=false,progress=0,done=false,cardIndex=0,soundOn=true;
-let visitedPresaveThisSession=false; // Кликнул ли на ссылку в этой сессии
+let visitedPresaveThisSession=false;
 let checkTimer=null;
 
 const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
@@ -171,18 +187,14 @@ createBackgroundSnow();
 function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
 createSnow(heroSnowEl,120);createSnow(gameSnowEl,180);
 
-// ==== ЛОГИКА ПРЕСЕЙВА (ЗАЩИТА) ====
-
-// Отслеживаем клик по кнопке пресейва
+// ==== ЛОГИКА ПРЕСЕЙВА ====
 document.getElementById("presaveLink").addEventListener("click",()=>{
  visitedPresaveThisSession=true;
  document.getElementById("unlock").textContent="Я сохранил песню — открыть шар";
 });
 
-// Отслеживаем возврат на вкладку (когда пользователь ушел на band.link и вернулся)
 document.addEventListener("visibilitychange",()=>{
  if(document.visibilityState === "visible" && visitedPresaveThisSession) {
-  // Если вернулись на вкладку и до этого кликали пресейв — игра разблокируется
   if(!unlocked) {
    unlock(); 
    if(modal.classList.contains("show")) modal.classList.remove("show");
@@ -192,27 +204,19 @@ document.addEventListener("visibilitychange",()=>{
 
 document.getElementById("unlock").addEventListener("click",()=>{
  if(unlocked)return;
- 
  let savedInStorage=false;
  try{savedInStorage=localStorage.getItem("radioTeploPresaveVisited")==="1";}catch(e){}
-
- // Если уже кликали или есть метка в кэше
- if(visitedPresaveThisSession || savedInStorage){
-  unlock();
- } else {
-  // Показываем модалку с таймером
+ if(visitedPresaveThisSession || savedInStorage){ unlock(); } 
+ else {
   modal.classList.add("show");
   modalUnlock.classList.remove("ready");
   modalUnlock.textContent="Проверяем (5)";
   let timeLeft = 5;
-
-  // Если пользователь перейдет по ссылке и вернется, сработает visibilitychange и закроет модалку
   if(checkTimer) clearInterval(checkTimer);
   checkTimer = setInterval(()=>{
     timeLeft--;
-    if(timeLeft > 0) {
-      modalUnlock.textContent = `Проверяем (${timeLeft})`;
-    } else {
+    if(timeLeft > 0) { modalUnlock.textContent = `Проверяем (${timeLeft})`; } 
+    else {
       clearInterval(checkTimer);
       modalUnlock.textContent = "Я подтверждаю";
       modalUnlock.classList.add("ready");
@@ -222,7 +226,6 @@ document.getElementById("unlock").addEventListener("click",()=>{
  }
 });
 
-// Подтверждение в модалке
 modalUnlock.addEventListener("click",()=>{
  modal.classList.remove("show");
  try{localStorage.setItem("radioTeploPresaveVisited","1");}catch(e){}
@@ -235,7 +238,6 @@ function unlock(){
  if(unlocked)return;
  unlocked=true;
  if(checkTimer) clearInterval(checkTimer);
- 
  const prompt=heroGlobe.querySelector(".globe-prompt");
  if(prompt)prompt.textContent="Тапай по шару — закончи свою эпоху";
  const btn=document.getElementById("unlock");
@@ -354,10 +356,26 @@ function finish(){
     audio.currentTime=0;
     audio.play().catch(()=>{});
   }
+  
+  // Показываем карточку
   setTimeout(()=>{document.getElementById("result").classList.add("show");},500);
+  
+  // Сразу после завершения (через 2 сек) скрываем шар и показываем обложку
+  setTimeout(()=>{
+    document.getElementById("heroGlobe").style.display = "none";
+    document.getElementById("releaseCover").style.display = "flex";
+    document.getElementById("hintText").style.display = "none"; // скрываем текст под шаром
+  }, 2000);
 }
 
-document.getElementById("closeResult").onclick=()=>document.getElementById("result").classList.remove("show");
+// Если пользователь закрывает карточку предсказания, всё равно показываем обложку
+document.getElementById("closeResult").onclick=()=>{
+ document.getElementById("result").classList.remove("show");
+ document.getElementById("heroGlobe").style.display = "none";
+ document.getElementById("releaseCover").style.display = "flex";
+ document.getElementById("hintText").style.display = "none";
+};
+
 document.getElementById("soundToggle").onclick=()=>{
  soundOn=!soundOn;
  const a=document.getElementById("track");
