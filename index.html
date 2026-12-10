@@ -22,6 +22,11 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 .lead{max-width:420px;color:#d7c4b0;font-size:15px;line-height:1.8;font-weight:300}
 .countdown{display:flex;gap:13px;margin:30px 0 27px}.time{min-width:56px;padding:10px 12px;border:1px solid #8d654d55;background:#ffffff08;text-align:center;border-radius:3px}.time b{display:block;font:500 28px "Cormorant Garamond",serif;color:#f2d5a4}.time small{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#bca58f}
 .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;padding:16px 22px;border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;cursor:pointer;transition:transform .25s,filter .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#e8c995,#b88751);color:#2a1117;box-shadow:0 8px 30px #0003}.secondary{border:1px solid #d7b77e66;color:#e7d5bf;background:#ffffff05}
+
+/* Новая крупная кнопка-призыв */
+.presave-cta{display:inline-block;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:clamp(18px, 2.5vw, 24px);font-style:italic;color:#f2d5a4;letter-spacing:.05em;border-bottom:1px solid #d7b77e88;padding-bottom:5px;margin-top:25px;transition:color .3s, border-color .3s, text-shadow .3s;cursor:pointer}
+.presave-cta:hover{color:#fff;border-color:#fff;text-shadow:0 0 15px rgba(255,255,255,0.4)}
+
 .globe-stage{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .globe-wrap{position:relative;width:min(100%,560px);aspect-ratio:4/5;cursor:pointer;user-select:none;transition:transform .3s;z-index:1}.globe-wrap:active{transform:scale(.985)}.globe-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 24px 28px #0007)}
 .globe-prompt{position:absolute;bottom:6%;left:0;right:0;text-align:center;z-index:3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e5c89a;text-shadow:0 2px 10px #000}
@@ -58,17 +63,6 @@ footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;co
 @keyframes bgFall{to{transform:translate3d(var(--drift),110vh,0) rotate(240deg)}}
 body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.15;background:radial-gradient(ellipse at 0 0,transparent 45%,#dce9e4 100%),radial-gradient(ellipse at 100% 0,transparent 50%,#dce9e4 100%),radial-gradient(ellipse at 0 100%,transparent 50%,#dce9e4 100%),radial-gradient(ellipse at 100% 100%,transparent 45%,#dce9e4 100%);-webkit-mask-image:linear-gradient(to bottom,transparent 55%,black 100%);mask-image:linear-gradient(to bottom,transparent 55%,black 100%);mix-blend-mode:screen}
 header,main,footer{position:relative;z-index:3}
-
-/* Модалка пресейва */
-.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#15080de6;backdrop-filter:blur(10px);z-index:40;padding:20px}
-.modal.show{display:flex}
-.modal-box{width:min(92vw,440px);background:linear-gradient(160deg,#1e2b23,#0f1813);border:1px solid #d7b77e55;border-radius:4px;padding:28px 24px;text-align:center;color:#e7d5bf;box-shadow:0 20px 60px #000a}
-.modal-box h3{font:italic 600 26px/1.1 "Cormorant Garamond",serif;margin:0 0 12px;color:#f4e6d4}
-.modal-box p{font-size:13px;line-height:1.7;color:#c9b5a2;margin:0 0 18px}
-.modal-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-/* Жесткая блокировка кнопки проверки */
-.timer-btn{opacity:.5;pointer-events:none!important;transition:opacity .3s}
-.timer-btn.ready{opacity:1;pointer-events:auto!important}
 </style>
 </head>
 <body><div id="backgroundSnow" aria-hidden="true"></div>
@@ -83,8 +77,10 @@ header,main,footer{position:relative;z-index:3}
    <div class="time"><b id="days">00</b><small>дней</small></div><div class="time"><b id="hours">00</b><small>часов</small></div><div class="time"><b id="mins">00</b><small>минут</small></div><div class="time"><b id="secs">00</b><small>секунд</small></div>
   </div>
   <div class="eyebrow" style="margin-bottom:18px">До конца эпох осталось…</div>
-  <div class="actions"><a class="btn primary" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">Сохранить песню ↗</a><button class="btn secondary" id="unlock">Я сделал пресейв</button></div>
-  <p style="font-size:10px;color:#a88f79;margin-top:13px">Сохрани трек — и открой своё предсказание.</p>
+  
+  <!-- НОВАЯ ССЫЛКА-ПРИЗЫВ (вместо кнопок) -->
+  <a class="presave-cta" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">СОХРАНИ ТРЕК И ОТКРОЙ СВОЕ ПРЕДСКАЗАНИЕ ↗</a>
+  
  </div>
  <div class="globe-stage" id="heroStage">
   <div class="globe-wrap" id="heroGlobe" role="button" tabindex="0" aria-label="Снежный шар — встряхнуть">
@@ -132,19 +128,6 @@ header,main,footer{position:relative;z-index:3}
  <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button></div></div>
 </div>
 
-<!-- Модалка пресейва -->
-<div class="modal" id="presaveModal">
- <div class="modal-box">
-  <h3>Идет проверка...</h3>
-  <p id="modalStatusText">Пожалуйста, подождите. Мы проверяем, перешли ли вы на страницу пресейва.</p>
-  <div class="modal-actions">
-   <a class="btn primary" href="https://band.link/konecepoh" target="_blank" rel="noopener">Открыть пресейв ↗</a>
-   <button class="btn secondary timer-btn" id="modalUnlock">Проверяем...</button>
-   <button class="btn secondary" id="modalClose">Закрыть</button>
-  </div>
- </div>
-</div>
-
 <audio id="track" src="assets/track-fragment.mp3" preload="metadata" loop></audio><button class="sound-toggle" id="soundToggle" aria-label="Выключить звук">ЗВУК ВКЛ ●</button>
 <footer><strong>RADIO TEPLO</strong> · КОНЕЦ ЭПОХ · 18.12.2026<br><span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span></footer>
 
@@ -179,14 +162,11 @@ const predictions=[
 ];
 
 let unlocked=false,progress=0,done=false,cardIndex=0,soundOn=true;
-let visitedPresaveThisSession=false;
-let checkTimer=null;
 
 const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
 const meter=document.getElementById("meter"),meterFill=document.getElementById("meterFill"),meterText=document.getElementById("meterText");
 const gameSnowEl=document.getElementById("gameSnow"),heroSnowEl=document.getElementById("heroSnow");
 const heroGlow=document.getElementById("heroGlow"),gameGlow=document.getElementById("gameGlow");
-const modal=document.getElementById("presaveModal"),modalUnlock=document.getElementById("modalUnlock"),modalStatusText=document.getElementById("modalStatusText");
 
 // ==== Снег ====
 function createBackgroundSnow(){const bg=document.getElementById("backgroundSnow");if(!bg)return;bg.innerHTML="";for(let i=0;i<48;i++){const f=document.createElement("i");f.className="bg-flake";f.style.left=Math.random()*100+"%";f.style.width=f.style.height=(1+Math.random()*3)+"px";f.style.setProperty("--op",(.18+Math.random()*.55));f.style.setProperty("--drift",(Math.random()*90-45)+"px");f.style.animationDuration=(12+Math.random()*22)+"s";f.style.animationDelay=(-Math.random()*30)+"s";bg.appendChild(f);}}
@@ -194,70 +174,31 @@ createBackgroundSnow();
 function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
 createSnow(heroSnowEl,120);createSnow(gameSnowEl,180);
 
-// ==== ЛОГИКА ПРЕСЕЙВА (ЖЕСТКАЯ ЗАЩИТА) ====
+// ==== ЛОГИКА ПРЕСЕЙВА (МГНОВЕННЫЙ ДОСТУП) ====
+// Как только человек кликает на ссылку-призыв:
 document.getElementById("presaveLink").addEventListener("click",()=>{
- visitedPresaveThisSession=true;
- document.getElementById("unlock").textContent="Я сохранил песню — открыть шар";
+  unlock(); // Игра открывается моментально
 });
 
+// Если он вернется на вкладку, просто фокусируемся на игре
 document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState === "visible" && visitedPresaveThisSession) {
-  if(!unlocked) {
-   unlock(); 
-   if(modal.classList.contains("show")) modal.classList.remove("show");
-  }
+ if(document.visibilityState === "visible" && unlocked) {
+   document.getElementById("game").scrollIntoView({behavior:"smooth"});
  }
 });
-
-document.getElementById("unlock").addEventListener("click",()=>{
- if(unlocked)return;
- let savedInStorage=false;
- try{savedInStorage=localStorage.getItem("radioTeploPresaveVisited")==="1";}catch(e){}
- 
- if(visitedPresaveThisSession || savedInStorage){
-  unlock();
- } else {
-  modal.classList.add("show");
-  modalUnlock.classList.remove("ready");
-  modalUnlock.textContent="Проверяем (5)";
-  let timeLeft = 5;
-  
-  if(checkTimer) clearInterval(checkTimer);
-  checkTimer = setInterval(()=>{
-    timeLeft--;
-    if(timeLeft > 0) { 
-      modalUnlock.textContent = `Проверяем (${timeLeft})`; 
-    } else {
-      clearInterval(checkTimer);
-      modalUnlock.textContent = "Я подтверждаю";
-      modalUnlock.classList.add("ready"); // Теперь кнопка станет кликабельной
-      modalStatusText.textContent = "Если вы действительно сохранили песню, нажмите кнопку ниже.";
-    }
-  }, 1000);
- }
-});
-
-// Эта функция сработает только если кнопка активна (через 5 секунд)
-modalUnlock.addEventListener("click",()=>{
- if(!modalUnlock.classList.contains("ready")) return; // Дополнительная страховка
- modal.classList.remove("show");
- try{localStorage.setItem("radioTeploPresaveVisited","1");}catch(e){}
- unlock();
-});
-
-document.getElementById("modalClose").addEventListener("click",()=>{if(checkTimer)clearInterval(checkTimer);modal.classList.remove("show");});
-modal.addEventListener("click",e=>{if(e.target===modal){if(checkTimer)clearInterval(checkTimer);modal.classList.remove("show");}});
 
 function unlock(){
  if(unlocked)return;
  unlocked=true;
- if(checkTimer) clearInterval(checkTimer);
  const prompt=heroGlobe.querySelector(".globe-prompt");
  if(prompt)prompt.textContent="Тапай по шару — закончи свою эпоху";
- const btn=document.getElementById("unlock");
- btn.textContent="Шар открыт ✓";btn.disabled=true;
  document.getElementById("game").classList.add("active");
- document.getElementById("game").scrollIntoView({behavior:"smooth"});
+ 
+ // Плавно скроллим к игре вниз
+ setTimeout(()=>{
+    document.getElementById("game").scrollIntoView({behavior:"smooth"});
+ }, 100);
+
  stage.classList.add("hot");
  heroGlobe.addEventListener("click",tap);
  heroGlobe.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap();}});
@@ -371,17 +312,14 @@ function finish(){
     audio.play().catch(()=>{});
   }
   
-  // Показываем карточку
   setTimeout(()=>{document.getElementById("result").classList.add("show");},500);
   
-  // Через 2 секунды после завершения скрываем ИГРОВОЙ шар и показываем обложку
   setTimeout(()=>{
     document.getElementById("gameGlobeWrap").style.display = "none";
     document.getElementById("gameReleaseCover").style.display = "flex";
   }, 2000);
 }
 
-// Если пользователь закрывает карточку предсказания, всё равно показываем обложку на месте игрового шара
 document.getElementById("closeResult").onclick=()=>{
  document.getElementById("result").classList.remove("show");
  document.getElementById("gameGlobeWrap").style.display = "none";
