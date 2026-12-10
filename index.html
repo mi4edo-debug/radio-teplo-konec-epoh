@@ -35,9 +35,29 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}footer strong{color:#d8b98d}
 @media(max-width:760px){header{padding:20px 22px}.hero{grid-template-columns:1fr;padding:25px 23px 38px;gap:0;min-height:auto}.copy{text-align:center}.lead{margin:auto}.countdown{justify-content:center}.actions{justify-content:center}.globe-stage{min-height:0;margin:8px auto 0;width:min(100%,440px)}.globe-wrap{width:100%;aspect-ratio:4/5}.stand-inscription{bottom:9%;font-size:10px}.hint{margin:0;padding:0 20px 50px}.section{padding:65px 25px}.card{width:min(100%,370px);padding:22px}.card-main{font-size:32px}.card-body{font-size:12px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Global cinematic snowfall + delicate animated frost */
+#siteSnow{position:fixed;inset:0;z-index:11;pointer-events:none;overflow:hidden;opacity:.72}
+.site-flake{position:absolute;top:-12px;left:var(--left);width:var(--size);height:var(--size);border-radius:50%;background:#fff9f0;box-shadow:0 0 5px #fff7;opacity:var(--opacity);animation:siteFall var(--duration) linear var(--delay) infinite}
+@keyframes siteFall{to{transform:translate3d(var(--drift),110vh,0)}}
+.frost{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.27;mix-blend-mode:screen;background:
+radial-gradient(ellipse at 3% 4%,#e5f0ed55 0,transparent 19%),
+radial-gradient(ellipse at 96% 3%,#dcebe655 0,transparent 17%),
+radial-gradient(ellipse at 1% 94%,#dcebe644 0,transparent 15%),
+radial-gradient(ellipse at 98% 95%,#dcebe644 0,transparent 16%);
+mask-image:radial-gradient(ellipse at center,transparent 53%,#000 100%);
+animation:frostPulse 9s ease-in-out infinite alternate}
+@keyframes frostPulse{from{opacity:.18;filter:blur(0)}to{opacity:.34;filter:blur(1px)}}
+.globe-wrap,.game-globe{isolation:isolate}
+.globe-art{position:relative;z-index:1}
+.stand-inscription{left:17%;right:17%;bottom:11.5%;font:700 clamp(14px,3.3vw,23px)/1.12 Manrope,Arial,sans-serif;letter-spacing:.015em;color:#d9b56b;text-shadow:0 1px 0 #fff2,0 -1px 1px #5d4322,1px 0 1px #6b4b22,-1px 0 1px #6b4b22,0 2px 5px #4b321b;mix-blend-mode:normal;transform:translateY(0);pointer-events:none}
+@media(max-width:600px){.globe-stage{min-height:0}.globe-wrap{width:min(100%,430px);aspect-ratio:4/5}.stand-inscription{left:15%;right:15%;bottom:10.5%;font-size:clamp(13px,3.7vw,18px);line-height:1.05;letter-spacing:0}.globe-prompt{bottom:-1%;font-size:9px}}
+.card-main{top:34%;left:10%;width:80%;height:18%;display:flex;align-items:center;justify-content:center;padding:0 3%;font-size:clamp(20px,3.5vw,33px);line-height:1.04;text-align:center;overflow:hidden;word-break:normal;overflow-wrap:anywhere}
+.card-body{top:55%;left:12%;width:76%;height:29%;display:flex;align-items:center;justify-content:center;padding:0 2%;font-size:clamp(12px,1.7vw,16px);line-height:1.35;text-align:center;overflow:hidden;overflow-wrap:anywhere}
+#unlock[disabled]{opacity:.45;cursor:not-allowed}
 </style>
 </head>
-<body>
+<body><div id="siteSnow" aria-hidden="true"></div><div class="frost" aria-hidden="true"></div>
 <header><div class="brand">RADIO TEPLO</div><div class="release">НОВЫЙ СИНГЛ · 18.12.2026</div></header>
 <main>
 <section class="hero">
@@ -49,7 +69,7 @@ footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;co
    <div class="time"><b id="days">00</b><small>дней</small></div><div class="time"><b id="hours">00</b><small>часов</small></div><div class="time"><b id="mins">00</b><small>минут</small></div><div class="time"><b id="secs">00</b><small>секунд</small></div>
   </div>
   <div class="eyebrow" style="margin-bottom:18px">До конца эпох осталось…</div>
-  <div class="actions"><a class="btn primary" href="https://band.link/konecepoh" target="_blank" rel="noopener">Сохранить песню ↗</a><button class="btn secondary" id="unlock">Я сделал пресейв</button></div>
+  <div class="actions"><a class="btn primary" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">Сохранить песню ↗</a><button class="btn secondary" id="unlock" disabled>Я сделал пресейв</button></div>
   <p style="font-size:10px;color:#a88f79;margin-top:13px">Сохрани трек — и открой своё предсказание.</p>
  </div>
  <div class="globe-stage" id="heroStage">
@@ -103,6 +123,10 @@ const predictions=[
 ];
 let unlocked=false,progress=0,done=false,cardIndex=0,soundOn=true;
 const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
+function makeSiteSnow(){const layer=document.getElementById("siteSnow");for(let i=0;i<75;i++){const f=document.createElement("i");f.className="site-flake";f.style.setProperty("--left",Math.random()*100+"%");f.style.setProperty("--size",(1.5+Math.random()*3.2)+"px");f.style.setProperty("--opacity",(.18+Math.random()*.55));f.style.setProperty("--duration",(9+Math.random()*16)+"s");f.style.setProperty("--delay",(-Math.random()*22)+"s");f.style.setProperty("--drift",(Math.random()*100-50)+"px");layer.appendChild(f);}}
+makeSiteSnow();
+let audioCtx=null;
+function crunch(){if(!soundOn)return;try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const n=Math.floor(audioCtx.sampleRate*.11),buf=audioCtx.createBuffer(1,n,audioCtx.sampleRate),d=buf.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/n,2);const src=audioCtx.createBufferSource(),filter=audioCtx.createBiquadFilter(),gain=audioCtx.createGain();src.buffer=buf;filter.type="lowpass";filter.frequency.value=1200+Math.random()*500;gain.gain.value=.16;src.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);src.start();}catch(e){}}
 function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
 createSnow(document.getElementById("heroSnow"),100);createSnow(document.getElementById("gameSnow"),150);
 function unlock(){
@@ -116,7 +140,9 @@ function unlock(){
  setTimeout(()=>game.scrollIntoView({behavior:"smooth",block:"start"}),80);
  stage.classList.add("hot");
 }
-document.getElementById("unlock").addEventListener("click",unlock);
+let presaveClicked=false;
+document.getElementById("presaveLink").addEventListener("click",()=>{presaveClicked=true;document.getElementById("unlock").disabled=false;document.getElementById("unlock").textContent="Я сохранил песню — открыть шар";});
+document.getElementById("unlock").addEventListener("click",()=>{if(!presaveClicked)return;unlock();});
 let idleDrain=setInterval(()=>{
  if(unlocked&&!done&&progress>0){
   progress=Math.max(0,progress-.10);
@@ -127,11 +153,12 @@ let idleDrain=setInterval(()=>{
 function tap(){
  if(!unlocked||done)return;
  progress=Math.min(100,progress+1.45);
+ crunch();try{if(navigator.vibrate)navigator.vibrate(progress>92?35:12);}catch(e){}
  document.getElementById("meterFill").style.width=progress+"%";
  document.getElementById("meterText").textContent=Math.floor(progress)+"% · "+(progress<35?"Снег просыпается":progress<70?"Метель усиливается":"Шар сияет всё ярче");
  gameGlobe.style.transform=`scale(${1+Math.random()*.018}) rotate(${Math.random()*1.2-.6}deg)`;
  const snow=document.getElementById("gameSnow");
- for(let j=0;j<18+Math.floor(progress/2);j++){
+ for(let j=0;j<30+Math.floor(progress*1.8);j++){
   let f=document.createElement("i");f.className="flake";
   f.style.left=Math.random()*100+"%";f.style.top="-5px";
   f.style.setProperty("--x",Math.random()*100+"%");
@@ -140,10 +167,10 @@ function tap(){
   f.style.width=f.style.height=(2+Math.random()*4)+"px";
   snow.appendChild(f);
  }
- while(snow.children.length>420)snow.firstChild.remove();
+ while(snow.children.length>950)snow.firstChild.remove();
  stage.classList.add("hot");
  document.getElementById("heroProgress").style.strokeDashoffset=1000-(progress*10);
- snow.style.opacity=Math.min(1,.45+progress/180);
+ snow.style.opacity=Math.min(1,.58+progress/140);
  snow.style.filter=`blur(${Math.max(0,1.4-progress/80)}px)`;
  if(progress>=100)finish();
 }
@@ -157,7 +184,8 @@ async function renderCard(){
  const template=new Image();template.src="assets/prediction-template.webp";await new Promise((resolve,reject)=>{template.onload=resolve;template.onerror=reject;});x.drawImage(template,0,0,1254,1254);
  x.textAlign="center";x.fillStyle="#21170f";x.font="600 25px Manrope";
  function wrap(text,font,maxWidth,lineHeight,startY){x.font=font;const words=text.split(/\s+/),lines=[];let line="";for(const word of words){const test=(line+" "+word).trim();if(x.measureText(test).width>maxWidth&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);let y=startY-(lines.length*lineHeight)/2+lineHeight*.8;for(const t of lines){x.fillText(t,627,y);y+=lineHeight;}}
- wrap(p[0],"italic 600 58px Georgia",880,66,535);
+ function fitLines(text,maxW,maxLines,startY,maxFont,minFont,lineH,fontStyle){let size=maxFont,lines=[];do{size--;x.font=`${fontStyle} ${size}px Georgia`;lines=[];let line="";for(const word of text.split(/\\s+/)){const test=(line+" "+word).trim();if(x.measureText(test).width>maxW&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);}while((lines.length>maxLines||lines.some(t=>x.measureText(t).width>maxW))&&size>minFont);let y=startY-(lines.length*lineH)/2+lineH*.8;for(const t of lines){x.fillText(t,627,y);y+=lineH;}}
+ fitLines(p[0],850,2,535,58,34,58,"italic 600");
  x.strokeStyle="#8b2924";x.lineWidth=5;x.beginPath();x.moveTo(470,630);x.quadraticCurveTo(625,600,780,625);x.stroke();
  let bodyFont=31,bodyLines=0;do{bodyFont-=1; x.font=`500 ${bodyFont}px Georgia`;const words=p[1].split(/\\s+/);let line="",lines=[];for(const word of words){const test=(line+" "+word).trim();if(x.measureText(test).width>760&&line){lines.push(line);line=word;}else line=test;}if(line)lines.push(line);bodyLines=lines.length;}while(bodyLines>3&&bodyFont>17);wrap(p[1],`500 ${bodyFont}px Georgia`,760,Math.round(bodyFont*1.42),805);return c;
 }
