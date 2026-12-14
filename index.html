@@ -5,18 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#210d12">
 <meta name="description" content="Встряхни свою эпоху. Новая песня RADIO TEPLO — Конец эпох. Пресейв и новогоднее предсказание.">
- <!-- Open Graph мета-теги -->
+
+<!-- Open Graph (предпросмотр ссылки) -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mi4edo-debug.github.io/radio-teplo-konec-epoh/">
 <meta property="og:title" content="КОНЕЦ ЭПОХ — RADIO TEPLO">
 <meta property="og:description" content="Встряхни свою эпоху. Сохрани трек и открой своё новогоднее предсказание на 2027 год.">
-<meta property="og:image" content="https://mi4edo-debug.github.io/radio-teplo-konec-epoh/assets/preveiw.jpg">
+<meta property="og:image" content="https://mi4edo-debug.github.io/radio-teplo-konec-epoh/assets/cover.PNG">
 
-<!-- Twitter Cards мета-теги -->
+<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="КОНЕЦ ЭПОХ — RADIO TEPLO">
 <meta name="twitter:description" content="Встряхни свою эпоху. Сохрани трек и открой своё новогоднее предсказание на 2027 год.">
-<meta name="twitter:image" content="https://mi4edo-debug.github.io/radio-teplo-konec-epoh/assets/preview.jpg">
+<meta name="twitter:image" content="https://mi4edo-debug.github.io/radio-teplo-konec-epoh/assets/cover.PNG">
+
 <title>Конец эпох — RADIO TEPLO</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,20 +37,20 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 .countdown{display:flex;gap:13px;margin:30px 0 27px}.time{min-width:56px;padding:10px 12px;border:1px solid #8d654d55;background:#ffffff08;text-align:center;border-radius:3px}.time b{display:block;font:500 28px "Cormorant Garamond",serif;color:#f2d5a4}.time small{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#bca58f}
 .actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;padding:16px 22px;border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;cursor:pointer;transition:transform .25s,filter .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#e8c995,#b88751);color:#2a1117;box-shadow:0 8px 30px #0003}.secondary{border:1px solid #d7b77e66;color:#e7d5bf;background:#ffffff05}
 
-/* Новая крупная кнопка-призыв */
-.presave-cta{display:inline-block;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:clamp(18px, 2.5vw, 24px);font-style:italic;color:#f2d5a4;letter-spacing:.05em;border-bottom:1px solid #d7b77e88;padding-bottom:5px;margin-top:25px;transition:color .3s, border-color .3s, text-shadow .3s;cursor:pointer}
-.presave-cta:hover{color:#fff;border-color:#fff;text-shadow:0 0 15px rgba(255,255,255,0.4)}
+/* Крупная ссылка-призыв */
+.presave-cta{display:inline-block;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,24px);font-style:italic;color:#f2d5a4;letter-spacing:.05em;border-bottom:1px solid #d7b77e88;padding-bottom:5px;margin-top:25px;transition:color .3s,border-color .3s,text-shadow .3s;cursor:pointer}
+.presave-cta:hover{color:#fff;border-color:#fff;text-shadow:0 0 15px rgba(255,255,255,.4)}
 
 .globe-stage{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
 .globe-wrap{position:relative;width:min(100%,560px);aspect-ratio:4/5;cursor:pointer;user-select:none;transition:transform .3s;z-index:1}.globe-wrap:active{transform:scale(.985)}.globe-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 24px 28px #0007)}
 .globe-prompt{position:absolute;bottom:6%;left:0;right:0;text-align:center;z-index:3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e5c89a;text-shadow:0 2px 10px #000}
 
 /* Слой снега */
-.snow-overlay{position:absolute;inset:15% 14% 25%;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen;transition:opacity .3s ease, filter .3s ease}
-.flake{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 5px #fff, 0 0 10px #fff;animation:drift var(--d) linear infinite;opacity:var(--o)}
+.snow-overlay{position:absolute;inset:15% 14% 25%;border-radius:50%;overflow:hidden;pointer-events:none;mix-blend-mode:screen;transition:opacity .3s ease,filter .3s ease}
+.flake{position:absolute;width:3px;height:3px;background:#fff;border-radius:50%;box-shadow:0 0 5px #fff,0 0 10px #fff;animation:drift var(--d) linear infinite;opacity:var(--o)}
 @keyframes drift{from{transform:translate3d(var(--x),-15px,0) rotate(0)}to{transform:translate3d(calc(var(--x) + 35px),390px,0) rotate(360deg)}}
 
-.globe-glow{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:calc(var(--glow,0) * .9);transition:opacity .35s ease;background:radial-gradient(circle at 50% 62%, #ffd98a 0%, #ffb347 18%, transparent 42%),radial-gradient(circle at 46% 60%, #fff2cc 0%, transparent 22%);filter:blur(18px);border-radius:50%;-webkit-mask-image:radial-gradient(circle at 50% 62%, black 0%, black 28%, transparent 60%);mask-image:radial-gradient(circle at 50% 62%, black 0%, black 28%, transparent 60%)}
+.globe-glow{position:absolute;inset:0;pointer-events:none;z-index:2;mix-blend-mode:screen;opacity:calc(var(--glow,0) * .9);transition:opacity .35s ease;background:radial-gradient(circle at 50% 62%,#ffd98a 0%,#ffb347 18%,transparent 42%),radial-gradient(circle at 46% 60%,#fff2cc 0%,transparent 22%);filter:blur(18px);border-radius:50%;-webkit-mask-image:radial-gradient(circle at 50% 62%,black 0%,black 28%,transparent 60%);mask-image:radial-gradient(circle at 50% 62%,black 0%,black 28%,transparent 60%)}
 .globe-wrap.lit .globe-art{filter:drop-shadow(0 24px 28px #0007) brightness(calc(1 + var(--glow,0)*.22)) contrast(calc(1 + var(--glow,0)*.08))}
 
 .hint{text-align:center;color:#bba18a;font-size:11px;letter-spacing:.08em;margin-top:-20px;padding-bottom:42px}
@@ -56,8 +58,8 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 #game{display:none;max-width:900px;margin:auto;padding:40px 6vw 80px;text-align:center}#game.active{display:block}.game-title{font:italic 500 48px "Cormorant Garamond",serif}.game-sub{color:#c8b4a0;font-size:13px;line-height:1.7}.game-globe{width:min(100%,480px);margin:15px auto 0;position:relative;cursor:pointer;touch-action:manipulation}.game-globe img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 22px 30px #0008)}.meter{height:4px;background:#ffffff18;max-width:420px;margin:25px auto 12px;border-radius:9px;overflow:hidden}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b98c57,#ffe7b4);transition:width .2s}.meter-caption{font-size:10px;letter-spacing:.16em;color:#d8bb91;text-transform:uppercase}.game-cta{margin-top:24px}
 .flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}.flash.go{animation:flash .9s ease-out}@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
 .result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#15080ddf;backdrop-filter:blur(12px);z-index:30;padding:20px;overflow:auto}.result.show{display:flex}.card{width:min(92vw,520px);aspect-ratio:1/1;background:#d1b595 url("assets/prediction-template.webp.PNG") center/100% 100% no-repeat;position:relative;box-shadow:0 20px 80px #0009;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#201710;padding:26px;text-align:center;overflow:hidden}
-.card-main{font:italic 700 clamp(16px,3.2vw,32px)/1.15 "Cormorant Garamond",serif;position:absolute;top:38%;left:18%;width:64%;height:18%;margin:0;color:#201710;display:flex;align-items:center;justify-content:center;overflow:hidden;overflow-wrap:anywhere;word-break:normal;hyphens:auto;text-wrap:pretty;padding:0 2%;}
-.card-body{font:500 clamp(10px,1.8vw,16px)/1.4 "Cormorant Garamond",serif;position:absolute;top:58%;left:20%;width:60%;height:24%;max-height:24%;color:#201710;overflow:hidden;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;padding:0 2%;display:flex;align-items:center;justify-content:center;}
+.card-main{font:italic 700 clamp(16px,3.2vw,32px)/1.15 "Cormorant Garamond",serif;position:absolute;top:38%;left:18%;width:64%;height:18%;margin:0;color:#201710;display:flex;align-items:center;justify-content:center;overflow:hidden;overflow-wrap:anywhere;word-break:normal;hyphens:auto;text-wrap:pretty;padding:0 2%}
+.card-body{font:500 clamp(10px,1.8vw,16px)/1.4 "Cormorant Garamond",serif;position:absolute;top:58%;left:20%;width:60%;height:24%;max-height:24%;color:#201710;overflow:hidden;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;padding:0 2%;display:flex;align-items:center;justify-content:center}
 .result-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}.result-actions .btn{padding:13px 16px}.sound-toggle{position:fixed;right:18px;bottom:18px;z-index:25;background:#18251dcc;border:1px solid #d7b77e66;color:#e7d5bf;padding:10px 13px;font:600 9px Manrope,sans-serif;letter-spacing:.12em;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px)}.close{position:absolute;top:20px;right:20px;border:1px solid #ffffff44;color:#f4e5ce;background:#ffffff0c;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px}
 footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}footer strong{color:#d8b98d}
 
@@ -78,7 +80,7 @@ header,main,footer{position:relative;z-index:3}
 </style>
 </head>
 <body><div id="backgroundSnow" aria-hidden="true"></div>
-<header><div class="brand">RADIO TEPLO</div><div class="release">НОВЫЙ СИНГЛ · 18.12.2026</div></header>
+<header><div class="brand">RADIO TEPLO</div><div class="release">НОВЫЙ СИНГЛ • 18.12.2026</div></header>
 <main>
 <section class="hero">
  <div class="copy">
@@ -89,10 +91,7 @@ header,main,footer{position:relative;z-index:3}
    <div class="time"><b id="days">00</b><small>дней</small></div><div class="time"><b id="hours">00</b><small>часов</small></div><div class="time"><b id="mins">00</b><small>минут</small></div><div class="time"><b id="secs">00</b><small>секунд</small></div>
   </div>
   <div class="eyebrow" style="margin-bottom:18px">До конца эпох осталось…</div>
-  
-  <!-- НОВАЯ ССЫЛКА-ПРИЗЫВ (вместо кнопок) -->
   <a class="presave-cta" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">СОХРАНИ ТРЕК И ОТКРОЙ СВОЕ ПРЕДСКАЗАНИЕ ↗</a>
-  
  </div>
  <div class="globe-stage" id="heroStage">
   <div class="globe-wrap" id="heroGlobe" role="button" tabindex="0" aria-label="Снежный шар — встряхнуть">
@@ -103,7 +102,7 @@ header,main,footer{position:relative;z-index:3}
   </div>
  </div>
 </section>
-<div class="hint">18 ДЕКАБРЯ · RADIO TEPLO</div>
+<div class="hint">18 ДЕКАБРЯ • RADIO TEPLO</div>
 <section class="section" id="about">
  <div class="eyebrow">Маленькое новогоднее чудо</div>
  <h2>Какую эпоху ты готов закончить?</h2>
@@ -113,8 +112,7 @@ header,main,footer{position:relative;z-index:3}
 </section>
 <section id="game">
  <div class="eyebrow">Твой личный ритуал</div><h2 class="game-title">Встряхни свою эпоху</h2><p class="game-sub">Тапай по шару. Чем чаще — тем сильнее метель.<br>Когда снег заполнит шар, плохая эпоха останется в прошлом.</p>
- 
- <!-- Игровой шар (скрывается после игры) -->
+
  <div id="gameGlobeWrap">
    <div class="game-globe" id="gameGlobe" role="button" tabindex="0" aria-label="Встряхнуть снежный шар">
      <img src="assets/snowglobe-premium-clean.png" alt="Встряхни снежный шар">
@@ -122,14 +120,14 @@ header,main,footer{position:relative;z-index:3}
      <div class="snow-overlay" id="gameSnow"></div>
    </div>
    <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
-   <div class="meter-caption" id="meterText" aria-live="polite">0% · Встряхни шар</div>
+   <div class="meter-caption" id="meterText" aria-live="polite">0% • Встряхни шар</div>
    <button class="btn primary game-cta" id="tapButton">Встряхнуть ✦</button>
  </div>
 
- <!-- Обложка (показывается вместо шара) -->
  <div class="game-release-cover" id="gameReleaseCover">
    <img src="assets/cover.PNG" alt="Обложка песни Конец эпох">
    <p>Все только начинается</p>
+   <button class="btn primary" id="replayCover">Ещё предсказание ✦</button>
  </div>
 </section>
 </main>
@@ -137,11 +135,11 @@ header,main,footer{position:relative;z-index:3}
 <div class="result" id="result">
  <button class="close" id="closeResult" aria-label="Закрыть">×</button>
  <div><div class="card" id="predictionCard"><div class="card-main" id="predictionTitle">Пришёл конец эпохи тревог.</div><div class="card-body" id="predictionBody">В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным.</div></div>
- <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button></div></div>
+ <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button><button class="btn secondary" id="replayCard">Гадать ещё раз</button></div></div>
 </div>
 
 <audio id="track" src="assets/track-fragment.mp3" preload="metadata" loop></audio><button class="sound-toggle" id="soundToggle" aria-label="Выключить звук">ЗВУК ВКЛ ●</button>
-<footer><strong>RADIO TEPLO</strong> · КОНЕЦ ЭПОХ · 18.12.2026<br><span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span></footer>
+<footer><strong>RADIO TEPLO</strong> • КОНЕЦ ЭПОХ • 18.12.2026<br><span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span></footer>
 
 <script>
 // ==== Countdown ====
@@ -157,7 +155,7 @@ function tick(){
 }
 tick();setInterval(tick,1000);
 
-// ==== Predictions ====
+// ==== Predictions (70 штук) ====
 const predictions=[
 ["Пришёл конец эпохи тревог.","В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным."],
 ["Пришёл конец эпохи сомнений в себе.","В 2027 году ты удивишься, как далеко можешь зайти, если перестанешь просить у себя разрешения."],
@@ -170,32 +168,123 @@ const predictions=[
 ["Пришёл конец эпохи маленьких мечтаний.","Ты разрешишь себе хотеть больше. И сделаешь первый шаг к тому, что раньше казалось слишком смелым."],
 ["Пришёл конец эпохи бесконечного контроля.","Не всё нужно удерживать. Самое хорошее иногда приходит, когда ты наконец отпускаешь."],
 ["Пришёл конец эпохи грусти по прошлому.","Однажды ты оглянешься и поймёшь: лучшее не осталось позади. Оно просто ещё не случилось."],
-["Пришёл конец эпохи жизни на паузе.","Новый год принесёт повод выйти из дома, сказать «да» и снова почувствовать себя живым."]
+["Пришёл конец эпохи жизни на паузе.","Новый год принесёт повод выйти из дома, сказать «да» и снова почувствовать себя живым."],
+
+["Пришёл конец эпохи денежных страхов.","Деньги перестанут быть источником постоянного напряжения. Ты начнёшь видеть возможности и спокойно выбирать свои."],
+["Пришёл конец эпохи долгов и вечного «до зарплаты».","Долги начнут уходить по одному. Впереди — ощущение свободы, когда зарплата снова становится твоей."],
+["Пришёл конец эпохи маленьких доходов.","Твой доход начнёт расти вместе с твоей смелостью. Однажды ты назовёшь цену, которая не будет казаться странной."],
+["Пришёл конец эпохи финансовой зависимости.","Ты перестанешь ждать разрешения на собственную жизнь. Свои деньги станут твоей тихой опорой."],
+
+["Пришёл конец эпохи любви, в которой приходится заслуживать.","Впереди любовь, где тебя выбирают без условий. Там не нужно быть удобным, чтобы тебя не оставили."],
+["Пришёл конец эпохи страха близости.","Ты разрешишь себе подпустить человека ближе. Окажется, что близость — это не потеря себя, а новая опора."],
+["Пришёл конец эпохи предательства и сомнений в людях.","Старая боль перестанет определять твои решения. Ты снова начнёшь доверять — но уже выбирая людей внимательнее."],
+["Пришёл конец эпохи отношений по привычке.","Ты честно посмотришь на отношения, которые давно не греют. И выберешь жизнь, в которой есть настоящая нежность."],
+["Пришёл конец эпохи одиночества среди людей.","Ты перестанешь чувствовать себя чужим в собственной жизни. Рядом появятся люди, с которыми можно молчать без напряжения."],
+["Пришёл конец эпохи дружбы в одну сторону.","Дружба, в которой ты тянул всё один, останется в прошлом. Впереди отношения, где тепло приходит с обеих сторон."],
+
+["Пришёл конец эпохи работы, которая выжимает.","Работа перестанет забирать последние силы. Впереди место, где твой труд замечают и где хочется возвращаться."],
+["Пришёл конец эпохи страха перемен.","Перемены окажутся не обрывом, а дверью. Ты сделаешь шаг и удивишься, как быстро появится земля под ногами."],
+["Пришёл конец эпохи бесконечного «потом».","То, что ты годами откладывал, наконец сдвинется с места. Первый маленький шаг окажется сильнее долгих сомнений."],
+["Пришёл конец эпохи внутреннего критика.","Внутренний голос перестанет говорить «ты недостаточно». Однажды он скажет: «ты уже справляешься»."],
+["Пришёл конец эпохи угодничества.","Ты перестанешь заслуживать любовь хорошим поведением. Твоё «нет» станет границей, а не предательством."],
+["Пришёл конец эпохи сравнения с другими.","Чужие успехи перестанут отнимать у тебя радость. Ты поймёшь: у каждого свой маршрут, и твой тоже хорош."],
+["Пришёл конец эпохи синдрома самозванца.","Ты перестанешь ждать, когда тебя разоблачат. Твои знания и опыт окажутся настоящими — и этого достаточно."],
+
+["Пришёл конец эпохи тревоги за здоровье.","Тревога за здоровье начнёт отступать. Впереди спокойные дни, внимательное тело и больше доверия к себе."],
+["Пришёл конец эпохи привычек, которые забирают силы.","Привычки, которые забирали силы, начнут слабеть. Ты найдёшь замену, которая будет возвращать тебя к себе."],
+["Пришёл конец эпохи бессонных ночей.","Ночь перестанет быть временем тревожных мыслей. Сон вернётся мягко, а утро — с ощущением, что ты отдохнул."],
+["Пришёл конец эпохи эмоционального выгорания.","Выгорание отпустит постепенно. Ты снова почувствуешь интерес к тому, что раньше казалось пустым."],
+
+["Пришёл конец эпохи чувства вины перед семьёй.","Чувство вины перед семьёй перестанет управлять тобой. Ты научишься любить, не теряя себя."],
+["Пришёл конец эпохи жизни по родительскому сценарию.","Ты перестанешь жить по чужому сценарию. Однажды выберешь свою дорогу и поймёшь: это не предательство."],
+["Пришёл конец эпохи страха ответственности.","Ответственность перестанет пугать. Ты обнаружишь, что можешь выдерживать больше, чем думал, и не остаёшься один."],
+
+["Пришёл конец эпохи жизни без путешествий.","В твоей жизни появятся дороги, которые давно ждали. Одна поездка изменит не столько маршрут, сколько взгляд."],
+["Пришёл конец эпохи съёмных стен и неустроенности.","Ощущение временного дома начнёт уходить. Впереди место, где тебе захочется распаковать вещи и остаться."],
+
+["Пришёл конец эпохи творческой блокировки.","Творческий блок окажется паузой, а не концом. Идеи вернутся — сначала тихо, потом целым потоком."],
+["Пришёл конец эпохи ожидания вдохновения.","Ты перестанешь ждать вдохновения, чтобы начать. Оно придёт прямо в процессе — вместе с первым смелым штрихом."],
+["Пришёл конец эпохи «уже поздно учиться».","Мысль «уже поздно учиться» потеряет власть. Впереди новое дело, в котором ты снова почувствуешь себя учеником и автором."],
+
+["Пришёл конец эпохи размытых границ.","Ты начнёшь замечать, где заканчиваешься ты и начинаются чужие желания. Границы станут не стеной, а заботой."],
+["Пришёл конец эпохи вечного «да» через силу.","Ты перестанешь говорить «да» через силу. Твоё «нет» освободит место для того, что действительно твоё."],
+["Пришёл конец эпохи отдыха с чувством вины.","Отдых перестанет казаться чем-то заслуженным. Ты разрешишь себе останавливаться без оправданий."],
+
+["Пришёл конец эпохи чёрной полосы.","Чёрная полоса начнёт светлеть. Не сразу, но однажды ты заметишь, что давно не ждёшь удара."],
+["Пришёл конец эпохи сомнений в своей интуиции.","Ты снова начнёшь слышать свою интуицию. Она окажется точнее чужих советов и мягче твоих страхов."],
+["Пришёл конец эпохи тумана в голове.","Туман в голове рассеется. Появятся ясность, простые решения и ощущение, что ты знаешь, куда идёшь."],
+["Пришёл конец эпохи отложенной смелости.","Отложенная смелость наконец проснётся. Ты скажешь важные слова и сделаешь шаг, который давно ждал."],
+["Пришёл конец эпохи старых обид.","Старые обиды перестанут занимать место в сердце. Ты отпустишь не ради них, а ради собственной лёгкости."],
+["Пришёл конец эпохи «жизнь ещё не началась».","Мысль «жизнь ещё не началась» исчезнет. Окажется, что она уже идёт — и ты наконец в ней."],
+
+["Пришёл конец эпохи прокрастинации.","Ты наконец сделаешь то, что откладывал три года. Правда, сначала откроешь вкладку «Как перестать откладывать» — но это уже прогресс."],
+["Пришёл конец эпохи «начну с понедельника».","Понедельник наконец наступит. Ты удивишься, но начать можно и в среду — никто не проверяет."],
+["Пришёл конец эпохи сериалов на фоне.","Ты перестанешь включать сериал «просто фоном» и не помнить, чем он кончился. Впереди — фильм, который ты реально досмотришь."],
+["Пришёл конец эпохи абонемента в спортзал.","Абонемент перестанет быть памятником твоим надеждам. Ты либо начнёшь ходить, либо честно признаешься, что твой спорт — это лестница."],
+["Пришёл конец эпохи «ещё пять минут».","«Ещё пять минут» перестанут превращаться в сорок. Утро начнётся с того, что ты реально встанешь, а не с торга с будильником."],
+["Пришёл конец эпохи холодильника-искусителя.","Ты перестанешь открывать холодильник каждые десять минут в надежде, что там появилось что-то новое. Там всё то же. И это нормально."],
+["Пришёл конец эпохи пыли на верхней полке.","Ты наконец протрёшь верхнюю полку. И найдёшь там то, что искал два года назад. Жизнь любит такие сюрпризы."],
+["Пришёл конец эпохи непрочитанных сообщений.","Ты разберёшь входящие. Не все, конечно, — но хотя бы те, где написано «привет» и дальше тишина."],
+["Пришёл конец эпохи голосовых на десять минут.","Голосовые сообщения наконец станут короче. Или ты просто научишься их не слушать до конца — тоже вариант."],
+["Пришёл конец эпохи «у меня нет времени».","Ты перестанешь говорить «у меня нет времени» и обнаружишь, что его полно — просто оно уходит на телефон."],
+["Пришёл конец эпохи бесконечного скролла.","Ты отложишь телефон и посмотришь в окно. Окажется, что там тоже что-то происходит, и это даже интереснее."],
+["Пришёл конец эпохи кофе «чтобы проснуться».","Кофе перестанет быть единственной причиной встать с постели. Хотя от первой чашки ты всё равно не откажешься."],
+["Пришёл конец эпохи носков-одиночек.","Одинокие носки наконец найдут пару. Или ты просто выкинешь их — и это тоже освобождение."],
+["Пришёл конец эпохи кулинарных экспериментов в 23:00.","Ты перестанешь готовить сложные блюда за полночь. Впереди — нормальный ужин и сон без запаха жареного."],
+["Пришёл конец эпохи растений, которые «вот-вот оживут».","Кактус на подоконнике наконец перестанет притворяться живым. Впереди — новое растение. С честным названием «засухоустойчивое»."],
+["Пришёл конец эпохи ностальгии по 2007 году.","Ты перестанешь пересматривать клипы, которые «тогда были лучше». Окажется, что сейчас тоже есть что слушать — просто надо включить."],
+["Пришёл конец эпохи «куплю, когда будет скидка».","Ты либо купишь, либо поймёшь, что тебе это не нужно. И в обоих случаях что-то да освободится — кошелёк или голова."],
+["Пришёл конец эпохи дневника, который ведётся раз в год.","Ты наконец запишешь, как прошёл год. Не для кого-то — для себя. Окажется, что было не так уж и плохо."],
+["Пришёл конец эпохи шагов «я сегодня прошёл 300».","Ты перестанешь считать 300 шагов достижением. Впереди — прогулка, после которой телефон скажет: «Вы молодец»."],
+["Пришёл конец эпохи полки, которую «надо повесить».","Ты наконец повесишь эту полку. Или выкинешь её. В любом случае перестанешь об неё спотыкаться."]
 ];
 
 let unlocked=false,progress=0,done=false,cardIndex=0,soundOn=true;
+let lastCardIndex=-1;
 
 const heroGlobe=document.getElementById("heroGlobe"),gameGlobe=document.getElementById("gameGlobe"),stage=document.getElementById("heroStage");
 const meter=document.getElementById("meter"),meterFill=document.getElementById("meterFill"),meterText=document.getElementById("meterText");
 const gameSnowEl=document.getElementById("gameSnow"),heroSnowEl=document.getElementById("heroSnow");
 const heroGlow=document.getElementById("heroGlow"),gameGlow=document.getElementById("gameGlow");
+const gameGlobeWrap=document.getElementById("gameGlobeWrap"),gameReleaseCover=document.getElementById("gameReleaseCover");
 
 // ==== Снег ====
-function createBackgroundSnow(){const bg=document.getElementById("backgroundSnow");if(!bg)return;bg.innerHTML="";for(let i=0;i<48;i++){const f=document.createElement("i");f.className="bg-flake";f.style.left=Math.random()*100+"%";f.style.width=f.style.height=(1+Math.random()*3)+"px";f.style.setProperty("--op",(.18+Math.random()*.55));f.style.setProperty("--drift",(Math.random()*90-45)+"px");f.style.animationDuration=(12+Math.random()*22)+"s";f.style.animationDelay=(-Math.random()*30)+"s";bg.appendChild(f);}}
+function createBackgroundSnow(){
+ const bg=document.getElementById("backgroundSnow");if(!bg)return;bg.innerHTML="";
+ for(let i=0;i<48;i++){
+  const f=document.createElement("i");f.className="bg-flake";
+  f.style.left=Math.random()*100+"%";f.style.width=f.style.height=(1+Math.random()*3)+"px";
+  f.style.setProperty("--op",(.18+Math.random()*.55));
+  f.style.setProperty("--drift",(Math.random()*90-45)+"px");
+  f.style.animationDuration=(12+Math.random()*22)+"s";
+  f.style.animationDelay=(-Math.random()*30)+"s";
+  bg.appendChild(f);
+ }
+}
 createBackgroundSnow();
-function createSnow(container,count=80){container.innerHTML="";for(let i=0;i<count;i++){let f=document.createElement("i");f.className="flake";f.style.setProperty("--x",Math.random()*100+"%");f.style.setProperty("--d",(2+Math.random()*5)+"s");f.style.setProperty("--o",(.2+Math.random()*.8));f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";f.style.animationDelay=(-Math.random()*8)+"s";f.style.width=f.style.height=(1+Math.random()*3)+"px";container.appendChild(f)}}
+function createSnow(container,count=80){
+ container.innerHTML="";
+ for(let i=0;i<count;i++){
+  let f=document.createElement("i");f.className="flake";
+  f.style.setProperty("--x",Math.random()*100+"%");
+  f.style.setProperty("--d",(2+Math.random()*5)+"s");
+  f.style.setProperty("--o",(.2+Math.random()*.8));
+  f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";
+  f.style.animationDelay=(-Math.random()*8)+"s";
+  f.style.width=f.style.height=(1+Math.random()*3)+"px";
+  container.appendChild(f);
+ }
+}
 createSnow(heroSnowEl,120);createSnow(gameSnowEl,180);
 
-// ==== ЛОГИКА ПРЕСЕЙВА (МГНОВЕННЫЙ ДОСТУП) ====
-// Как только человек кликает на ссылку-призыв:
+// ==== Пресейв: клик по ссылке сразу открывает игру ====
 document.getElementById("presaveLink").addEventListener("click",()=>{
-  unlock(); // Игра открывается моментально
+ unlock();
 });
 
-// Если он вернется на вкладку, просто фокусируемся на игре
 document.addEventListener("visibilitychange",()=>{
- if(document.visibilityState === "visible" && unlocked) {
-   document.getElementById("game").scrollIntoView({behavior:"smooth"});
+ if(document.visibilityState==="visible" && unlocked && !done){
+  document.getElementById("game").scrollIntoView({behavior:"smooth"});
  }
 });
 
@@ -205,12 +294,7 @@ function unlock(){
  const prompt=heroGlobe.querySelector(".globe-prompt");
  if(prompt)prompt.textContent="Тапай по шару — закончи свою эпоху";
  document.getElementById("game").classList.add("active");
- 
- // Плавно скроллим к игре вниз
- setTimeout(()=>{
-    document.getElementById("game").scrollIntoView({behavior:"smooth"});
- }, 100);
-
+ setTimeout(()=>{document.getElementById("game").scrollIntoView({behavior:"smooth"});},100);
  stage.classList.add("hot");
  heroGlobe.addEventListener("click",tap);
  heroGlobe.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap();}});
@@ -220,123 +304,163 @@ function unlock(){
 // ==== Дренаж ====
 let idleDrain=null,lastTapAt=0;
 function startIdleDrain(){
-  if(idleDrain)return;
-  idleDrain=setInterval(()=>{
-    if(!unlocked||done||progress<=0)return;
-    if(Date.now()-lastTapAt<1400)return;
-    const floor=15;
-    if(progress<=floor)return;
-    const rate=0.55; 
-    progress=Math.max(floor,progress-rate);
-    syncUI();
-  },600);
+ if(idleDrain)return;
+ idleDrain=setInterval(()=>{
+  if(!unlocked||done||progress<=0)return;
+  if(Date.now()-lastTapAt<1400)return;
+  const floor=15;
+  if(progress<=floor)return;
+  const rate=0.55;
+  progress=Math.max(floor,progress-rate);
+  syncUI();
+ },600);
 }
 
 // ==== Вибро и звук ====
 function haptic(ms=12){try{if(navigator.vibrate)navigator.vibrate(ms);}catch(e){}}
 let hapticAudioCtx=null;
 function hapticSound(){
-  try{
-    if(!soundOn)return;
-    if(!hapticAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;hapticAudioCtx=new AC();}
-    if(hapticAudioCtx.state==="suspended")hapticAudioCtx.resume();
-    const t=hapticAudioCtx.currentTime;
-    const osc=hapticAudioCtx.createOscillator();
-    const gain=hapticAudioCtx.createGain();
-    osc.type="sine";
-    osc.frequency.setValueAtTime(180+progress*2.2,t);
-    gain.gain.setValueAtTime(0.0001,t);
-    gain.gain.exponentialRampToValueAtTime(0.06,t+0.005);
-    gain.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
-    osc.connect(gain).connect(hapticAudioCtx.destination);
-    osc.start(t);osc.stop(t+0.1);
-  }catch(e){}
+ try{
+  if(!soundOn)return;
+  if(!hapticAudioCtx){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;hapticAudioCtx=new AC();}
+  if(hapticAudioCtx.state==="suspended")hapticAudioCtx.resume();
+  const t=hapticAudioCtx.currentTime;
+  const osc=hapticAudioCtx.createOscillator();
+  const gain=hapticAudioCtx.createGain();
+  osc.type="sine";
+  osc.frequency.setValueAtTime(180+progress*2.2,t);
+  gain.gain.setValueAtTime(0.0001,t);
+  gain.gain.exponentialRampToValueAtTime(0.06,t+0.005);
+  gain.gain.exponentialRampToValueAtTime(0.0001,t+0.09);
+  osc.connect(gain).connect(hapticAudioCtx.destination);
+  osc.start(t);osc.stop(t+0.1);
+ }catch(e){}
 }
 
 // ==== Визуал ====
 function applySnowDensity(container,p){
-  const base=0.4; 
-  const add=(p/100)*0.6; 
-  container.style.opacity=String(base+add);
-  const blur=Math.max(0,1.2-p/90);
-  container.style.filter=blur?`blur(${blur}px)`:"none";
-  container.style.transform=`scale(${0.96+(p/100)*0.06})`;
+ const base=0.4;
+ const add=(p/100)*0.6;
+ container.style.opacity=String(base+add);
+ const blur=Math.max(0,1.2-p/90);
+ container.style.filter=blur?`blur(${blur}px)`:"none";
+ container.style.transform=`scale(${0.96+(p/100)*0.06})`;
 }
 applySnowDensity(heroSnowEl,0);applySnowDensity(gameSnowEl,0);
 
 function applyGlow(p){
-  const g=(p/100);
-  heroGlobe.style.setProperty("--glow",String(g));
-  gameGlobe.style.setProperty("--glow",String(g));
-  heroGlobe.classList.toggle("lit",g>0.02);
-  gameGlobe.classList.toggle("lit",g>0.02);
+ const g=(p/100);
+ heroGlobe.style.setProperty("--glow",String(g));
+ gameGlobe.style.setProperty("--glow",String(g));
+ heroGlobe.classList.toggle("lit",g>0.02);
+ gameGlobe.classList.toggle("lit",g>0.02);
 }
 function syncUI(){
-  meterFill.style.width=progress+"%";
-  meter.setAttribute("aria-valuenow",String(Math.floor(progress)));
-  meterText.textContent=Math.floor(progress)+"% · "+(progress<40?"Снег просыпается":progress<75?"Метель усиливается":"Шар сияет всё ярче");
-  applySnowDensity(gameSnowEl,progress);
-  applySnowDensity(heroSnowEl,progress);
-  applyGlow(progress);
+ meterFill.style.width=progress+"%";
+ meter.setAttribute("aria-valuenow",String(Math.floor(progress)));
+ meterText.textContent=Math.floor(progress)+"% • "+(progress<40?"Снег просыпается":progress<75?"Метель усиливается":"Шар сияет всё ярче");
+ applySnowDensity(gameSnowEl,progress);
+ applySnowDensity(heroSnowEl,progress);
+ applyGlow(progress);
 }
 
 // ==== Тап ====
 function tap(){
-  if(!unlocked||done)return;
-  lastTapAt=Date.now();
-  haptic(10);
-  hapticSound();
-  progress=Math.min(100,progress+2.5+Math.random()*1.2);
-  
-  const addCount=10+Math.floor(progress/8);
-  for(let j=0;j<addCount;j++){
-    const f=document.createElement("i");f.className="flake";
-    f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";
-    f.style.setProperty("--x",Math.random()*100+"%");
-    f.style.setProperty("--d",(1.5+Math.random()*3)+"s");
-    f.style.setProperty("--o",(.7+Math.random()*.3)); 
-    f.style.width=f.style.height=(2+Math.random()*5)+"px"; 
-    gameSnowEl.appendChild(f);
-    if(gameSnowEl.children.length>400)gameSnowEl.firstChild.remove();
-  }
-  
-  gameGlobe.style.transform=`scale(${1+Math.random()*.025}) rotate(${Math.random()*2-1}deg)`;
-  heroGlobe.style.transform=`scale(${1+Math.random()*.02}) rotate(${Math.random()*1.5-0.75}deg)`;
-  setTimeout(()=>{heroGlobe.style.transform="";},120);
-  syncUI();
-  if(progress>=100)finish();
+ if(!unlocked||done)return;
+ lastTapAt=Date.now();
+ haptic(10);
+ hapticSound();
+ progress=Math.min(100,progress+2.5+Math.random()*1.2);
+
+ const addCount=10+Math.floor(progress/8);
+ for(let j=0;j<addCount;j++){
+  const f=document.createElement("i");f.className="flake";
+  f.style.left=Math.random()*100+"%";f.style.top=Math.random()*100+"%";
+  f.style.setProperty("--x",Math.random()*100+"%");
+  f.style.setProperty("--d",(1.5+Math.random()*3)+"s");
+  f.style.setProperty("--o",(.7+Math.random()*.3));
+  f.style.width=f.style.height=(2+Math.random()*5)+"px";
+  gameSnowEl.appendChild(f);
+  if(gameSnowEl.children.length>400)gameSnowEl.firstChild.remove();
+ }
+
+ gameGlobe.style.transform=`scale(${1+Math.random()*.025}) rotate(${Math.random()*2-1}deg)`;
+ heroGlobe.style.transform=`scale(${1+Math.random()*.02}) rotate(${Math.random()*1.5-0.75}deg)`;
+ setTimeout(()=>{heroGlobe.style.transform="";},120);
+ syncUI();
+ if(progress>=100)finish();
 }
 
 gameGlobe.addEventListener("click",tap);
 gameGlobe.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();tap();}});
 document.getElementById("tapButton").addEventListener("click",tap);
 
+function pickPrediction(){
+ if(predictions.length<=1)return 0;
+ let idx;
+ do{idx=Math.floor(Math.random()*predictions.length);}while(idx===lastCardIndex);
+ return idx;
+}
+
 function finish(){
-  if(done)return;done=true;
-  cardIndex=Math.floor(Math.random()*predictions.length);
-  document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];
-  document.getElementById("predictionBody").textContent=predictions[cardIndex][1];
-  const flash=document.getElementById("flash");
-  flash.classList.remove("go");void flash.offsetWidth;flash.classList.add("go");
-  if(soundOn){
-    const audio=document.getElementById("track");
-    audio.currentTime=0;
-    audio.play().catch(()=>{});
-  }
-  
-  setTimeout(()=>{document.getElementById("result").classList.add("show");},500);
-  
-  setTimeout(()=>{
-    document.getElementById("gameGlobeWrap").style.display = "none";
-    document.getElementById("gameReleaseCover").style.display = "flex";
-  }, 2000);
+ if(done)return;done=true;
+ cardIndex=pickPrediction();
+ lastCardIndex=cardIndex;
+ document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];
+ document.getElementById("predictionBody").textContent=predictions[cardIndex][1];
+ const flash=document.getElementById("flash");
+ flash.classList.remove("go");void flash.offsetWidth;flash.classList.add("go");
+ if(soundOn){
+  const audio=document.getElementById("track");
+  audio.currentTime=0;
+  audio.play().catch(()=>{});
+ }
+ setTimeout(()=>{document.getElementById("result").classList.add("show");},500);
+ setTimeout(()=>{
+  gameGlobeWrap.style.display="none";
+  gameReleaseCover.style.display="flex";
+ },2000);
 }
 
 document.getElementById("closeResult").onclick=()=>{
  document.getElementById("result").classList.remove("show");
- document.getElementById("gameGlobeWrap").style.display = "none";
- document.getElementById("gameReleaseCover").style.display = "flex";
+ gameGlobeWrap.style.display="none";
+ gameReleaseCover.style.display="flex";
 };
+
+// ==== Гадать ещё раз ====
+function resetGame(){
+ done=false;
+ progress=0;
+ lastTapAt=0;
+
+ document.getElementById("result").classList.remove("show");
+ gameReleaseCover.style.display="none";
+ gameGlobeWrap.style.display="block";
+
+ meterFill.style.width="0%";
+ meter.setAttribute("aria-valuenow","0");
+ meterText.textContent="0% • Встряхни шар";
+
+ applySnowDensity(gameSnowEl,0);
+ applySnowDensity(heroSnowEl,0);
+ applyGlow(0);
+
+ gameGlobe.style.transform="";
+ heroGlobe.style.transform="";
+
+ createSnow(gameSnowEl,180);
+ gameSnowEl.style.opacity="0.4";
+ gameSnowEl.style.filter="none";
+ gameSnowEl.style.transform="scale(0.96)";
+
+ setTimeout(()=>{
+  gameGlobe.scrollIntoView({behavior:"smooth",block:"center"});
+ },50);
+}
+
+document.getElementById("replayCard").addEventListener("click",resetGame);
+document.getElementById("replayCover").addEventListener("click",resetGame);
 
 document.getElementById("soundToggle").onclick=()=>{
  soundOn=!soundOn;
@@ -350,8 +474,8 @@ document.getElementById("soundToggle").onclick=()=>{
 async function renderCard(){
  const p=predictions[cardIndex],c=document.createElement("canvas");
  c.width=1254;c.height=1254;const x=c.getContext("2d");
- 
- let templateLoaded = false;
+
+ let templateLoaded=false;
  try{
   const template=await new Promise((resolve,reject)=>{
    const img=new Image();img.crossOrigin="anonymous";
@@ -359,18 +483,18 @@ async function renderCard(){
    img.src="assets/prediction-template.webp.PNG";
   });
   x.drawImage(template,0,0,1254,1254);
-  templateLoaded = true;
- }catch(e){ console.warn("Не удалось загрузить картинку-основу."); }
+  templateLoaded=true;
+ }catch(e){console.warn("Не удалось загрузить картинку-основу.");}
 
  if(!templateLoaded){
   const g=x.createLinearGradient(0,0,1254,1254);
-  g.addColorStop(0,"#e6d6c3"); g.addColorStop(1,"#c9a783");
-  x.fillStyle=g; x.fillRect(0,0,1254,1254);
-  x.strokeStyle="#b08d6a"; x.lineWidth=8; x.strokeRect(40,40,1254-80,1254-80);
+  g.addColorStop(0,"#e6d6c3");g.addColorStop(1,"#c9a783");
+  x.fillStyle=g;x.fillRect(0,0,1254,1254);
+  x.strokeStyle="#b08d6a";x.lineWidth=8;x.strokeRect(40,40,1254-80,1254-80);
  }
 
  x.textAlign="center";x.textBaseline="middle";x.fillStyle="#2b1e12";
- 
+
  function fitWrap(text,family,weight,italic,maxSize,minSize,maxWidth,maxLines,lineHeight,startY,endY){
   let chosen=maxSize,lines=[];
   const split=(fontSize)=>{
@@ -387,10 +511,10 @@ async function renderCard(){
   let lh=lineHeight*(chosen/maxSize),total=lines.length*lh,y=(startY+endY-total)/2+lh/2;
   for(const line of lines){x.fillText(line,627,y);y+=lh;}
  }
- 
+
  fitWrap(p[0],"Georgia",600,true,50,30,680,3,60,460,580);
  fitWrap(p[1],"Georgia",500,false,32,22,700,5,46,610,880);
- 
+
  return c;
 }
 
@@ -415,7 +539,7 @@ document.getElementById("shareCard").onclick=async()=>{
     if(typeof File!=="undefined"&&navigator.canShare){
      const file=new File([blob],"radio-teplo-prediction.png",{type:"image/png"});
      if(navigator.canShare({files:[file]})){
-      await navigator.share({title:"Моё предсказание на 2027 год · RADIO TEPLO",text:"А какая эпоха закончится у тебя?",files:[file]});
+      await navigator.share({title:"Моё предсказание на 2027 год • RADIO TEPLO",text:"А какая эпоха закончится у тебя?",files:[file]});
       return;
      }
     }
