@@ -25,24 +25,37 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,500;1,600&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--wine:#26352d;--wine2:#111b17;--gold:#d7b77e;--cream:#f3e6cf;--ink:#211812}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:#f5e9d8;background:radial-gradient(ellipse at 50% 20%,#354438 0,#1c2921 42%,#0d1511 100%);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:#f5e9d8;background:radial-gradient(ellipse at 50% 20%,#354438 0,#1c2921 42%,#0d1511 100%);font-family:Manrope,Arial,sans-serif;overflow-x:hidden}
 body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");z-index:10}
 header{position:relative;z-index:2;padding:26px 6vw;display:flex;justify-content:space-between;align-items:center;letter-spacing:.19em;font-size:11px;color:#d8b98d;text-transform:uppercase}
-.brand{font-weight:600;letter-spacing:.28em;color:#f4e5ce}.release{opacity:.8}
+.brand{font-weight:600;letter-spacing:.28em;color:#f4e5ce}
+.release{opacity:.8}
 .hero{min-height:calc(100svh - 70px);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,1.12fr);align-items:center;gap:3vw;max-width:1240px;margin:auto;padding:20px 6vw 60px;position:relative}
-.copy{position:relative;z-index:3}.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d8b98d;margin-bottom:22px}
+.copy{position:relative;z-index:3}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#d8b98d;margin-bottom:22px}
 h1{font:italic 600 clamp(58px,8vw,112px)/.83 "Cormorant Garamond",serif;margin:0 0 25px;letter-spacing:-.04em;color:#f4e6d4;text-shadow:0 3px 30px #0004}
 h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;font-weight:400;margin-top:15px}
 .lead{max-width:420px;color:#d7c4b0;font-size:15px;line-height:1.8;font-weight:300}
-.countdown{display:flex;gap:13px;margin:30px 0 27px}.time{min-width:56px;padding:10px 12px;border:1px solid #8d654d55;background:#ffffff08;text-align:center;border-radius:3px}.time b{display:block;font:500 28px "Cormorant Garamond",serif;color:#f2d5a4}.time small{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#bca58f}
-.actions{display:flex;gap:12px;flex-wrap:wrap}.btn{border:0;padding:16px 22px;border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;cursor:pointer;transition:transform .25s,filter .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}.primary{background:linear-gradient(135deg,#e8c995,#b88751);color:#2a1117;box-shadow:0 8px 30px #0003}.secondary{border:1px solid #d7b77e66;color:#e7d5bf;background:#ffffff05}
+.countdown{display:flex;gap:13px;margin:30px 0 27px}
+.time{min-width:56px;padding:10px 12px;border:1px solid #8d654d55;background:#ffffff08;text-align:center;border-radius:3px}
+.time b{display:block;font:500 28px "Cormorant Garamond",serif;color:#f2d5a4}
+.time small{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:#bca58f}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.btn{border:0;padding:16px 22px;border-radius:2px;text-transform:uppercase;letter-spacing:.12em;font-size:10px;font-weight:600;cursor:pointer;transition:transform .25s,filter .25s;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.primary{background:linear-gradient(135deg,#e8c995,#b88751);color:#2a1117;box-shadow:0 8px 30px #0003}
+.secondary{border:1px solid #d7b77e66;color:#e7d5bf;background:#ffffff05}
 
 /* Крупная ссылка-призыв */
 .presave-cta{display:inline-block;text-decoration:none;font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,24px);font-style:italic;color:#f2d5a4;letter-spacing:.05em;border-bottom:1px solid #d7b77e88;padding-bottom:5px;margin-top:25px;transition:color .3s,border-color .3s,text-shadow .3s;cursor:pointer}
 .presave-cta:hover{color:#fff;border-color:#fff;text-shadow:0 0 15px rgba(255,255,255,.4)}
 
 .globe-stage{position:relative;min-height:500px;display:flex;align-items:center;justify-content:center;touch-action:manipulation}
-.globe-wrap{position:relative;width:min(100%,560px);aspect-ratio:4/5;cursor:pointer;user-select:none;transition:transform .3s;z-index:1}.globe-wrap:active{transform:scale(.985)}.globe-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 24px 28px #0007)}
+.globe-wrap{position:relative;width:min(100%,560px);aspect-ratio:4/5;cursor:pointer;user-select:none;transition:transform .3s;z-index:1}
+.globe-wrap:active{transform:scale(.985)}
+.globe-art{display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 24px 28px #0007)}
 .globe-prompt{position:absolute;bottom:6%;left:0;right:0;text-align:center;z-index:3;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#e5c89a;text-shadow:0 2px 10px #000}
 
 /* Слой снега */
@@ -54,14 +67,40 @@ h1 span{display:block;font-size:.48em;letter-spacing:.03em;font-style:normal;fon
 .globe-wrap.lit .globe-art{filter:drop-shadow(0 24px 28px #0007) brightness(calc(1 + var(--glow,0)*.22)) contrast(calc(1 + var(--glow,0)*.08))}
 
 .hint{text-align:center;color:#bba18a;font-size:11px;letter-spacing:.08em;margin-top:-20px;padding-bottom:42px}
-.section{max-width:1000px;margin:0 auto;padding:90px 6vw;text-align:center}.section .eyebrow{margin-bottom:14px}.section h2{font:italic 500 clamp(38px,5vw,64px)/1 "Cormorant Garamond",serif;margin:0 0 20px}.section p{color:#c9b5a2;line-height:1.8;max-width:620px;margin:0 auto 26px;font-size:14px}.divider{width:70px;height:1px;background:#c6a16d;margin:30px auto}
-#game{display:none;max-width:900px;margin:auto;padding:40px 6vw 80px;text-align:center}#game.active{display:block}.game-title{font:italic 500 48px "Cormorant Garamond",serif}.game-sub{color:#c8b4a0;font-size:13px;line-height:1.7}.game-globe{width:min(100%,480px);margin:15px auto 0;position:relative;cursor:pointer;touch-action:manipulation}.game-globe img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 22px 30px #0008)}.meter{height:4px;background:#ffffff18;max-width:420px;margin:25px auto 12px;border-radius:9px;overflow:hidden}.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b98c57,#ffe7b4);transition:width .2s}.meter-caption{font-size:10px;letter-spacing:.16em;color:#d8bb91;text-transform:uppercase}.game-cta{margin-top:24px}
-.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}.flash.go{animation:flash .9s ease-out}@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
-.result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#15080ddf;backdrop-filter:blur(12px);z-index:30;padding:20px;overflow:auto}.result.show{display:flex}.card{width:min(92vw,520px);aspect-ratio:1/1;background:#d1b595 url("assets/prediction-template.webp.PNG") center/100% 100% no-repeat;position:relative;box-shadow:0 20px 80px #0009;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#201710;padding:26px;text-align:center;overflow:hidden}
-.card-main{font:italic 700 clamp(16px,3.2vw,32px)/1.15 "Cormorant Garamond",serif;position:absolute;top:38%;left:18%;width:64%;height:18%;margin:0;color:#201710;display:flex;align-items:center;justify-content:center;overflow:hidden;overflow-wrap:anywhere;word-break:normal;hyphens:auto;text-wrap:pretty;padding:0 2%}
-.card-body{font:500 clamp(10px,1.8vw,16px)/1.4 "Cormorant Garamond",serif;position:absolute;top:58%;left:20%;width:60%;height:24%;max-height:24%;color:#201710;overflow:hidden;overflow-wrap:anywhere;word-break:normal;text-wrap:pretty;padding:0 2%;display:flex;align-items:center;justify-content:center}
-.result-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}.result-actions .btn{padding:13px 16px}.sound-toggle{position:fixed;right:18px;bottom:18px;z-index:25;background:#18251dcc;border:1px solid #d7b77e66;color:#e7d5bf;padding:10px 13px;font:600 9px Manrope,sans-serif;letter-spacing:.12em;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px)}.close{position:absolute;top:20px;right:20px;border:1px solid #ffffff44;color:#f4e5ce;background:#ffffff0c;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px}
-footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}footer strong{color:#d8b98d}
+.section{max-width:1000px;margin:0 auto;padding:90px 6vw;text-align:center}
+.section .eyebrow{margin-bottom:14px}
+.section h2{font:italic 500 clamp(38px,5vw,64px)/1 "Cormorant Garamond",serif;margin:0 0 20px}
+.section p{color:#c9b5a2;line-height:1.8;max-width:620px;margin:0 auto 26px;font-size:14px}
+.divider{width:70px;height:1px;background:#c6a16d;margin:30px auto}
+
+#game{display:none;max-width:900px;margin:auto;padding:40px 6vw 80px;text-align:center}
+#game.active{display:block}
+.game-title{font:italic 500 48px "Cormorant Garamond",serif}
+.game-sub{color:#c8b4a0;font-size:13px;line-height:1.7}
+.game-globe{width:min(100%,480px);margin:15px auto 0;position:relative;cursor:pointer;touch-action:manipulation}
+.game-globe img{width:100%;display:block;pointer-events:none;filter:drop-shadow(0 22px 30px #0008)}
+.meter{height:4px;background:#ffffff18;max-width:420px;margin:25px auto 12px;border-radius:9px;overflow:hidden}
+.meter span{display:block;width:0;height:100%;background:linear-gradient(90deg,#b98c57,#ffe7b4);transition:width .2s}
+.meter-caption{font-size:10px;letter-spacing:.16em;color:#d8bb91;text-transform:uppercase}
+.game-cta{margin-top:24px}
+
+.flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:20}
+.flash.go{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+
+/* Окно с карточкой предсказания — надежно скрыто по умолчанию */
+.result{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#15080ddf;backdrop-filter:blur(12px);z-index:9999;padding:20px;overflow:auto}
+.result.show{display:flex}
+.card{width:min(92vw,520px);aspect-ratio:1/1;background:#d1b595 url("assets/prediction-template.webp.PNG") center/100% 100% no-repeat;position:relative;box-shadow:0 20px 80px #0009;border:none;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#201710;padding:26px;text-align:center;overflow:hidden}
+.card-main{font:italic 700 clamp(14px,2.5vw,24px)/1.18 "Cormorant Garamond",serif;position:absolute;top:33%;left:20%;width:60%;height:21%;margin:0;color:#201710;display:flex;align-items:center;justify-content:center;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:balance;padding:0 1%}
+.card-body{font:500 clamp(9px,1.5vw,13px)/1.36 "Cormorant Garamond",serif;position:absolute;top:56%;left:20%;width:60%;height:17%;max-height:17%;color:#201710;overflow:hidden;overflow-wrap:normal;word-break:normal;hyphens:none;text-wrap:pretty;padding:0 1%;display:flex;align-items:center;justify-content:center}
+
+.result-actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.result-actions .btn{padding:13px 16px}
+.sound-toggle{position:fixed;right:18px;bottom:18px;z-index:25;background:#18251dcc;border:1px solid #d7b77e66;color:#e7d5bf;padding:10px 13px;font:600 9px Manrope,sans-serif;letter-spacing:.12em;border-radius:20px;cursor:pointer;backdrop-filter:blur(8px)}
+.close{position:absolute;top:20px;right:20px;border:1px solid #ffffff44;color:#f4e5ce;background:#ffffff0c;width:42px;height:42px;border-radius:50%;cursor:pointer;font-size:20px}
+footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;color:#9f8876;font-size:10px;letter-spacing:.13em}
+footer strong{color:#d8b98d}
 
 /* Обложка вместо игрового шара */
 .game-release-cover{display:none;flex-direction:column;align-items:center;justify-content:center;gap:20px;animation:fadeInUp .8s ease forwards;margin:20px auto;width:min(100%,480px)}
@@ -69,7 +108,21 @@ footer{padding:35px 6vw 45px;text-align:center;border-top:1px solid #ffffff12;co
 .game-release-cover p{font:italic 500 clamp(22px,4vw,32px) "Cormorant Garamond",serif;color:#f4e6d4;margin:0;text-align:center;letter-spacing:.02em}
 @keyframes fadeInUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
 
-@media(max-width:760px){header{padding:20px 22px}.hero{grid-template-columns:1fr;padding:25px 23px 38px;gap:0;min-height:auto}.copy{text-align:center}.lead{margin:auto}.countdown{justify-content:center}.actions{justify-content:center}.globe-stage{min-height:0;margin:8px auto 0;width:min(100%,440px)}.globe-wrap{width:100%;aspect-ratio:4/5}.hint{margin:0;padding:0 20px 50px}.section{padding:65px 25px}.card{width:min(100%,370px);padding:22px}}
+@media(max-width:760px){
+ header{padding:20px 22px}
+ .hero{grid-template-columns:1fr;padding:25px 23px 38px;gap:0;min-height:auto}
+ .copy{text-align:center}
+ .lead{margin:auto}
+ .countdown{justify-content:center}
+ .actions{justify-content:center}
+ .globe-stage{min-height:0;margin:8px auto 0;width:min(100%,440px)}
+ .globe-wrap{width:100%;aspect-ratio:4/5}
+ .hint{margin:0;padding:0 20px 50px}
+ .section{padding:65px 25px}
+ .card{width:min(100%,370px);padding:22px}
+ .card-main{font-size:clamp(12px,3.3vw,18px);top:32%;height:22%}
+ .card-body{font-size:clamp(8px,2.1vw,11px);top:55%;height:18%;max-height:18%}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 #backgroundSnow{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.9}
@@ -79,8 +132,12 @@ body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:2;opaci
 header,main,footer{position:relative;z-index:3}
 </style>
 </head>
-<body><div id="backgroundSnow" aria-hidden="true"></div>
-<header><div class="brand">RADIO TEPLO</div><div class="release">НОВЫЙ СИНГЛ • 18.12.2026</div></header>
+<body>
+<div id="backgroundSnow" aria-hidden="true"></div>
+<header>
+ <div class="brand">RADIO TEPLO</div>
+ <div class="release">НОВЫЙ СИНГЛ • 18.12.2026</div>
+</header>
 <main>
 <section class="hero">
  <div class="copy">
@@ -88,7 +145,10 @@ header,main,footer{position:relative;z-index:3}
   <h1>КОНЕЦ <span>ЭПОХ</span></h1>
   <p class="lead">У каждого есть эпоха, которая давно должна закончиться. Встряхни этот год. Оставь плохое внутри снежного шара.</p>
   <div class="countdown" id="countdown">
-   <div class="time"><b id="days">00</b><small>дней</small></div><div class="time"><b id="hours">00</b><small>часов</small></div><div class="time"><b id="mins">00</b><small>минут</small></div><div class="time"><b id="secs">00</b><small>секунд</small></div>
+   <div class="time"><b id="days">00</b><small>дней</small></div>
+   <div class="time"><b id="hours">00</b><small>часов</small></div>
+   <div class="time"><b id="mins">00</b><small>минут</small></div>
+   <div class="time"><b id="secs">00</b><small>секунд</small></div>
   </div>
   <div class="eyebrow" style="margin-bottom:18px">До конца эпох осталось…</div>
   <a class="presave-cta" id="presaveLink" href="https://band.link/konecepoh" target="_blank" rel="noopener">СОХРАНИ ТРЕК И ОТКРОЙ СВОЕ ПРЕДСКАЗАНИЕ ↗</a>
@@ -102,7 +162,9 @@ header,main,footer{position:relative;z-index:3}
   </div>
  </div>
 </section>
+
 <div class="hint">18 ДЕКАБРЯ • RADIO TEPLO</div>
+
 <section class="section" id="about">
  <div class="eyebrow">Маленькое новогоднее чудо</div>
  <h2>Какую эпоху ты готов закончить?</h2>
@@ -110,36 +172,55 @@ header,main,footer{position:relative;z-index:3}
  <div class="divider"></div>
  <p style="font-family:'Cormorant Garamond',serif;font-size:22px;font-style:italic">Иногда, чтобы начать заново, нужно просто встряхнуть снежный шар.</p>
 </section>
+
 <section id="game">
- <div class="eyebrow">Твой личный ритуал</div><h2 class="game-title">Встряхни свою эпоху</h2><p class="game-sub">Тапай по шару. Чем чаще — тем сильнее метель.<br>Когда снег заполнит шар, плохая эпоха останется в прошлом.</p>
+ <div class="eyebrow">Твой личный ритуал</div>
+ <h2 class="game-title">Встряхни свою эпоху</h2>
+ <p class="game-sub">Тапай по шару. Чем чаще — тем сильнее метель.<br>Когда снег заполнит шар, плохая эпоха останется в прошлом.</p>
 
  <div id="gameGlobeWrap">
-   <div class="game-globe" id="gameGlobe" role="button" tabindex="0" aria-label="Встряхнуть снежный шар">
-     <img src="assets/snowglobe-premium-clean.png" alt="Встряхни снежный шар">
-     <div class="globe-glow" id="gameGlow"></div>
-     <div class="snow-overlay" id="gameSnow"></div>
-   </div>
-   <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
-   <div class="meter-caption" id="meterText" aria-live="polite">0% • Встряхни шар</div>
-   <button class="btn primary game-cta" id="tapButton">Встряхнуть ✦</button>
+  <div class="game-globe" id="gameGlobe" role="button" tabindex="0" aria-label="Встряхнуть снежный шар">
+   <img src="assets/snowglobe-premium-clean.png" alt="Встряхни снежный шар">
+   <div class="globe-glow" id="gameGlow"></div>
+   <div class="snow-overlay" id="gameSnow"></div>
+  </div>
+  <div class="meter" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="meter"><span id="meterFill"></span></div>
+  <div class="meter-caption" id="meterText" aria-live="polite">0% • Встряхни шар</div>
+  <button class="btn primary game-cta" id="tapButton">Встряхнуть ✦</button>
  </div>
 
  <div class="game-release-cover" id="gameReleaseCover">
-   <img src="assets/cover.PNG" alt="Обложка песни Конец эпох">
-   <p>Все только начинается</p>
-   <button class="btn primary" id="replayCover">Ещё предсказание ✦</button>
+  <img src="assets/cover.PNG" alt="Обложка песни Конец эпох">
+  <p>Все только начинается</p>
+  <button class="btn primary" id="replayCover">Гадать ещё раз ✦</button>
  </div>
 </section>
 </main>
+
 <div class="flash" id="flash"></div>
+
 <div class="result" id="result">
  <button class="close" id="closeResult" aria-label="Закрыть">×</button>
- <div><div class="card" id="predictionCard"><div class="card-main" id="predictionTitle">Пришёл конец эпохи тревог.</div><div class="card-body" id="predictionBody">В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным.</div></div>
- <div class="result-actions"><button class="btn primary" id="downloadCard">Скачать карточку</button><button class="btn secondary" id="shareCard">Поделиться</button><button class="btn secondary" id="replayCard">Гадать ещё раз</button></div></div>
+ <div>
+  <div class="card" id="predictionCard">
+   <div class="card-main" id="predictionTitle">Пришёл конец эпохи тревог.</div>
+   <div class="card-body" id="predictionBody">В твоей жизни появится место, где можно просто выдохнуть. И человек, рядом с которым не нужно притворяться сильным.</div>
+  </div>
+  <div class="result-actions">
+   <button class="btn primary" id="downloadCard">Скачать карточку</button>
+   <button class="btn secondary" id="shareCard">Поделиться</button>
+   <button class="btn secondary" id="replayCard">Гадать ещё раз</button>
+  </div>
+ </div>
 </div>
 
-<audio id="track" src="assets/track-fragment.mp3" preload="metadata" loop></audio><button class="sound-toggle" id="soundToggle" aria-label="Выключить звук">ЗВУК ВКЛ ●</button>
-<footer><strong>RADIO TEPLO</strong> • КОНЕЦ ЭПОХ • 18.12.2026<br><span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span></footer>
+<audio id="track" src="assets/track-fragment.mp3" preload="metadata" loop></audio>
+<button class="sound-toggle" id="soundToggle" aria-label="Выключить звук">ЗВУК ВКЛ ●</button>
+
+<footer>
+ <strong>RADIO TEPLO</strong> • КОНЕЦ ЭПОХ • 18.12.2026<br>
+ <span style="display:block;margin-top:10px">Оставь плохое в прошлом. Встретимся в новой эпохе.</span>
+</footer>
 
 <script>
 // ==== Countdown ====
@@ -262,6 +343,7 @@ function createBackgroundSnow(){
  }
 }
 createBackgroundSnow();
+
 function createSnow(container,count=80){
  container.innerHTML="";
  for(let i=0;i<count;i++){
@@ -403,7 +485,8 @@ function pickPrediction(){
 }
 
 function finish(){
- if(done)return;done=true;
+ if(done)return;
+ done=true;
  cardIndex=pickPrediction();
  lastCardIndex=cardIndex;
  document.getElementById("predictionTitle").textContent=predictions[cardIndex][0];
@@ -502,18 +585,34 @@ async function renderCard(){
    let out=[],line="";
    for(const word of text.split(/\s+/)){
     const test=(line+" "+word).trim();
-    if(x.measureText(test).width>maxWidth&&line){out.push(line);line=word;}else line=test;
+    if(x.measureText(test).width>maxWidth&&line){out.push(line);line=word;}
+    else line=test;
    }
-   if(line)out.push(line);return out;
+   if(line)out.push(line);
+   return out;
   };
-  for(chosen=maxSize;chosen>=minSize;chosen-=2){lines=split(chosen);if(lines.length<=maxLines)break;}
+  for(chosen=maxSize;chosen>=minSize;chosen--){
+   lines=split(chosen);
+   let maxWordW=0;
+   for(const line of lines){
+    for(const word of line.split(/\s+/)){
+     const w=x.measureText(word).width;
+     if(w>maxWordW)maxWordW=w;
+    }
+   }
+   const lh=lineHeight*(chosen/maxSize);
+   const totalH=lines.length*lh;
+   if(lines.length<=maxLines && maxWordW<=maxWidth && totalH<=(endY-startY)) break;
+  }
   x.font=`${italic?"italic ":""}${weight} ${chosen}px ${family}`;
-  let lh=lineHeight*(chosen/maxSize),total=lines.length*lh,y=(startY+endY-total)/2+lh/2;
+  let lh=lineHeight*(chosen/maxSize),total=lines.length*lh;
+  let y=(startY+endY-total)/2+lh/2;
   for(const line of lines){x.fillText(line,627,y);y+=lh;}
  }
 
- fitWrap(p[0],"Georgia",600,true,50,30,680,3,60,460,580);
- fitWrap(p[1],"Georgia",500,false,32,22,700,5,46,610,880);
+ // Зоны подняты и сужены, чтобы длинный заголовок не обрезался
+ fitWrap(p[0],"Georgia",600,true,46,28,640,3,56,380,600);
+ fitWrap(p[1],"Georgia",500,false,28,19,660,5,40,625,900);
 
  return c;
 }
